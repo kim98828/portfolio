@@ -29,27 +29,70 @@ try:
 except Exception:
     print("SKIP\t"); raise SystemExit
 
-if "git commit" not in cmd or "-m" not in cmd:
-    print("SKIP\t"); raise SystemExit
-if "--amend" in cmd:
+import re
+
+# 2026-11-28: heredoc 본문·문자열 안의 "git commit" 을 실제 커밋으로 오인해 차단하던 오탐 수정.
+#   ① heredoc 본문 제거 → ② 명령 위치(맨 앞 · ; && || | 다음)의 git [... -C dir] commit 만 커밋으로 본다.
+def strip_heredocs(text):
+    out, lines, i = [], text.split("\n"), 0
+    while i < len(lines):
+        out.append(lines[i])
+        m = re.search(r"<<-?\s*['\"]?(\w+)['\"]?", lines[i])
+        if m:
+            end, i = m.group(1), i + 1
+            while i < len(lines) and lines[i].strip() != end:
+                i += 1
+        i += 1
+    return "\n".join(out)
+
+cmd = strip_heredocs(cmd)
+if "git" not in cmd or "commit" not in cmd:
     print("SKIP\t"); raise SystemExit
 
 try:
-    tokens = shlex.split(cmd, posix=True)
+    lex = shlex.shlex(cmd, posix=True, punctuation_chars=True)
+    lex.whitespace_split = True
+    tokens = list(lex)
 except ValueError:
     print("SKIP\t"); raise SystemExit
 
+SEPARATORS = {";", "&&", "||", "|", "&", "(", ")", "\n"}
+commit_args = None
+at_command_start = True
+i = 0
+while i < len(tokens):
+    tok = tokens[i]
+    if tok in SEPARATORS:
+        at_command_start = True; i += 1; continue
+    if at_command_start and tok == "git":
+        j = i + 1
+        while j < len(tokens) and tokens[j].startswith("-"):   # git -C dir / -c k=v
+            j += 2 if tokens[j] in ("-C", "-c") else 1
+        if j < len(tokens) and tokens[j] == "commit":
+            k = j + 1
+            args = []
+            while k < len(tokens) and tokens[k] not in SEPARATORS:
+                args.append(tokens[k]); k += 1
+            commit_args = args
+            break
+    at_command_start = False
+    i += 1
+
+if commit_args is None or "--amend" in commit_args:
+    print("SKIP\t"); raise SystemExit
+if not any(a == "-m" or a.startswith("-m") or a.startswith("--message") for a in commit_args):
+    print("SKIP\t"); raise SystemExit   # -F 파일 · 에디터 커밋은 검사 대상 아님
+
 msg = ""
-for i, tok in enumerate(tokens):
-    if tok == "-m" and i + 1 < len(tokens):
-        msg = tokens[i + 1]; break
+for i, tok in enumerate(commit_args):
+    if tok == "-m" and i + 1 < len(commit_args):
+        msg = commit_args[i + 1]; break
     if tok.startswith("-m") and tok != "-m":
         msg = tok[2:]; break
     if tok.startswith("--message="):
         msg = tok[len("--message="):]; break
 
 # 태그 검증을 Python 안에서 직접 수행해 결과만 반환한다.
-import re
 first_line = msg.splitlines()[0].strip() if msg else ""
 if not first_line:
     print("BLOCK_EMPTY\t"); raise SystemExit

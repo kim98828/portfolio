@@ -46,12 +46,17 @@ git 으로 공유되며, Claude Code 가 매 세션(SessionStart 훅)에서 참�
 
 | Hook | 이벤트 | 동작 |
 |------|--------|------|
-| `detect-user-correction.sh` | UserPromptSubmit | 교정/확인 키워드 → 피드백 제안 (긍정 ≤200자) |
-| `bash-failure-analyzer.sh` | PostToolUseFailure | 실패 패턴 매칭 → 수정법 주입, 미매칭은 `harness-unmatched.log` 누적 |
+| `detect-user-correction.sh` | UserPromptSubmit | 교정/확인/언어("한국말로") 키워드 → 피드백 제안 (긍정 ≤200자, 슬래시 커맨드 제외) |
+| `detect-handoff-request.sh` | UserPromptSubmit | 중단·인계·재개 신호 → `/handoff` · `/todo` 절차 주입 |
+| `handoff-index.sh` | SessionStart | 진행 중 인계(HANDOFF) 문서 목록 주입 |
+| `bash-failure-analyzer.sh` | PostToolUseFailure | 실패 패턴 매칭 → 수정법 주입(additionalContext JSON), 미매칭은 `harness-unmatched.log` 누적 |
 | `session-reminder.sh` | SessionStart | 고신뢰 피드백 동적 주입 |
 | `check-commit-tag.sh` | PreToolUse(Bash) | 한국어 커밋 태그 강제 |
 | `check-secrets.sh` | PreToolUse(Bash) | 커밋 staged diff 에서 비밀키/금칙어 차단 |
 | `session-stop.sh` | Stop | 미커밋/미푸시 알림 + 관측 로그(`harness.log`) |
+
+> 훅 입력 필드는 공식 이름만: UserPromptSubmit=`prompt`, PostToolUseFailure=`error`, PreToolUse=`tool_input.command`.
+> 스모크 테스트도 실제 페이로드 모양으로 넣는다 — 2026-06~11 동안 잘못된 필드(`user_prompt`·`tool_output.stderr`)로 훅 2개가 죽어 있었고 테스트도 같은 잘못된 필드를 넣어 통과했다.
 
 ## 관측 로그
 

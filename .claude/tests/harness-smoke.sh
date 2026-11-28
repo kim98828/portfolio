@@ -34,19 +34,62 @@ echo "+NOTION_KEY=$FAKE_TOK" | grep -qEi 'ntn_[A-Za-z0-9]{20,}' \
 echo "+const x = 1" | grep -qEi 'ntn_[A-Za-z0-9]{20,}' \
   && bad "정상 코드 오탐" || ok "정상 코드 오탐 없음"
 
-echo "── bash-failure-analyzer.sh ──"
-run bash-failure-analyzer.sh '{"tool_input":{"command":"dir"},"tool_output":{"stderr":"bash: dir: command not found"}}'
+echo "── bash-failure-analyzer.sh (실제 페이로드: 최상위 error) ──"
+run bash-failure-analyzer.sh '{"tool_name":"Bash","tool_input":{"command":"dir"},"error":"bash: dir: command not found"}'
 echo "$OUT" | grep -q "Windows 명령" && ok "Windows 명령 패턴 탐지" || bad "Windows 명령 패턴 미탐지"
-run bash-failure-analyzer.sh '{"tool_input":{"command":"git push"},"tool_output":{"stderr":"! [rejected] main -> main (non-fast-forward)"}}'
+echo "$OUT" | grep -q '"additionalContext"' && ok "additionalContext JSON 출력" || bad "JSON 출력 아님 (Claude 에 안 보임)"
+run bash-failure-analyzer.sh '{"tool_name":"Bash","tool_input":{"command":"git push"},"error":"! [rejected] main -> main (non-fast-forward)"}'
 echo "$OUT" | grep -q "push 거부" && ok "push 거부 패턴 탐지" || bad "push 거부 패턴 미탐지"
+run bash-failure-analyzer.sh '{"tool_name":"Bash","tool_input":{"command":"sleep 99"},"error":"interrupted","is_interrupt":true}'
+[ -z "$OUT" ] && ok "사용자 중단은 무시" || bad "사용자 중단에 반응"
 
-echo "── detect-user-correction.sh ──"
-run detect-user-correction.sh '{"user_prompt":"그게 아니라 다시 해"}'
+echo "── detect-user-correction.sh (실제 페이로드: prompt) ──"
+run detect-user-correction.sh '{"prompt":"그게 아니라 다시 해"}'
 echo "$OUT" | grep -q "교정 감지" && ok "부정 교정 탐지" || bad "부정 교정 미탐지"
-run detect-user-correction.sh '{"user_prompt":"맞아 좋아"}'
+run detect-user-correction.sh '{"prompt":"맞아 좋아"}'
 echo "$OUT" | grep -q "확인 감지" && ok "긍정 확인 탐지" || bad "긍정 확인 미탐지"
-run detect-user-correction.sh '{"user_prompt":"index.html 의 헤더를 수정해줘"}'
+run detect-user-correction.sh '{"prompt":"뭐라는거야 한국말고대답해"}'
+echo "$OUT" | grep -q "언어/전달 교정" && ok "언어 교정 탐지" || bad "언어 교정 미탐지"
+run detect-user-correction.sh '{"prompt":"/commit 안돼"}'
+[ -z "$OUT" ] && ok "슬래시 커맨드 무시" || bad "슬래시 커맨드 오탐"
+run detect-user-correction.sh '{"prompt":"index.html 의 헤더를 수정해줘"}'
 [ -z "$OUT" ] && ok "일반 프롬프트 무반응" || bad "일반 프롬프트 오탐"
+
+echo "── detect-handoff-request.sh ──"
+run detect-handoff-request.sh '{"prompt":"시간상 오늘은 여기까지 하자"}'
+echo "$OUT" | grep -q "HANDOFF" && ok "중단 신호 탐지" || bad "중단 신호 미탐지"
+run detect-handoff-request.sh '{"prompt":"docs/role-lens 문서 보고 이어서 진행해줘"}'
+echo "$OUT" | grep -q "RESUME" && ok "재개 신호 탐지" || bad "재개 신호 미탐지"
+run detect-handoff-request.sh '{"prompt":"backlog 에 보류로 적어줘"}'
+[ -z "$OUT" ] && ok "backlog '보류' 오탐 없음" || bad "backlog '보류' 오탐"
+
+echo "── handoff-index.sh / scan_handoffs.py ──"
+TMPH=$(mktemp -d); TMPH=$(cygpath -m "$TMPH" 2>/dev/null || echo "$TMPH"); mkdir -p "$TMPH/docs/x"  # Windows python 은 /tmp 경로를 못 읽음
+printf '<!-- HANDOFF: 테스트 작업 | status: active | updated: 2026-01-01 -->\n# t\n## 다음 작업\n### 1. 첫 항목\n## 고민 기록\n### 2026-01-01 · 시작\n' > "$TMPH/docs/x/README.md"
+OUT=$(CLAUDE_PROJECT_DIR="$TMPH" bash "$HOOKS/handoff-index.sh" </dev/null)
+echo "$OUT" | grep -q "테스트 작업" && echo "$OUT" | grep -q "첫 항목" && ok "인계 문서 목록 주입" || bad "인계 문서 미탐지 ($OUT)"
+rm -rf "$TMPH"
+
+echo "── bash-failure-analyzer.sh 오탐 방지 ──"
+run bash-failure-analyzer.sh '{"tool_name":"Bash","tool_input":{"command":"bash t.sh"},"error":"── check-secrets.sh ── 태그 없는 커밋 차단 ... 결과: 1 실패"}'
+echo "$OUT" | grep -q "훅 차단" && bad "일반 출력의 '태그·차단' 문구를 훅 차단으로 오탐" || ok "훅 차단 오탐 없음"
+run bash-failure-analyzer.sh '{"tool_name":"Bash","tool_input":{"command":"git commit -m x"},"error":"[Harness — 차단] 커밋 메시지 맨 앞에 [태그] 가 없습니다."}'
+echo "$OUT" | grep -q "커밋 태그 훅 차단" && ok "실제 태그 차단 탐지" || bad "실제 태그 차단 미탐지"
+
+echo "── check-commit-tag.sh 오탐 방지 (heredoc · 문자열 안의 git commit) ──"
+run check-commit-tag.sh '{"tool_input":{"command":"python - <<EOF\nprint(\"git commit -m x\")\nEOF"}}'
+[ "$RC" = 0 ] && ok "heredoc 안 git commit 통과" || bad "heredoc 안 git commit 차단 (rc=$RC)"
+run check-commit-tag.sh '{"tool_input":{"command":"echo \"git commit -m nope\""}}'
+[ "$RC" = 0 ] && ok "문자열 안 git commit 통과" || bad "문자열 안 git commit 차단 (rc=$RC)"
+run check-commit-tag.sh '{"tool_input":{"command":"cd x && git -C . commit -m \"no tag\""}}'
+[ "$RC" = 2 ] && ok "&& 뒤 git -C commit 태그 없음 차단" || bad "&& 뒤 태그 없는 커밋 통과 (rc=$RC)"
+run check-commit-tag.sh '{"tool_input":{"command":"git add a && git commit -m \"[문서] 정리\""}}'
+[ "$RC" = 0 ] && ok "&& 뒤 태그 있는 커밋 통과" || bad "태그 있는 커밋 차단 (rc=$RC)"
+
+echo "── 회귀: 훅이 공식 필드명을 읽는가 ──"
+grep -q "d.get('prompt')" "$HOOKS/detect-user-correction.sh" && ok "detect-user-correction: prompt 필드" || bad "detect-user-correction 이 prompt 를 안 읽음"
+grep -q "d.get('prompt')" "$HOOKS/detect-handoff-request.sh" && ok "detect-handoff-request: prompt 필드" || bad "detect-handoff-request 가 prompt 를 안 읽음"
+grep -q 'd.get("error")' "$HOOKS/bash-failure-analyzer.sh" && ok "bash-failure-analyzer: error 필드" || bad "bash-failure-analyzer 가 error 를 안 읽음"
 
 echo "── session-stop.sh ──"
 run session-stop.sh '{"stop_hook_active":false}'

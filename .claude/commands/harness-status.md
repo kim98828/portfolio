@@ -1,7 +1,7 @@
 하네스(자동화 시스템) 상태를 점검해 보고합니다.
 
-1. **훅 등록 확인**: `.claude/settings.json` 의 hooks 블록에 6개 훅이 모두 연결돼 있는지 확인 — check-commit-tag, check-secrets (PreToolUse), bash-failure-analyzer (PostToolUseFailure), session-reminder (SessionStart), detect-user-correction (UserPromptSubmit), session-stop (Stop).
-2. **훅 파일 존재**: `.claude/hooks/*.sh` 6개 파일 존재 확인.
+1. **훅 등록 확인**: `.claude/settings.json` 의 hooks 블록에 8개 훅이 모두 연결돼 있는지 확인 — check-commit-tag, check-secrets (PreToolUse), bash-failure-analyzer (PostToolUseFailure), session-reminder · handoff-index (SessionStart), detect-user-correction · detect-handoff-request (UserPromptSubmit), session-stop (Stop).
+2. **훅 파일 존재**: `.claude/hooks/*.sh` 8개 파일 + `.claude/skills/{handoff,todo}/SKILL.md` · `scan_handoffs.py` 존재 확인.
 3. **스모크 테스트 실행**: `bash .claude/tests/harness-smoke.sh` 를 실행해 전 훅 통과 여부를 보고(통과/실패 수). 실패가 있으면 어떤 검사인지 명시.
 4. **피드백 통계**: `.claude/feedback/*.md` 를 파싱해 카테고리별 엔트리 수, confidence 분포, 승격 대기(5/5 미반영) 건수 요약.
 5. **승격 대기 목록**: 5/5 도달했으나 CLAUDE.md 미반영 엔트리가 있으면 `/promote` 제안.
