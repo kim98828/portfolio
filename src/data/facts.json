@@ -1,0 +1,71 @@
+{
+  "_doc": "포트폴리오·이력서에 노출되는 사실 수치의 단일 정본. 바꾸면 node scripts/facts.mjs apply 로 모든 표면에 반영. 측정 가능한 값은 bash .claude/sync/collect-facts.sh 가 원본 소스에서 다시 재서 차이를 알려준다.",
+  "as_of": "2026-11-28",
+  "facts": {
+    "years": {
+      "value": 6,
+      "label": "개발 경력(년)",
+      "measure": "manual"
+    },
+    "total_commits": {
+      "value": 2394,
+      "label": "전체 커밋(XROOM + 현직)",
+      "measure": "xroom_commits + dnable_commits"
+    },
+    "xroom_commits": {
+      "value": 960,
+      "label": "XROOM 커밋",
+      "measure": "manual (전 직장 저장소, 재측정 불가)"
+    },
+    "dnable_commits": {
+      "value": 1434,
+      "label": "현직 본인 커밋 (3개 저장소)",
+      "measure": "git log --all --author=kim98828 --no-merges"
+    },
+    "dnable_months": {
+      "value": 10,
+      "label": "현직 커밋 기간(개월)",
+      "measure": "첫 커밋 ~ 오늘"
+    },
+    "engine_blocks": {
+      "value": 922,
+      "label": "엔진 수정 블록",
+      "measure": "엔진 저장소 수정 마커 시작 줄 수 (collect-facts --blame 이면 본인 작성분만) — 2026-11-28 blame 확인: 922블록 전부 본인"
+    },
+    "engine_files": {
+      "value": 223,
+      "label": "엔진 수정 파일",
+      "measure": "엔진 저장소 수정 마커가 있는 파일 수"
+    },
+    "render_phases": {
+      "value": 43,
+      "label": "렌더링 문서 Phase",
+      "measure": "manual"
+    },
+    "harness_commands": {
+      "value": 30,
+      "label": "슬래시 커맨드",
+      "measure": ".claude/commands/*.md (_category-map 제외)"
+    },
+    "harness_hooks": {
+      "value": 13,
+      "label": "훅(전체)",
+      "measure": ".claude/hooks/*.sh"
+    },
+    "studio_size": {
+      "value": 30,
+      "label": "조직 규모(인)",
+      "measure": "manual"
+    },
+    "artists": {
+      "value": 15,
+      "label": "프리빌드 배포 대상 아티스트(인 이상)",
+      "measure": "manual"
+    },
+    "classes": {
+      "value": 75,
+      "label": "C++ 클래스(+)",
+      "measure": "manual"
+    }
+  }
+}

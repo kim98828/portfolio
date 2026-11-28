@@ -23,6 +23,7 @@ body{
   background:var(--bg); color:var(--tx);
   font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic',sans-serif;
   font-size:13px; line-height:1.45; letter-spacing:-.01em;
+  word-break:keep-all; overflow-wrap:break-word; /* 한글 어절 단위 줄바꿈 */
   padding:24px 16px;
 }
 .sheet{
@@ -182,7 +183,7 @@ section:last-child{margin-bottom:0}
          — 기술을 성과로 끝맺는 사이클 전체를 수행했습니다.</p>
     </div>
     <div class="meta">
-      <div><b>Engineer</b> · 6년+</div>
+      <div><b>Engineer</b> · <span data-fact="years" data-fmt="{}년+">6년+</span></div>
       <div><a href="mailto:kim98828@gmail.com">kim98828@gmail.com</a></div>
       <div><a href="https://github.com/kim98828">github.com/kim98828</a></div>
       <div>동원대학교 게임콘텐츠과 · GPA 4.0/4.5</div>
@@ -194,7 +195,7 @@ section:last-child{margin-bottom:0}
     <div><div class="n">2</div><div class="l">Global Awards</div></div>
     <div><div class="n">4</div><div class="l">납품 · 인증</div></div>
     <div><div class="n">14</div><div class="l">Projects</div></div>
-    <div><div class="n">960+</div><div class="l">Product Commits</div></div>
+    <div><div class="n" data-fact="xroom_commits" data-fmt="{}+">960+</div><div class="l">Product Commits</div></div>
     <div><div class="n">3년 4개월</div><div class="l">Team Lead</div></div>
   </div>
 
@@ -229,7 +230,7 @@ section:last-child{margin-bottom:0}
         <article class="grp">
           <div class="grp-t">메인 프로덕트 XROOM<small>기획 · 개발 · 운영 총괄</small></div>
           <ul>
-            <li>연구개발 계획서부터 <b>핵심 시스템 전체를 1인 개발</b> (960+ 커밋)</li>
+            <li>연구개발 계획서부터 <b>핵심 시스템 전체를 1인 개발</b> (<span data-fact="xroom_commits" data-fmt="{}+">960+</span> 커밋)</li>
             <li>NDI · FFmpeg · BlackMagic 캡처보드 · MediaPipe · WebRTC <b>플러그인 직접 제작·연동</b></li>
             <li>데디케이티드 서버 아키텍처 기획·개발, MVVM UI/UX, 애니메이션 런타임, 카메라·머티리얼</li>
             <li>3D 씬 전체 직렬화 Save/Load, 크로마키 실시간 합성, Pixel Streaming 인프라</li>
@@ -289,9 +290,9 @@ section:last-child{margin-bottom:0}
       <section>
         <h2>Current</h2>
         <div class="prev"><b>DNABLE</b> · 리드 개발자 <span>2025.07 ~ 현재</span><br>
-          UE5 커스텀 엔진 포크를 단독 구축(160파일/475블록)하고 <b>NPR 셰이딩 모델을 엔진 소스에
-          신규 등록</b>(전용 9번째 MRT). 4채널 SDI+NDI 방송 아키텍처,
-          30인 조직 파이프라인 자동화를 담당.</div>
+          UE5 커스텀 엔진 포크를 단독 구축(<span data-fact="engine_files">223</span>파일/<span data-fact="engine_blocks">922</span>블록)하고 <b>NPR 셰이딩을 엔진 소스에 구현</b>,
+          UE 5.8에서 Substrate 병렬 BSDF로 이관. 4채널 SDI+NDI 방송 아키텍처, 렌더 전송·검증 파이프라인,
+          <span data-fact="studio_size" data-fmt="{}인">30인</span> 조직 파이프라인 자동화를 담당.</div>
         <div class="prev"><b>한영시스텍</b> · 삼성 SDS 서비스 운영 <span>2020.11 ~ 2021.12</span><br>
           삼성페이·패스·뮤직 등 주요 서비스 인프라 운영, 네트워크 관리 및 장애 대응.</div>
       </section>
