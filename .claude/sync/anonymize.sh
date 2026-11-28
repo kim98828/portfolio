@@ -28,9 +28,14 @@ if mp and os.path.isfile(mp):
             real, port = real.strip(), port.strip()
             if real:
                 pairs.append((real, port))
+def term_rx(t):
+    e = re.escape(t)
+    if re.fullmatch(r"[A-Z0-9_]+", t) and re.search(r"[A-Z]", t):
+        return re.compile(e + r"|(?i:(?<![A-Za-z])" + e + r"(?![A-Za-z]))")
+    return re.compile(e, re.IGNORECASE)
 pairs.sort(key=lambda p: len(p[0]), reverse=True)
 for real, port in pairs:
-    text = re.sub(re.escape(real), port, text, flags=re.IGNORECASE)
+    text = term_rx(real).sub(lambda m: port, text)
 sys.stdout.write(text)
 '
 MAP_FILE="$MAP" PYTHONIOENCODING=utf-8 "$PB" -c "$CODE"

@@ -20,7 +20,7 @@ fi
 OUT=$(CONTENT_TEXT="$CONTENT" SRC="$SRC" \
   MAP_FILE="$PROJ/.claude/sync/anonymize-map.tsv" BLOCK_FILE="$PROJ/.claude/secrets-blocklist.txt" \
   PYTHONIOENCODING=utf-8 "$PB" -c '
-import os, sys
+import os, sys, re
 sys.stdout.reconfigure(encoding="utf-8")
 content = os.environ.get("CONTENT_TEXT", "")
 
@@ -43,12 +43,18 @@ terms = load(os.environ.get("MAP_FILE"), True) + load(os.environ.get("BLOCK_FILE
 if not terms:
     print("WARN"); raise SystemExit
 
+def term_rx(t):
+    e = re.escape(t)
+    if re.fullmatch(r"[A-Z0-9_]+", t) and re.search(r"[A-Z]", t):
+        return re.compile(e + r"|(?i:(?<![A-Za-z])" + e + r"(?![A-Za-z]))")
+    return re.compile(e, re.IGNORECASE)
 low = content.lower()
 lines = content.splitlines()
 hits = []
 for t in terms:
-    if t.lower() in low:
-        ex = next((f"      {i+1}: {l.strip()[:140]}" for i,l in enumerate(lines) if t.lower() in l.lower()), "")
+    rx = term_rx(t)
+    if rx.search(content):
+        ex = next((f"      {i+1}: {l.strip()[:140]}" for i,l in enumerate(lines) if rx.search(l)), "")
         hits.append(f"  · 미익명화 {t!r}:\n{ex}")
 if hits:
     print("HIT")

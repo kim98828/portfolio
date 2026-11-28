@@ -91,9 +91,13 @@ def load_terms(path, tab_split):
 
 terms = [(t, "secrets-blocklist.txt") for t in load_terms(os.environ.get("BLOCK_FILE"), False)]
 terms += [(t, "anonymize-map.tsv")     for t in load_terms(os.environ.get("MAP_FILE"),   True)]
-low = added.lower()
+def term_rx(t):
+    e = re.escape(t)
+    if re.fullmatch(r"[A-Z0-9_]+", t) and re.search(r"[A-Z]", t):
+        return re.compile(e + r"|(?i:(?<![A-Za-z])" + e + r"(?![A-Za-z]))")
+    return re.compile(e, re.IGNORECASE)
 for t, src in terms:
-    if t.lower() in low:
+    if term_rx(t).search(added):
         hits.append(f"  · 금칙어/미익명화 노출: {t!r} ({src})")
 
 if hits:
