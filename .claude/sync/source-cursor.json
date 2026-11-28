@@ -1,6 +1,6 @@
 {
-  "last_synced_sha": "9d702c8273637dd3399d0f3238674ac03bc8ebe4",
-  "last_synced_version": "1.56.0",
-  "last_synced_date": "2026-11-13",
+  "last_synced_sha": "edda55cd7ac84b694d05c777c13cc289a5a076f4",
+  "last_synced_version": "1.74.2",
+  "last_synced_date": "2026-11-28",
   "_note": "동기화 커서. /sync-dev 완료 시 collect-source 의 NEXT_SHA/NEXT_VERSION 으로 갱신. SHA만 저장(내부 커밋 메시지/명칭 비저장)."
 }
