@@ -74,7 +74,8 @@ fi
 
 # ── 긍정 확인 키워드 ──
 POSITIVE_PATTERNS="맞아|좋아|그래 그거야|정확해|그게 맞|잘했|완벽"
-if echo "$CLEAN_PROMPT" | grep -qE "$POSITIVE_PATTERNS"; then
+# 질문("~맞아?", "~맞는지")은 확인이 아니라 검증 요청이다 (2026-11-28 오탐: "업데이트가 잘 되고 있는 건 맞아?")
+if echo "$CLEAN_PROMPT" | grep -qE "$POSITIVE_PATTERNS" && ! echo "$CLEAN_PROMPT" | grep -qE "(맞아|좋아|정확해|그게 맞)[^ ]{0,3}\?|맞는지|맞나"; then
   # 200자 미만: "맞아, 그리고 X도..." 같은 긴 확인도 포착 (긴 새 작업지시는 위 500자 컷에서 제외)
   if [ "$PROMPT_LEN" -lt 200 ]; then
     echo "[$(date '+%F %T')] confirmation detected (positive)" >> "$CLAUDE_PROJECT_DIR/.claude/harness.log" 2>/dev/null

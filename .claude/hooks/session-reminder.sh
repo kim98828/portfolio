@@ -23,6 +23,7 @@ cat <<'STATIC'
    - 동일 실수 반복 → confidence +1. 5/5 도달 → /promote 로 CLAUDE.md 승격 제안.
    - 발생 즉시 제안. 대화 끝에 몰아서 확인 금지.
 9. 작업 중단·인계: "다음에 이어서/시간상 못 끝냄" → /handoff (저장소 문서가 정본, 메모리 아님). 재개·할 일 → /todo.
+10. 콘텐츠 표면은 4곳(메인 · 이력서 2종 · 블로그)이 함께 움직인다. 수치는 src/data/facts.json 한 곳만 고치고 node scripts/facts.mjs apply. 개발내용 최신화 때는 surface-report · collect-facts 로 전 표면 점검.
 STATIC
 
 # feedback/*.md 의 confidence 점수를 파싱해 고신뢰/승격대기/최근 엔트리를 주입

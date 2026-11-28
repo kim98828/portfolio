@@ -23,14 +23,26 @@
 - 이후 `bash .claude/sync/check-anon.sh` 로 초안을 검사한다(임시파일에 쓰고 인자로 전달하거나 stdin). exit 2 면 남은 실제 명칭을 모두 치환/매핑 추가 후 재검사. **통과(exit 0)할 때까지 4단계로 넘어가지 않는다.**
 - 매핑에 없는 새 내부 명칭을 발견하면 사용자에게 "anonymize-map.tsv 에 `실제명칭<TAB>표기` 추가할까요?" 제안.
 
+## 3.5 표면 전수 점검 (필수 — 블로그만 갱신하고 끝내지 않는다)
+> 2026-11-28 교정: 개발내용 최신화가 blogData 만 갱신해 이력서 2종·메인 수치가 2.5개월 낡아 있었다("한 장짜리와 같이 업데이트되는 게 맞아?").
+- `bash .claude/sync/collect-facts.sh` — 원본 소스에서 커밋 수·엔진 마커·커맨드·훅을 다시 재서 `src/data/facts.json` 과 비교. Δ 가 있으면 초안에 **수치 변경표**(키 · 현재 → 측정 · 측정 방법)로 포함. 엔진 마커를 본인 성과로 쓸 때는 `--blame`.
+- `bash .claude/sync/surface-report.sh` — `index.html` · `resume.html` · `resume-product.html` · `blogData` · `codeData` 별 마지막 수정일. **⚠ 표면은 이번 성과를 반영할지 하나씩 판단**해 초안에 넣는다:
+  - `resume.html`(엔진·파이프라인) — 해당 영역 bullet 에 한 줄 추가/교체, Selected Impact
+  - `resume-product.html`(프로덕트·R&D) — 하단 Current 요약이 현직 최신 상태와 맞는지(구조 변경 시 특히)
+  - `index.html` — About · Career bullet · 프로젝트 카드 기능 목록 · 인사이트 본문이 새 사실과 모순되지 않는지
+  - 반영하지 않기로 한 표면도 "변경 없음 — 이유" 로 초안에 적는다(조용히 건너뛰지 않는다)
+- 숫자는 표면에 직접 쓰지 않는다 — `facts.json` 을 고치고 `node scripts/facts.mjs apply`. 새 숫자가 생기면 `<span data-fact="키">` 로 표기하고 facts.json 에 키 추가.
+
 ## 4. 초안 제안 (승인 대기)
-- 반영 대상 분배: 성과 서사 → `src/data/blogData.js` 카드, 기술 아키텍처 → `src/data/codeData.js` 팝업.
+- 반영 대상 분배: 성과 서사 → `src/data/blogData.js` 카드, 기술 아키텍처 → `src/data/codeData.js` 팝업, **수치 → `facts.json`, 요약 → 이력서 2종 · 메인(3.5 결과)**.
 - 추가/수정할 엔트리의 **완성된 익명화 초안**을 보여주고, 어느 파일 어디에 들어갈지 명시한다.
 - "이대로 반영할까요?" 로 승인을 받는다. 승인 전 파일 수정 금지.
 
 ## 5. 반영 & 검증
 - 승인되면 blogData.js/codeData.js 에 엔트리를 추가(Edit/Write).
-- 반영 직후 `bash .claude/sync/check-anon.sh src/data/blogData.js src/data/codeData.js` 재검사(exit 0 확인).
+- 반영 직후 `bash .claude/sync/check-anon.sh src/data/blogData.js src/data/codeData.js index.html resume.html resume-product.html` 재검사(exit 0 확인).
+- `node scripts/facts.mjs check` (exit 0) — CI 도 같은 검사로 막는다.
+- 도식에 수치가 들어가면 `node docs/diagrams/build.mjs` 로 다시 렌더(도식도 facts.json 을 읽는다).
 - 가능하면 빌드/렌더 확인(`/run` 또는 npm build)으로 깨짐 없는지 점검.
 
 ## 6. 커서 갱신 & 커밋

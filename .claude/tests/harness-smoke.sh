@@ -86,6 +86,19 @@ run check-commit-tag.sh '{"tool_input":{"command":"cd x && git -C . commit -m \"
 run check-commit-tag.sh '{"tool_input":{"command":"git add a && git commit -m \"[문서] 정리\""}}'
 [ "$RC" = 0 ] && ok "&& 뒤 태그 있는 커밋 통과" || bad "태그 있는 커밋 차단 (rc=$RC)"
 
+run detect-user-correction.sh '{"prompt":"업데이트가 잘 되고 있는 건 맞아?"}'
+[ -z "$OUT" ] && ok "질문형 '맞아?' 는 긍정 확인 아님" || bad "질문형 '맞아?' 를 긍정 확인으로 오탐"
+
+echo "── facts.mjs (수치 정본 ↔ 표면) ──"
+TMPF=$(mktemp -d); TMPF=$(cygpath -m "$TMPF" 2>/dev/null || echo "$TMPF"); mkdir -p "$TMPF/src/data"
+printf '{"facts":{"n":{"value":1434,"label":"t"}}}' > "$TMPF/src/data/facts.json"
+printf '<p><span data-fact="n">1,434</span> <b data-fact="n" data-fmt="{}+">1,434+</b></p>' > "$TMPF/index.html"
+(cd "$TMPF" && node "$CLAUDE_PROJECT_DIR/scripts/facts.mjs" check >/dev/null 2>&1); [ $? = 0 ] && ok "정본과 같은 표면 통과" || bad "일치하는 표면을 불일치로 판정"
+printf '<p><span data-fact="n">1,010</span></p>' > "$TMPF/resume.html"
+(cd "$TMPF" && node "$CLAUDE_PROJECT_DIR/scripts/facts.mjs" check >/dev/null 2>&1); [ $? = 1 ] && ok "낡은 수치 검출(exit 1)" || bad "낡은 수치 미검출"
+(cd "$TMPF" && node "$CLAUDE_PROJECT_DIR/scripts/facts.mjs" apply >/dev/null 2>&1 && node "$CLAUDE_PROJECT_DIR/scripts/facts.mjs" check >/dev/null 2>&1); [ $? = 0 ] && grep -q '>1,434<' "$TMPF/resume.html" && ok "apply 로 표면 갱신" || bad "apply 후에도 불일치"
+rm -rf "$TMPF"
+
 echo "── 회귀: 훅이 공식 필드명을 읽는가 ──"
 grep -q "d.get('prompt')" "$HOOKS/detect-user-correction.sh" && ok "detect-user-correction: prompt 필드" || bad "detect-user-correction 이 prompt 를 안 읽음"
 grep -q "d.get('prompt')" "$HOOKS/detect-handoff-request.sh" && ok "detect-handoff-request: prompt 필드" || bad "detect-handoff-request 가 prompt 를 안 읽음"
@@ -114,6 +127,14 @@ CLAUDE_PROJECT_DIR="$TMPD" bash "$SYNC/check-anon.sh" "$TMPD/draft.txt" >/dev/nu
 echo "여기는 익명플랫폼 이야기" > "$TMPD/clean.txt"
 CLAUDE_PROJECT_DIR="$TMPD" bash "$SYNC/check-anon.sh" "$TMPD/clean.txt" >/dev/null 2>&1
 [ $? = 0 ] && ok "깨끗한 텍스트 통과(exit 0)" || bad "깨끗한 텍스트 오차단"
+printf 'ABBR	약어표기
+' >> "$TMPD/.claude/sync/anonymize-map.tsv"
+echo '<g transform="xabbrx(1)">' > "$TMPD/word.txt"
+CLAUDE_PROJECT_DIR="$TMPD" bash "$SYNC/check-anon.sh" "$TMPD/word.txt" >/dev/null 2>&1
+[ $? = 0 ] && ok "대문자 약어: 영단어 속 부분문자열 오탐 없음" || bad "대문자 약어가 영단어 속에서 오탐"
+echo 'ABBRToon 그리고 abbr://x' > "$TMPD/abbr.txt"
+CLAUDE_PROJECT_DIR="$TMPD" bash "$SYNC/check-anon.sh" "$TMPD/abbr.txt" >/dev/null 2>&1
+[ $? = 2 ] && ok "대문자 약어: 합성어·소문자 단독 사용은 차단" || bad "대문자 약어 합성어/소문자 사용 미차단"
 rm -rf "$TMPD"
 
 echo ""

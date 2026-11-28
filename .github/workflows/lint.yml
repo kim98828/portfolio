@@ -52,6 +52,9 @@ jobs:
           npm install stylelint stylelint-config-standard
           npx stylelint "src/**/*.css" --formatter compact
 
+      - name: Facts consistency (메인 · 이력서 수치가 src/data/facts.json 과 일치)
+        run: node scripts/facts.mjs check
+
       - name: Syntax check JS (ES modules)
         run: |
           for f in src/main.js src/modules/*.js src/data/*.js; do
