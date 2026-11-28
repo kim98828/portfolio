@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1408" height="768" viewBox="0 0 1408 768">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d0d14"/>
+      <stop offset="1" stop-color="#101020"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.035"/>
+    </pattern>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="#3b0d0d"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#ef4444" stroke-width="4" stroke-opacity="0.55"/>
+    </pattern>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#a1a1aa"/>
+    </marker>
+    <marker id="arG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#34d399"/>
+    </marker>
+    <style>
+      text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #e4e4e7; }
+      .h1 { font-size: 40px; font-weight: 800; letter-spacing: -0.5px; }
+      .sub { font-size: 20px; fill: #a1a1aa; }
+      .cap { font-size: 13px; font-weight: 700; letter-spacing: 2px; }
+      .t { font-size: 24px; font-weight: 700; }
+      .lane { font-size: 15px; font-weight: 700; fill: #c4c4cc; }
+      .lane2 { font-size: 13px; fill: #71717a; }
+      .blk { font-size: 14px; font-weight: 700; }
+      .b { font-size: 17px; fill: #c4c4cc; }
+      .s { font-size: 14px; fill: #8b8b96; }
+      .mono { font-family: 'Consolas', 'Fira Code', monospace; }
+    </style>
+  </defs>
+
+  <rect width="1408" height="768" fill="url(#bg)"/>
+  <rect width="1408" height="768" fill="url(#grid)"/>
+  <rect x="0" y="0" width="1408" height="4" fill="url(#brand)"/>
+
+  <text x="64" y="86" class="h1">Lock vs Lock-Free</text>
+  <text x="64" y="122" class="sub">게임 스레드와 애니메이션 스레드가 5인 모캡 데이터를 동시에 쓰고 읽을 때</text>
+
+  <!-- ═══════ 왼쪽: Mutex ═══════ -->
+  <g transform="translate(64 160)">
+    <rect width="624" height="480" rx="18" fill="#12121a" stroke="#27273a"/>
+    <text x="28" y="44" class="cap" style="fill:#f87171">MUTEX LOCK</text>
+    <text x="28" y="80" class="t">쓰는 동안 읽는 쪽이 기다린다</text>
+
+    <!-- 레인 라벨 -->
+    <text x="28" y="146" class="lane">Animation</text><text x="28" y="164" class="lane2">쓰기</text>
+    <text x="28" y="236" class="lane">Game</text><text x="28" y="254" class="lane2">읽기</text>
+    <line x1="132" y1="112" x2="132" y2="290" stroke="#27273a"/>
+
+    <!-- Anim 쓰기: lock 보유 -->
+    <rect x="200" y="128" width="210" height="40" rx="8" fill="#78350f" stroke="#fbbf24"/>
+    <text x="216" y="154" class="blk" style="fill:#fde68a">🔒 lock · 데이터 쓰기</text>
+
+    <!-- Game 읽기: 읽기 → 대기 → 읽기 -->
+    <rect x="140" y="218" width="58" height="40" rx="8" fill="#1e3a5f" stroke="#60a5fa"/>
+    <rect x="200" y="218" width="210" height="40" rx="8" fill="url(#hatch)" stroke="#ef4444"/>
+    <text x="252" y="244" class="blk" style="fill:#fecaca">대기 (blocked)</text>
+    <rect x="412" y="218" width="160" height="40" rx="8" fill="#1e3a5f" stroke="#60a5fa"/>
+    <text x="436" y="244" class="blk" style="fill:#bfdbfe">읽기 재개</text>
+
+    <!-- 프레임 예산선 -->
+    <line x1="530" y1="108" x2="530" y2="292" stroke="#f87171" stroke-width="2" stroke-dasharray="6 6"/>
+    <text x="490" y="104" class="s mono" style="fill:#f87171">16.6ms</text>
+    <circle cx="596" cy="238" r="14" fill="#ef4444"/>
+    <path d="M590 232L602 244M602 232L590 244" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- 시간축 -->
+    <line x1="140" y1="300" x2="600" y2="300" stroke="#52525b" marker-end="url(#ar)"/>
+    <text x="566" y="324" class="s">시간</text>
+
+    <!-- 설명 -->
+    <g transform="translate(28 360)">
+      <rect width="568" height="92" rx="12" fill="#1f0f12" stroke="#7f1d1d"/>
+      <text x="22" y="38" class="b" style="fill:#fecaca">읽는 스레드가 쓰기 끝날 때까지 멈춤</text>
+      <text x="22" y="68" class="s">대기 시간만큼 프레임 예산을 넘어 → 프레임 드롭</text>
+    </g>
+  </g>
+
+  <!-- ═══════ 오른쪽: Atomic Swap ═══════ -->
+  <g transform="translate(720 160)">
+    <rect width="624" height="480" rx="18" fill="#12121a" stroke="#27273a"/>
+    <text x="28" y="44" class="cap" style="fill:#34d399">TSHAREDPTR ATOMIC SWAP</text>
+    <text x="28" y="80" class="t">새 스냅샷을 만들고 포인터만 바꾼다</text>
+
+    <text x="28" y="146" class="lane">Animation</text><text x="28" y="164" class="lane2">쓰기</text>
+    <text x="28" y="236" class="lane">Game</text><text x="28" y="254" class="lane2">읽기</text>
+    <line x1="132" y1="112" x2="132" y2="290" stroke="#27273a"/>
+
+    <!-- Anim: 새 스냅샷 v2 만들기 → swap -->
+    <rect x="200" y="128" width="200" height="40" rx="8" fill="#14532d" stroke="#34d399"/>
+    <text x="216" y="154" class="blk" style="fill:#bbf7d0">v2 스냅샷 만들기</text>
+    <!-- swap 마커 -->
+    <path d="M412 148 l12 -12 l12 12 l-12 12z" fill="#34d399"/>
+    <text x="404" y="124" class="s mono" style="fill:#34d399">swap</text>
+    <line x1="424" y1="160" x2="424" y2="216" stroke="#34d399" stroke-width="2" stroke-dasharray="4 4"/>
+
+    <!-- Game: v1 계속 읽기 → v2 읽기 -->
+    <rect x="140" y="218" width="282" height="40" rx="8" fill="#1e3a5f" stroke="#60a5fa"/>
+    <text x="160" y="244" class="blk" style="fill:#bfdbfe">v1 읽기 (그대로 유효)</text>
+    <rect x="426" y="218" width="100" height="40" rx="8" fill="#1e3a5f" stroke="#34d399"/>
+    <text x="442" y="244" class="blk" style="fill:#bbf7d0">v2 읽기</text>
+
+    <line x1="550" y1="108" x2="550" y2="292" stroke="#34d399" stroke-width="2" stroke-dasharray="6 6"/>
+    <text x="510" y="104" class="s mono" style="fill:#34d399">16.6ms</text>
+    <circle cx="584" cy="238" r="14" fill="#10b981"/>
+    <path d="M577 238l5 5l9 -10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <line x1="140" y1="300" x2="600" y2="300" stroke="#52525b" marker-end="url(#ar)"/>
+    <text x="566" y="324" class="s">시간</text>
+
+    <!-- 포인터 도식 -->
+    <g transform="translate(28 352)">
+      <rect width="568" height="100" rx="12" fill="#0d1f17" stroke="#14532d"/>
+      <rect x="22" y="30" width="132" height="40" rx="8" fill="#1a1a25" stroke="#818cf8"/>
+      <text x="38" y="56" class="blk mono" style="fill:#c7d2fe">SharedPtr</text>
+      <path d="M154 50 H246" stroke="#34d399" stroke-width="2.5" marker-end="url(#arG)"/>
+      <rect x="252" y="30" width="64" height="40" rx="8" fill="#14532d" stroke="#34d399"/>
+      <text x="268" y="56" class="blk" style="fill:#bbf7d0">v2</text>
+      <rect x="332" y="30" width="64" height="40" rx="8" fill="#1a1a25" stroke="#52525b" stroke-dasharray="5 4"/>
+      <text x="348" y="56" class="blk" style="fill:#a1a1aa">v1</text>
+      <text x="414" y="46" class="s">읽던 쪽이 놓으면</text>
+      <text x="414" y="68" class="s">참조 카운트로 해제</text>
+    </g>
+  </g>
+
+  <g transform="translate(64 676)">
+    <rect width="1280" height="56" rx="12" fill="#12121a" stroke="#27273a"/>
+    <rect x="0" y="0" width="6" height="56" rx="3" fill="url(#brand)"/>
+    <text x="28" y="35" class="b" style="fill:#e4e4e7">읽기는 절대 기다리지 않는다 — 쓰기는 새 객체를 만들고, 교체는 포인터 한 번의 원자적 연산</text>
+  </g>
+</svg>

@@ -8,8 +8,8 @@
     --bg-card: #12121a;
     --bg-card-hover: #1a1a25;
     --text-primary: #e4e4e7;
-    --text-secondary: #a1a1aa;
-    --text-muted: #71717a;
+    --text-secondary: #b9b9c2;
+    --text-muted: #8e8e99;
     --accent: #6366f1;
     --accent-light: #818cf8;
     --accent-2: #06b6d4;
@@ -17,7 +17,9 @@
     --border: #1e1e2a;
     --border-light: #27273a;
     --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-code: 'Fira Code', monospace;
+
+    /* Fira Code 에는 한글이 없다 — generic monospace 로 떨어지면 굴림체 같은 픽셀 글꼴이 나오므로 한글 글꼴을 먼저 둔다 */
+    --font-code: 'Fira Code', Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', monospace;
     --radius: 12px;
     --radius-lg: 20px;
     --shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
@@ -72,6 +74,10 @@ body {
     line-height: 1.7;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+
+    /* 한글은 어절 단위로 줄바꿈 — 없으면 "작성부/터"처럼 단어 중간이 잘린다. 긴 URL 등은 overflow-wrap 이 처리 */
+    word-break: keep-all;
+    overflow-wrap: break-word;
 }
 
 a {
@@ -198,6 +204,9 @@ img {
     align-items: center;
     justify-content: center;
     overflow: hidden;
+
+    /* 고정 내비 높이만큼 — 내용이 화면보다 긴 모바일에서 상단 배지가 내비에 가려지던 문제 */
+    padding: 96px 0 48px;
 }
 
 .hero-bg {
@@ -507,11 +516,13 @@ img {
     font-size: 0.95rem;
 }
 
+/* 2단 그리드 밖 전체 폭 — 텍스트 열 안에 두면 도식 글자가 읽히지 않는다 */
 .about-image {
+    display: block;
     width: 100%;
     border-radius: var(--radius);
     border: 1px solid var(--border);
-    margin-top: 8px;
+    margin-top: 56px;
 }
 
 .about-info {
@@ -995,14 +1006,17 @@ img {
 }
 
 .insight-body p {
-    font-size: 0.9rem;
+    max-width: 44em; /* 한 줄 75자 → 약 44자: 한글 본문은 35~45자가 읽기 편하다 */
+    font-size: 1rem;
     color: var(--text-secondary);
-    line-height: 1.8;
+    line-height: 1.85;
     margin-bottom: 14px;
 }
 
+/* 강조가 많을수록(63곳) 색까지 바꾸면 문단이 조각나 보인다 — 굵기만 */
 .insight-body strong {
-    color: var(--accent-light);
+    color: var(--text-primary);
+    font-weight: 600;
 }
 
 .insight-body em {
@@ -1035,8 +1049,8 @@ img {
     gap: 12px;
     padding: 10px 14px;
     border-radius: 8px;
-    font-size: 0.8rem;
-    line-height: 1.5;
+    font-size: 0.88rem;
+    line-height: 1.6;
 }
 
 .comparison-item.pro {
@@ -1543,8 +1557,27 @@ img {
 .msg-btn {
     width: 100%;
     padding: 14px;
+    border: none;
     border-radius: var(--radius);
     margin-top: 4px;
+    background: var(--accent-gradient);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.25);
+    transition: var(--transition);
+}
+
+.msg-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 30px rgba(99, 102, 241, 0.4);
+}
+
+.msg-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
 }
 
 .msg-status {
@@ -1779,7 +1812,7 @@ img {
 }
 
 .blog-category-count {
-    font-family: 'Fira Code', monospace;
+    font-family: var(--font-code);
     font-size: 0.72rem;
     font-weight: 600;
     color: var(--cat-accent, var(--accent));
@@ -1805,7 +1838,7 @@ img {
     align-self: flex-start;
     margin-top: 1.2rem;
     padding: 0.5rem 1rem;
-    font-family: 'Fira Code', monospace;
+    font-family: var(--font-code);
     font-size: 0.8rem;
     font-weight: 500;
     color: var(--text-secondary);
@@ -1898,14 +1931,16 @@ img {
 .blog-tag[data-tag="Delivery"] { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
 
 .blog-card-title {
+    min-width: 0;
     font-size: 0.95rem;
     font-weight: 600;
     color: var(--text-primary);
     line-height: 1.4;
+    overflow-wrap: anywhere; /* "SDI·NDI·SRT·…" 처럼 끊을 곳 없는 긴 제목이 카드 밖으로 나가지 않게 */
 }
 
 .blog-card-problem {
-    font-size: 0.82rem;
+    font-size: 0.9rem;
     color: var(--text-secondary);
     line-height: 1.6;
     margin-bottom: 0;
@@ -2323,14 +2358,6 @@ img {
     .project-badge-container {
         justify-content: center;
     }
-
-    .qna-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .qna-card {
-        padding: 24px;
-    }
 }
 
 /* ============================================
@@ -2385,7 +2412,7 @@ img {
 }
 
 .qna-answer p {
-    font-size: 0.88rem;
+    font-size: 0.95rem;
     color: var(--text-secondary);
     line-height: 1.8;
     margin-bottom: 12px;
@@ -2398,6 +2425,17 @@ img {
 .qna-answer strong {
     color: var(--text-primary);
     font-weight: 600;
+}
+
+/* 반응형은 기본 규칙 뒤에 둬야 덮어쓴다 (앞에 있으면 2열이 이겨 모바일 가로 넘침) */
+@media (max-width: 768px) {
+    .qna-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .qna-card {
+        padding: 24px;
+    }
 }
 
 /* ---- View Transitions ---- */

@@ -1,0 +1,534 @@
+// 포트폴리오 도식 생성기 — SVG 를 만들고 public/images/*.webp 로 렌더한다.
+// 실행: node docs/diagrams/build.mjs            (전체)
+//       node docs/diagrams/build.mjs ndi cell   (이름 일부로 골라서)
+// 손으로 그린 SVG(dnable-ndi-sdi, dnable-thread-safety)는 그대로 두고 렌더만 한다.
+// 글꼴: Noto Sans KR / Malgun Gothic — 렌더하는 PC 의 시스템 글꼴로 래스터화된다.
+import sharp from 'sharp';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const DIR = 'docs/diagrams';
+// 사실 수치는 src/data/facts.json 이 정본 — 도식에 숫자를 직접 쓰지 않는다
+const FACT = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync('src/data/facts.json', 'utf8')).facts).map(([k, v]) => [k, v.value]));
+const IMG = 'public/images';
+const W = 1408, H = 768;
+
+// [선, 채운 면, 밝은 글자]
+const C = {
+  cyan: ['#22d3ee', '#0f1a22', '#a5f3fc'],
+  amber: ['#fbbf24', '#1d160b', '#fde68a'],
+  green: ['#34d399', '#0d1f17', '#bbf7d0'],
+  red: ['#f87171', '#1f0f12', '#fecaca'],
+  indigo: ['#818cf8', '#15152a', '#c7d2fe'],
+  violet: ['#a78bfa', '#17122a', '#ddd6fe'],
+  pink: ['#f472b6', '#1f0f1a', '#fbcfe8'],
+  gray: ['#3f3f46', '#1a1a25', '#e4e4e7'],
+};
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const tw = (t, size) => [...String(t)].reduce((w, ch) =>
+  w + (/[ᄀ-￿]/.test(ch) ? size * 0.98 : /[A-Z0-9]/.test(ch) ? size * 0.64 : size * 0.53), 0);
+
+function doc({ title, sub, body, footer }) {
+  const markers = Object.entries(C).map(([k, [c]]) =>
+    `<marker id="ar-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${k === 'gray' ? '#71717a' : c}"/></marker>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d0d14"/><stop offset="1" stop-color="#101020"/></linearGradient>
+<linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.035"/></pattern>
+<clipPath id="ball"><circle cx="0" cy="0" r="38"/></clipPath>
+${markers}
+<style>
+text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #e4e4e7; }
+.h1 { font-size: 40px; font-weight: 800; letter-spacing: -0.5px; }
+.sub { font-size: 20px; fill: #a1a1aa; }
+.cap { font-size: 13px; font-weight: 700; letter-spacing: 2px; }
+.b { font-size: 17px; fill: #c4c4cc; }
+.s { font-size: 14px; fill: #8b8b96; }
+.mono { font-family: 'Consolas', 'Fira Code', monospace; }
+</style>
+</defs>
+<rect width="${W}" height="${H}" fill="url(#bg)"/>
+<rect width="${W}" height="${H}" fill="url(#grid)"/>
+<rect width="${W}" height="4" fill="url(#brand)"/>
+<text x="64" y="86" class="h1">${esc(title)}</text>
+${sub ? `<text x="64" y="122" class="sub">${esc(sub)}</text>` : ''}
+${body}
+${footer ? `<g transform="translate(64 676)"><rect width="1280" height="56" rx="12" fill="#12121a" stroke="#27273a"/><rect width="6" height="56" rx="3" fill="url(#brand)"/><text x="28" y="35" class="b" style="fill:#e4e4e7">${esc(footer)}</text></g>` : ''}
+</svg>`;
+}
+
+// 카드: cap(작은 영문 라벨) · title · lines
+function box({ x, y, w, h, c = 'gray', cap, title, lines = [], ts = 20, ls = 15, lh = 23, hl = false, dot = false, center = false }) {
+  const [s, f, t] = C[c];
+  const plain = c === 'gray';
+  let o = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${plain ? '#1a1a25' : f}" stroke="${plain ? '#27273a' : s}" stroke-opacity="${plain ? 1 : 0.75}" stroke-width="${hl ? 2 : 1}"/>`;
+  const ax = center ? x + w / 2 : x + 20;
+  const anchor = center ? ' text-anchor="middle"' : '';
+  let cy = y;
+  if (cap) { cy += 30; o += `<text x="${ax}" y="${cy}" class="cap"${anchor} style="fill:${plain ? '#71717a' : s}">${esc(cap)}</text>`; }
+  if (title) {
+    cy += cap ? ts + 12 : ts + 14;
+    o += `<text x="${ax}" y="${cy}"${anchor} style="font-size:${ts}px;font-weight:700;fill:${plain || !hl ? '#e4e4e7' : t}">${esc(title)}</text>`;
+  }
+  cy += 8;
+  for (const line of lines) {
+    cy += lh;
+    if (dot) {
+      o += `<circle cx="${ax + 5}" cy="${cy - ls * 0.35}" r="3.5" fill="${plain ? '#71717a' : s}"/>`;
+      o += `<text x="${ax + 18}" y="${cy}" style="font-size:${ls}px;fill:#c4c4cc">${esc(line)}</text>`;
+    } else {
+      o += `<text x="${ax}" y="${cy}"${anchor} style="font-size:${ls}px;fill:#a1a1aa">${esc(line)}</text>`;
+    }
+  }
+  return o;
+}
+const panel = (x, y, w, h, cap, c = 'gray') =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="#12121a" stroke="#27273a"/>` +
+  (cap ? `<text x="${x + 24}" y="${y + 32}" class="cap" style="fill:${c === 'gray' ? '#71717a' : C[c][0]}">${esc(cap)}</text>` : '');
+const arrow = (x1, y1, x2, y2, c = 'gray', dash = false) =>
+  `<path d="M${x1} ${y1}L${x2} ${y2}" fill="none" stroke="${c === 'gray' ? '#52525b' : C[c][0]}" stroke-width="2.5"${dash ? ' stroke-dasharray="6 5"' : ''} marker-end="url(#ar-${c})"/>`;
+const curve = (d, c = 'gray', dash = false) =>
+  `<path d="${d}" fill="none" stroke="${c === 'gray' ? '#52525b' : C[c][0]}" stroke-width="2.5"${dash ? ' stroke-dasharray="6 5"' : ''} marker-end="url(#ar-${c})"/>`;
+function chip(x, y, text, c = 'gray', size = 15) {
+  const w = Math.round(tw(text, size) + 28);
+  const [s, f, t] = C[c];
+  return { w, svg: `<rect x="${x}" y="${y}" width="${w}" height="${size + 17}" rx="${(size + 17) / 2}" fill="${c === 'gray' ? '#1a1a25' : f}" stroke="${c === 'gray' ? '#3f3f46' : s}" stroke-opacity="0.8"/><text x="${x + 14}" y="${y + (size + 17) / 2 + size * 0.36}" style="font-size:${size}px;font-weight:600;fill:${c === 'gray' ? '#d4d4d8' : t}">${esc(text)}</text>` };
+}
+// 한 줄로 칩 나열 (화살표 연결 옵션)
+function chipRow(x, y, items, { c = 'gray', size = 15, gap = 12, arrows = false } = {}) {
+  let o = '', cx = x;
+  items.forEach((it, i) => {
+    const [text, col] = Array.isArray(it) ? it : [it, c];
+    const ch = chip(cx, y, text, col, size);
+    o += ch.svg;
+    cx += ch.w;
+    if (i < items.length - 1) {
+      if (arrows) { o += arrow(cx + 6, y + (size + 17) / 2, cx + gap + 22, y + (size + 17) / 2); cx += gap + 30; } else cx += gap;
+    }
+  });
+  return o;
+}
+const T = (x, y, text, style = '', cls = '') => `<text x="${x}" y="${y}"${cls ? ` class="${cls}"` : ''}${style ? ` style="${style}"` : ''}>${esc(text)}</text>`;
+
+// 셀 셰이딩 결과 구
+function ball(cx, cy, kind) {
+  if (kind === 'fake') return `<g transform="translate(${cx} ${cy})"><circle r="38" fill="#312e81"/><g clip-path="url(#ball)"><circle cx="-14" cy="-14" r="38" fill="#4f46e5"/><circle cx="-22" cy="-22" r="20" fill="#818cf8"/></g><circle r="38" fill="none" stroke="#0a0a0f" stroke-width="2"/></g>`;
+  return `<g transform="translate(${cx} ${cy})"><circle r="38" fill="#1e1b4b"/><g clip-path="url(#ball)"><circle cx="-16" cy="-12" r="38" fill="#6366f1"/><circle cx="-24" cy="-20" r="18" fill="#c7d2fe"/><path d="M27 -38 A38 38 0 0 1 38 0 A38 38 0 0 1 21 32 L15 28 A34 34 0 0 0 30 0 A34 34 0 0 0 21 -34z" fill="#22d3ee"/></g><circle r="38" fill="none" stroke="#0a0a0f" stroke-width="2"/></g>`;
+}
+
+// 가로 노드 줄 (같은 높이, 화살표 연결)
+function flow(x, y, h, nodes, { gap = 36, w } = {}) {
+  let o = '', cx = x;
+  nodes.forEach((n, i) => {
+    const nw = n.w || w;
+    o += box({ x: cx, y, w: nw, h, ts: 18, ls: 14, lh: 22, ...n });
+    if (i < nodes.length - 1) o += arrow(cx + nw + 4, y + h / 2, cx + nw + gap - 6, y + h / 2, n.ac || 'gray');
+    cx += nw + gap;
+  });
+  return o;
+}
+
+// ═════════════════════════ 도식 ═════════════════════════
+const D = {};
+
+D['dnable-cell-shading'] = () => doc({
+  title: '셀 셰이딩은 어디서 해야 하나',
+  sub: '조명 정보가 살아 있을 때 라이트별로 모으고, 셀(명암 계단) 결정은 마지막에 한 번',
+  body:
+    panel(48, 150, 1312, 164, '일반 POST-PROCESS 머티리얼', 'red') +
+    flow(64, 196, 98, [
+      { title: '메시 · 머티리얼', lines: ['기본 PBR 그대로'] },
+      { title: 'GBuffer', lines: ['툰 정보 없음'] },
+      { title: 'PBR 라이팅', lines: ['모든 라이트를 합산'] },
+      { title: '화면 색 양자화', lines: ['합쳐진 색만 보인다'], c: 'red', hl: true },
+    ], { w: 200, gap: 36 }) +
+    arrow(976, 245, 1002, 245) +
+    `<rect x="1008" y="196" width="336" height="98" rx="14" fill="#1a1a25" stroke="#27273a"/>` + ball(1058, 245, 'fake') +
+    T(1112, 238, '가짜 셀 셰이딩', 'font-size:18px;font-weight:700;fill:#fecaca') + T(1112, 264, '라이트 색·방향 구분 불가', '', 's') +
+
+    panel(48, 330, 1312, 330, '커스텀 엔진 · SUBSTRATE TOON BSDF', 'green') +
+    flow(64, 376, 116, [
+      { title: 'Toon BSDF 노드', lines: ['Substrate 병렬 타입', '부위 · 하이라이트 · 림 · 그림자'], c: 'green', hl: true },
+      { title: 'GBuffer', lines: ['툰 전용 셰이딩 ID', '추가 버퍼 없이 슬롯에 pack'], c: 'green', hl: true },
+      { title: '라이트별 툰 라이팅', lines: ['Key · Fill 따로 누적', 'Key 그림자는 보호'], c: 'green', hl: true },
+      { title: '툰 후처리', lines: ['LUT 셀 계단 · 암부 색', 'Scene Tint · 하이라이트/림'], c: 'green', hl: true },
+    ], { w: 200, gap: 36 }) +
+    arrow(976, 434, 1002, 434) +
+    `<rect x="1008" y="376" width="336" height="116" rx="14" fill="#1a1a25" stroke="#27273a"/>` + ball(1058, 434, 'toon') +
+    T(1112, 426, '정확한 툰 라이팅', 'font-size:18px;font-weight:700;fill:#bbf7d0') + T(1112, 452, '키 · 림 라이트가 각각 반응', '', 's') +
+    box({ x: 64, y: 512, w: 416, h: 132, c: 'indigo', cap: 'KEY 라이트', title: '명암 경계를 만든다', ts: 18, ls: 14, lh: 22, lines: ['정면도 × 그림자 × 광량 충족도', '기준 광량 이상이면 세기·거리와 무관한 경계'] }) +
+    box({ x: 496, y: 512, w: 416, h: 132, c: 'cyan', cap: 'FILL 라이트 (보조광)', title: '밝기와 색만 더한다', ts: 18, ls: 14, lh: 22, lines: ['Key가 드리운 그림자 · Key 배면은 못 밝힘', '암부 색조 · 하이라이트 광량에는 반영'] }) +
+    box({ x: 928, y: 512, w: 416, h: 132, c: 'violet', cap: 'LUT · 후처리', title: '라이트 합 → 셀 계단', ts: 18, ls: 14, lh: 22, lines: ['그림자 강제(0·0.5·1) · 암부 명도/채도', '환경광 묻어남(Scene Tint) · HDR 부스트'] }),
+  footer: '엔진 기본 Toon은 그대로 두고 커스텀 BSDF를 나란히 — 업그레이드해도 섞이지 않는다',
+});
+
+D['dnable-clearcoat-custom'] = () => {
+  const phases = [
+    { x: 64, c: 'amber', cap: 'PHASE 1 · 프로토타입', title: 'Clear Coat 채널 하이잭', items: ['기존 셰이딩 채널을 빌려 툰 구현', '기본 셀 셰이딩 · 림라이트', '엔진 소스 학습 병행', '프리컴파일 배포 전략 수립'], result: ['빠른 프로토타입', '빌린 채널 수가 한계'] },
+    { x: 504, c: 'indigo', cap: 'PHASE 2 · 커스텀 엔진', title: '엔진 네이티브 Toon 셰이딩', items: ['셰이딩 모델 ID + GBuffer 확장', '반음영 · 섀도우 채널 분리 · 블러', '다중 광원 · GI · Fake GI', '아웃라인 · 림라이트 · 반투명'], result: ['성능 저하 없이 매핑', '실제 송출 테스트 완료'] },
+    { x: 944, c: 'green', cap: 'PHASE 3 · UE 5.8 SUBSTRATE', title: 'Substrate 병렬 Toon BSDF', items: ['엔진 기본 Toon은 손대지 않음', '커스텀 BSDF 타입을 나란히 추가', '추가 버퍼 없이 기존 슬롯에 pack', '툰 라이팅 스택 그대로 재사용'], result: ['기존과 같은 룩 확인', '업그레이드 충돌 최소화'] },
+  ];
+  let body = '';
+  for (const p of phases) {
+    const [s, f, t] = C[p.c];
+    body += `<rect x="${p.x}" y="152" width="400" height="500" rx="18" fill="#12121a" stroke="${s}" stroke-opacity="0.45"/>`;
+    body += `<rect x="${p.x}" y="152" width="400" height="6" rx="3" fill="${s}"/>`;
+    body += T(p.x + 28, 196, p.cap, `fill:${s}`, 'cap');
+    body += T(p.x + 28, 236, p.title, 'font-size:23px;font-weight:800');
+    p.items.forEach((it, i) => {
+      const yy = 296 + i * 46;
+      body += `<circle cx="${p.x + 34}" cy="${yy - 6}" r="4" fill="${s}"/>` + T(p.x + 50, yy, it, 'font-size:17px;fill:#d4d4d8');
+    });
+    body += `<rect x="${p.x + 20}" y="510" width="360" height="118" rx="12" fill="${f}" stroke="${s}" stroke-opacity="0.6"/>`;
+    body += T(p.x + 40, 544, '결과', `fill:${s}`, 'cap');
+    body += T(p.x + 40, 578, p.result[0], `font-size:18px;font-weight:700;fill:${t}`);
+    body += T(p.x + 40, 606, p.result[1], 'font-size:15px;fill:#a1a1aa');
+  }
+  body += arrow(470, 402, 498, 402) + arrow(910, 402, 938, 402);
+  return doc({ title: 'Clear Coat 하이잭에서 Substrate까지', sub: '같은 툰 룩을 세 번의 구조로 — 빨리 보여주고, 제대로 만들고, 엔진이 바뀌면 섞지 않고 나란히', body, footer: '단계마다 이전 단계의 룩을 기준으로 검증하고 넘어간다' });
+};
+
+D['dnable-prebuilt-engine'] = () => doc({
+  title: '프리컴파일 엔진 배포',
+  sub: '아티스트는 엔진을 빌드하지 않는다 — 개발자가 한 번 빌드하고, 전원은 받기만',
+  body:
+    panel(48, 150, 1312, 112, '이전 · 전원이 소스 빌드', 'red') +
+    chipRow(72, 200, [['엔진 소스 빌드 40분+', 'red'], ['PC마다 환경 차이', 'red'], ['빌드 실패', 'red'], ['아티스트 업무 중단', 'red']], { size: 16, arrows: true, gap: 14 }) +
+    panel(48, 278, 1312, 176, '역할별 배포', 'green') +
+    flow(72, 322, 108, [
+      { cap: 'DEVELOPER', title: '커스텀 엔진 빌드', lines: ['소스에서 한 번'], c: 'indigo' },
+      { cap: 'ARTIFACT', title: '프리컴파일 바이너리', lines: ['빌드 산출물만 묶음'], c: 'indigo' },
+      { cap: 'STORAGE', title: 'SVN NAS 업로드', lines: ['자동 업로드'], c: 'cyan' },
+      { cap: 'ARTIST', title: '원클릭 동기화', lines: ['SyncPrebuiltEngine'], c: 'green', hl: true },
+    ], { w: 284, gap: 40 }) +
+    panel(48, 470, 640, 190, '엔진 수정 마커 (의무)', 'amber') +
+    `<rect x="72" y="514" width="592" height="126" rx="10" fill="#0a0a0f" stroke="#27273a"/>` +
+    T(92, 548, '// Custom Engine Start YYYY-MM-DD', 'font-size:16px;fill:#34d399', 'mono') +
+    T(92, 578, '    ... 엔진 원본을 바꾼 코드 ...', 'font-size:16px;fill:#a1a1aa', 'mono') +
+    T(92, 608, '// Custom Engine End', 'font-size:16px;fill:#34d399', 'mono') +
+    arrow(696, 565, 736, 565, 'amber') +
+    box({ x: 744, y: 470, w: 600, h: 190, c: 'amber', cap: 'EPIC 업스트림 병합', title: '충돌 지점을 마커로 즉시 파악', ts: 22, ls: 16, lh: 28, lines: ['모든 엔진 수정이 시작·끝 마커로 추적된다', '마커 없는 수정은 저장 시점에 차단'], dot: true }),
+  footer: '빌드는 개발자 1회, 배포는 자동, 아티스트는 원클릭 — 환경 차이가 사라진다',
+});
+
+D['dnable-ai-automation'] = () => doc({
+  title: 'AI 코딩 자동화 — Claude Code를 워크플로우에',
+  sub: '3개 레포를 혼자 관리하려면 반복 작업을 극도로 줄여야 했다',
+  body:
+    box({ x: 64, y: 152, w: 360, h: 500, c: 'red', cap: '이전 · 수동 관리', title: '3개 레포 × 반복 작업', ts: 22 }) +
+    chipRow(84, 238, [['Engine', 'gray'], ['Setup', 'gray'], ['Project', 'gray']], { size: 15 }) +
+    [ '코딩 규칙', '커밋 컨벤션', '문서 업데이트', '일일보고 작성'].map((t, i) =>
+      `<rect x="84" y="${300 + i * 56}" width="320" height="44" rx="10" fill="#1a1a25" stroke="#27273a"/>` + T(104, 328 + i * 56, t, 'font-size:16px;fill:#d4d4d8')).join('') +
+    T(84, 560, '레포마다 × 작업마다 반복', 'font-size:15px;fill:#fca5a5') +
+    T(84, 588, '→ 컨텍스트 스위칭 과부하', 'font-size:17px;font-weight:700;fill:#fecaca') +
+    arrow(432, 402, 466, 402) +
+    box({ x: 474, y: 152, w: 400, h: 500, c: 'indigo', cap: '규칙 정의', title: 'CLAUDE.md + 슬래시 커맨드', ts: 22 }) +
+    `<rect x="494" y="236" width="360" height="176" rx="10" fill="#0a0a0f" stroke="#27273a"/>` +
+    T(514, 268, 'CLAUDE.md', 'font-size:16px;font-weight:700;fill:#c7d2fe', 'mono') +
+    T(514, 302, '· 레포별 코딩 규칙', 'font-size:15px;fill:#a1a1aa') +
+    T(514, 330, '· 커밋 컨벤션 · 엔진 마커 규칙', 'font-size:15px;fill:#a1a1aa') +
+    T(514, 358, '· 문서 위치 · 금지 사항', 'font-size:15px;fill:#a1a1aa') +
+    T(514, 392, '각 레포에 하나씩', 'font-size:13px;fill:#71717a') +
+    T(494, 450, `${FACT.harness_commands}개 커맨드`, 'font-size:17px;font-weight:700;fill:#c7d2fe') +
+    chipRow(494, 470, [['/engine-modify', 'indigo'], ['/done', 'indigo']], { size: 15 }) +
+    chipRow(494, 516, [['/commit', 'gray'], ['/build', 'gray'], ['/update-docs', 'gray']], { size: 15 }) +
+    T(494, 590, '반복 워크플로우를 명령 하나로', 'font-size:15px;fill:#a1a1aa') +
+    arrow(882, 402, 916, 402) +
+    box({ x: 924, y: 152, w: 420, h: 500, c: 'green', cap: '원커맨드 워크플로우', title: '명령 하나 = 절차 전체', ts: 22 }) +
+    T(944, 258, '/engine-modify', 'font-size:17px;font-weight:700;fill:#bbf7d0', 'mono') +
+    chipRow(944, 274, [['마커 삽입', 'green'], ['문서 갱신 보장', 'green']], { size: 15, arrows: true, gap: 8 }) +
+    T(944, 368, '/done — 하루 마무리', 'font-size:17px;font-weight:700;fill:#bbf7d0', 'mono') +
+    chipRow(944, 384, [['문서 정리', 'green'], ['전체 커밋', 'green']], { size: 15, arrows: true, gap: 8 }) +
+    chipRow(944, 432, [['Notion 일일보고', 'green']], { size: 15 }) +
+    `<rect x="944" y="512" width="380" height="116" rx="12" fill="#0a1a12" stroke="#34d399" stroke-opacity="0.5"/>` +
+    T(964, 546, '결과', 'fill:#34d399', 'cap') +
+    T(964, 580, '1인 · 3개 레포 · 200커밋', 'font-size:19px;font-weight:800;fill:#bbf7d0') +
+    T(964, 608, '일관된 품질 + 자동 문서화 + 자동 보고', 'font-size:15px;fill:#a1a1aa'),
+  footer: '반복은 커맨드가, 판단은 사람이 — 규칙은 문서가 아니라 실행되는 절차로',
+});
+
+D['org-process-codification'] = () => {
+  const cols = [
+    { c: 'cyan', cap: '1 · OBSERVE', title: '실제로 어떻게 일하나', lines: ['구두 · 채팅으로 도는 흐름', '누가 누구에게 넘기나', '어디서 멈추고 새나'] },
+    { c: 'indigo', cap: '2 · DECOMPOSE', title: '최소 단위로 분해', lines: [] },
+    { c: 'violet', cap: '3 · NORMALIZE', title: '정규화 모델', lines: [] },
+    { c: 'green', cap: '4 · SYSTEM', title: '시스템이 운영', lines: ['상태 머신', '검증 게이트', '위반 추적 · 리더보드', '무인 스케줄러'] },
+  ];
+  let body = '';
+  cols.forEach((col, i) => {
+    const x = 64 + i * 328;
+    body += box({ x, y: 152, w: 296, h: 344, c: col.c, cap: col.cap, title: col.title, ts: 21, ls: 16, lh: 34, lines: col.lines, dot: true });
+    if (i < 3) body += arrow(x + 300, 324, x + 324, 324, col.c);
+  });
+  // 2: 분해 칩
+  const units = ['요청', '작업 시작', '제출', '컨펌', '리테이크', '위반'];
+  units.forEach((u, i) => { body += chip(412 + (i % 2) * 124, 236 + Math.floor(i / 2) * 50, u, 'indigo', 15).svg; });
+  body += T(412, 410, '+ 역할 간 핸드오프', 'font-size:15px;fill:#a1a1aa') + T(412, 436, '+ 상태 전이', 'font-size:15px;fill:#a1a1aa');
+  // 3: 정규화 모델
+  ['순수 리스트', '작업목록', '위반목록'].forEach((m, i) => {
+    const yy = 236 + i * 76;
+    body += `<rect x="740" y="${yy}" width="256" height="48" rx="10" fill="#1a1a25" stroke="#a78bfa" stroke-opacity="0.6"/>` + T(760, yy + 30, m, 'font-size:16px;font-weight:600;fill:#ddd6fe');
+    if (i < 2) body += T(860, yy + 66, '↕', 'font-size:18px;fill:#a78bfa');
+  });
+  body += box({ x: 64, y: 516, w: 624, h: 136, c: 'red', cap: '사람이 조율하는 팀', title: '누락 · 중복 · 병목', ts: 20, ls: 15, lines: ['담당자가 떠나면 지식도 같이 사라진다'] });
+  body += box({ x: 720, y: 516, w: 624, h: 136, c: 'green', cap: '시스템이 운영하는 팀', title: '무인 · 감사 가능 · 이식 가능', ts: 20, ls: 15, lines: ['게이트가 품질을 강제하고 모든 진행이 기록된다'] });
+  return doc({ title: '도구가 아니라 프로세스', sub: '팀이 실제로 일하는 방식을 분해해 코드로 옮긴다', body, footer: 'Notion · Google · n8n · API는 교체 가능한 표면 — 이식되는 건 분해하고 코드화하는 능력' });
+};
+
+D['xroom-viewport-compositing'] = () => doc({
+  title: 'Viewport 오버로드 실시간 컴포지팅',
+  sub: '미디어를 3D 평면에 입히지 않고, 평면이 있을 자리에 2D로 직접 그린다',
+  body:
+    panel(48, 150, 1312, 170, '기존 · 3D PLANE 매핑', 'red') +
+    flow(64, 196, 104, [
+      { title: '원본 4K 미디어', lines: ['텍스처'] },
+      { title: '리샘플링', lines: ['필터링 · 스케일링'] },
+      { title: '3D Plane 메시', lines: ['머티리얼로 매핑'] },
+      { title: '3D 렌더', lines: ['셰이더 · 라이팅 경유'] },
+      { title: '화질 저하', lines: ['해상도에 의존'], c: 'red', hl: true },
+    ], { w: 236, gap: 28 }) +
+    panel(48, 336, 1312, 324, '해결 · 2D DIRECT DRAW', 'green') +
+    `<rect x="64" y="382" width="300" height="260" rx="14" fill="#1a1a25" stroke="#27273a"/>` +
+    T(84, 414, 'Viewport 오버로드', 'font-size:18px;font-weight:700') + T(84, 438, '레이어별 분리 렌더링', '', 's') +
+    [['전경 (FG)', 'amber'], ['3D 씬 (중경)', 'indigo'], ['후경 (BG)', 'cyan']].map(([t, c], i) =>
+      `<rect x="${84 + i * 10}" y="${460 + i * 52}" width="${240 - i * 20}" height="42" rx="8" fill="${C[c][1]}" stroke="${C[c][0]}" stroke-opacity="0.8"/>` + T(100 + i * 10, 487 + i * 52, t, `font-size:15px;font-weight:600;fill:${C[c][2]}`)).join('') +
+    arrow(370, 512, 412, 512, 'green') +
+    flow(420, 446, 132, [
+      { title: '화면 좌표 계산', lines: ['Plane이 놓일 자리를', '2D 화면 좌표로'], c: 'green' },
+      { title: '2D 직접 드로잉', lines: ['원본 텍스처를', '1:1 픽셀로'], c: 'green' },
+      { title: '원본 화질 유지', lines: ['리샘플링 없음', '3D 렌더 비용 제거'], c: 'green', hl: true },
+    ], { w: 276, gap: 36 }) +
+    T(420, 618, '→ 이후 다른 프로젝트의 후경 렌더링과 스튜디오 맵 확장으로 그대로 이어졌다', 'font-size:15px;fill:#a1a1aa'),
+  footer: '3D를 거치지 않으면 리샘플링도 없다 — 레이어는 나누고, 미디어는 픽셀 그대로',
+});
+
+D['xroom-multi-protocol'] = () => {
+  const outs = [
+    { c: 'amber', k: 'SDI', t: '본방송 송출', p: '하드웨어 출력 · Genlock 동기화 · 방송 규격' },
+    { c: 'cyan', k: 'NDI', t: 'LAN 모니터링', p: '소프트웨어 · 자동 디스커버리 · 멀티 소스' },
+    { c: 'violet', k: 'SRT', t: '원격 인터넷 송출', p: '패킷 손실 복구 · 불안정한 구간 대응' },
+    { c: 'pink', k: 'WebRTC', t: '브라우저 실시간 접근', p: '초저지연 · 설치 없이 바로' },
+    { c: 'green', k: 'OSC', t: '장비 제어 통합', p: '카메라 · 조명 · 모캡에 명령 전달' },
+  ];
+  let body = '';
+  body += box({ x: 64, y: 152, w: 300, h: 500, c: 'gray', cap: 'FOUNDATION', title: 'XR 스튜디오 실무', ts: 21 });
+  ['카메라 트래킹', '타임코드 동기화', '멀티 채널 송출 운용'].forEach((t, i) => {
+    body += `<rect x="84" y="${244 + i * 120}" width="260" height="88" rx="12" fill="#12121a" stroke="#27273a"/>` + T(104, 284 + i * 120, t, 'font-size:17px;font-weight:700') + T(104, 310 + i * 120, ['가상·실사 합성 환경', '모든 장비를 한 시계로', '여러 출력을 동시에'][i], '', 's');
+  });
+  body += arrow(372, 402, 420, 402);
+  body += box({ x: 428, y: 296, w: 300, h: 212, c: 'indigo', cap: 'CORE', title: '통합 방송 엔진', ts: 24, ls: 15, lh: 26, lines: ['출력마다 특성에 맞게', '지연 · 대역폭 · 동기화로 라우팅'], hl: true });
+  outs.forEach((o, i) => {
+    const y = 152 + i * 102;
+    const [s, f, t] = C[o.c];
+    body += curve(`M728 402 C780 402 760 ${y + 44} 812 ${y + 44}`, o.c);
+    body += `<rect x="820" y="${y}" width="524" height="88" rx="14" fill="${f}" stroke="${s}" stroke-opacity="0.7"/>`;
+    body += `<rect x="840" y="${y + 20}" width="96" height="48" rx="10" fill="#0a0a0f" stroke="${s}"/>` + `<text x="888" y="${y + 51}" text-anchor="middle" style="font-size:17px;font-weight:800;fill:${s}">${o.k}</text>`;
+    body += T(956, y + 40, o.t, `font-size:18px;font-weight:700;fill:${t}`) + T(956, y + 66, o.p, '', 's');
+  });
+  return doc({ title: '멀티 프로토콜 방송 아키텍처', sub: '최종 출력을 여러 포맷으로 동시에 — XR 프로덕션 · 버추얼 아이돌 프로젝트 공통', body, footer: '모든 출력에 같은 기준을 쓰지 않는다 — 용도마다 지연·대역폭·동기화 트레이드오프를 고른다' });
+};
+
+D['problem-solving-map'] = () => {
+  const tiles = [
+    { c: 'indigo', cap: 'RENDERING · NPR', items: [['기본 셰이딩으로는 툰 불가', '엔진 Toon 셰이딩 → Substrate BSDF'], ['얼굴에 머리카락 그림자', 'RT 섀도우 채널 분리'], ['FOV마다 달라지는 아웃라인', '24°~120° 동일 두께']] },
+    { c: 'amber', cap: 'BROADCAST', items: [['NDI 송출 중 GPU→CPU 스톨', '비동기 이중 버퍼 1080p60'], ['누르면 곧 송출되는 사고', 'PVW 경유 원웨이 스위칭'], ['카메라 30대 모니터링', '단일 NDI 모자이크']] },
+    { c: 'cyan', cap: 'COMPOSITING · CAMERA', items: [['3D 평면 매핑 화질 저하', 'Viewport 오버로드 2D 드로잉'], ['크로마키 + Save/Load 크래시', '합성 상태 관리 분리'], ['가상 카메라 장비 부족', '아이폰 6대 LiveLink VCam']] },
+    { c: 'pink', cap: 'MOTION CAPTURE', items: [['5인 × 80+ 본 수동 매핑', '리타겟 원클릭 자동화'], ['10개 LiveLink 동시 운용', '5인 라이브 아키텍처'], ['모캡 까치발', '펠비스 대신 메시 보정']] },
+    { c: 'green', cap: 'PIPELINE · AUTOMATION', items: [['구두·채팅 의존 업무', '상태 머신 + 검증 게이트'], ['방치되는 SOP 위반', '해결까지 자동 판정'], ['수 GB 렌더 전송', '작업자 ↔ 렌더 PC 직통 허브']] },
+    { c: 'violet', cap: 'ENGINE · DEVOPS', items: [['아티스트 엔진 빌드 40분', '프리컴파일 원클릭 배포'], ['100GB 엔진 배포', '델타 인코딩으로 변경분만'], ['엔진 메이저 업그레이드', 'graft 3-way 머지로 2주']] },
+  ];
+  let body = '';
+  tiles.forEach((tl, i) => {
+    const x = 64 + (i % 3) * 432, y = 150 + Math.floor(i / 3) * 256;
+    const [s, f, t] = C[tl.c];
+    body += `<rect x="${x}" y="${y}" width="408" height="240" rx="16" fill="#12121a" stroke="${s}" stroke-opacity="0.4"/><rect x="${x}" y="${y}" width="6" height="240" rx="3" fill="${s}"/>`;
+    body += T(x + 26, y + 34, tl.cap, `fill:${s}`, 'cap');
+    tl.items.forEach(([p, sol], j) => {
+      const yy = y + 76 + j * 58;
+      body += T(x + 26, yy, p, 'font-size:14px;fill:#8b8b96');
+      body += T(x + 26, yy + 24, '→ ' + sol, `font-size:16px;font-weight:700;fill:${t}`);
+    });
+  });
+  return doc({ title: '문제 해결 지도', sub: '버추얼 아이돌 프로젝트 · XR 프로덕션 — 영역별 대표 문제와 해결', body, footer: '영역마다 같은 질문 — 증상이 아니라 구조에서 원인을 찾는다' });
+};
+
+D['about-growth-map'] = () => {
+  const steps = [
+    { x: 64, y: 448, c: 'cyan', cap: '1 · FOUNDATION', title: 'Core Developer', who: 'XR 프로덕션 · 1인 개발', lines: ['연구개발 계획서부터 전 시스템 구축', '960+ 커밋 · CES 혁신상 · 에디슨 어워드', '해외 방송국 납품 · Steam 2년 운영'] },
+    { x: 504, y: 300, c: 'indigo', cap: '2 · ARCHITECTURAL MATURITY', title: 'System Architect', who: 'XR 프로덕션 후반', lines: ['클래스 400줄 이내 · 컨텍스트 단위 모듈', '초기 ChatGPT를 프로덕션에 도입', 'AI 기여 비율을 점진적으로 확대'] },
+    { x: 944, y: 152, c: 'green', cap: '3 · ENGINEERING LEAD', title: 'Engineering Lead', who: '버추얼 아이돌 프로젝트 · 현재', lines: ['엔진 소스 수정 툰 셰이딩 파이프라인', 'DeckLink 4ch SDI + NDI + OSC 방송', '2인 개발 리드 · AI·팀원·외부 리소스 조율'] },
+  ];
+  let body = '';
+  steps.forEach((st, i) => {
+    const [s, f, t] = C[st.c];
+    body += `<rect x="${st.x}" y="${st.y}" width="400" height="204" rx="18" fill="${f}" stroke="${s}" stroke-opacity="0.6"/>`;
+    body += T(st.x + 24, st.y + 34, st.cap, `fill:${s}`, 'cap');
+    body += T(st.x + 24, st.y + 70, st.title, 'font-size:24px;font-weight:800');
+    body += T(st.x + 24, st.y + 96, st.who, `font-size:14px;fill:${t}`);
+    st.lines.forEach((l, j) => { body += `<circle cx="${st.x + 29}" cy="${st.y + 129 + j * 26}" r="3.5" fill="${s}"/>` + T(st.x + 42, st.y + 134 + j * 26, l, 'font-size:15px;fill:#d4d4d8'); });
+    if (i < 2) body += curve(`M${st.x + 300} ${st.y - 4} C${st.x + 320} ${st.y - 60} ${st.x + 400} ${steps[i + 1].y + 100} ${steps[i + 1].x - 8} ${steps[i + 1].y + 100}`, steps[i + 1].c);
+  });
+  body += T(64, 210, '"어떻게 구현하느냐"', 'font-size:26px;font-weight:600;fill:#71717a');
+  body += T(64, 256, '→ "왜 이 구조여야 하는가"', 'font-size:30px;font-weight:800;fill:#e4e4e7');
+  body += T(64, 300, '문제 정의부터 해결까지의 사이클을 최단으로', 'font-size:16px;fill:#a1a1aa');
+  body += box({ x: 944, y: 384, w: 400, h: 268, c: 'gray', cap: 'NOW · 코드가 싸진 뒤에 남는 일', title: '판단 · 검증 · 시스템 전체', ts: 20, ls: 15, lh: 34, dot: true,
+    lines: ['무엇이 맞는지 판단한다', '그럴듯하게 틀린 것을 잡아낸다', '시스템 전체의 제약을 머리에 든다', '킬링 피처만 선별해 바로 테스트'] });
+  return doc({ title: '성장 경로', sub: '구현자에서 아키텍트로, 그리고 리드로', body, footer: '문제 해결사를 넘어 — 구조를 설계하고 팀이 그 구조로 움직이게 한다' });
+};
+
+D['xroom-arch2'] = () => {
+  let body = '';
+  body += T(64, 214, '입력', 'font-size:18px;font-weight:700;fill:#71717a');
+  [['카메라 트래킹', '실사 카메라 위치·렌즈'], ['LiveLink 모캡', '배우 동작 실시간'], ['미디어 소스', '영상 · 이미지 · 문서']].forEach(([t, l], i) => {
+    body += box({ x: 160 + i * 324, y: 152, w: 300, h: 100, c: 'cyan', title: t, lines: [l], ts: 19, ls: 14 });
+    body += arrow(310 + i * 324, 256, 310 + i * 324, 296, 'cyan');
+  });
+  body += `<rect x="160" y="300" width="948" height="216" rx="18" fill="#15152a" stroke="#818cf8" stroke-opacity="0.7" stroke-width="2"/>`;
+  body += T(184, 332, 'CORE', 'fill:#818cf8', 'cap') + T(184, 370, '통합 방송 엔진', 'font-size:26px;font-weight:800');
+  body += T(184, 398, '씬 상태 · 합성 · 카메라를 한 곳에서 관리', '', 's');
+  body += chipRow(184, 430, [['Save/Load', 'indigo'], ['Composure 크로마키', 'indigo'], ['멀티카메라', 'indigo'], ['LookDev', 'indigo']], { size: 16, gap: 14 });
+  body += T(64, 604, '출력', 'font-size:18px;font-weight:700;fill:#71717a');
+  [['SDI', 'BlackMagic'], ['NDI', 'NDI IO'], ['Pixel Streaming', '브라우저'], ['FFmpeg', '녹화'], ['OSC', '장비 제어']].forEach(([t, l], i) => {
+    const x = 160 + i * 194;
+    body += box({ x, y: 556, w: 174, h: 96, c: 'amber', title: t, lines: [l], ts: 18, ls: 14, center: true });
+    body += arrow(x + 87, 520, x + 87, 550, 'amber');
+  });
+  body += T(1140, 182, '확장 모듈', 'font-size:15px;font-weight:700;fill:#a78bfa');
+  [['PPT 시퀀서', '3D 안의 프레젠테이션'], ['MediaPlane', '라이브 미디어 평면'], ['멀티플레이어', 'Command 패턴 동기화']].forEach(([t, l], i) => {
+    const y = 200 + i * 150;
+    body += box({ x: 1140, y, w: 204, h: 112, c: 'violet', title: t, lines: [l], ts: 18, ls: 13 });
+    body += `<path d="M1108 ${Math.min(Math.max(y + 66, 330), 490)} H1136" stroke="#a78bfa" stroke-width="2" stroke-dasharray="5 4"/>`;
+  });
+  return doc({ title: 'XR 프로덕션 — 모듈 아키텍처', sub: '입력 → 코어 → 출력, 기능은 확장 모듈로 붙인다', body, footer: '입력과 출력은 표준 프로토콜로, 기능은 확장 모듈로 — 코어는 작게 유지한다' });
+};
+
+D['xroom-ai-webrtc'] = () => {
+  let body = '';
+  // 핵심 데이터 흐름: 영상 → 캔버스 → 3D 텍스처
+  body += panel(64, 152, 634, 120, '3D 공간 안의 화상 통화', 'cyan');
+  body += chipRow(88, 206, [['WebRTC 영상', 'cyan'], ['Canvas', 'cyan'], ['Three.js 텍스처', 'cyan']], { size: 16, arrows: true, gap: 14 });
+  body += box({ x: 64, y: 292, w: 260, h: 150, c: 'cyan', cap: 'CLIENT', title: '3D 웹 클라이언트', lines: ['브라우저 3D 공간', '참가자 영상 = 3D 텍스처'], ts: 20, ls: 14 });
+  body += arrow(330, 367, 410, 367, 'cyan') + T(338, 354, 'WebRTC', 'font-size:13px;fill:#22d3ee', 'mono');
+  body += box({ x: 418, y: 292, w: 280, h: 150, c: 'violet', cap: 'SERVER', title: '실시간 협업 서버', lines: ['룸 · 시그널링', '채팅 · 리액션'], ts: 20, ls: 14 });
+  body += curve('M704 367 C740 367 740 362 774 362', 'pink');
+  body += panel(64, 462, 634, 110, '주요 기능', 'gray');
+  body += `<rect x="782" y="152" width="562" height="420" rx="18" fill="#12121a" stroke="#f472b6" stroke-opacity="0.5"/>` + T(806, 186, 'AI SERVICE LAYER', 'fill:#f472b6', 'cap');
+  body += box({ x: 806, y: 206, w: 514, h: 168, c: 'pink', title: 'OpenAI API', ts: 20 });
+  body += chipRow(826, 266, [['GPT', 'pink'], ['Embeddings', 'pink'], ['Moderation', 'pink'], ['TTS', 'pink']], { size: 15 });
+  body += T(826, 340, '대화 · 검색 · 필터링 · 음성', '', 's');
+  body += box({ x: 806, y: 390, w: 514, h: 162, c: 'pink', title: 'MediaPipe', ts: 20 });
+  body += chipRow(826, 450, [['Pose', 'pink'], ['Face landmark', 'pink'], ['Segmentation', 'pink']], { size: 15 });
+  body += T(826, 520, '웹캠만으로 동작 · 얼굴 · 배경 분리', '', 's');
+  body += chipRow(88, 512, [['다자간 통신', 'gray'], ['화면 공유', 'gray'], ['화면 녹화', 'gray'], ['모션 캡처', 'gray'], ['캐릭터 이식', 'gray']], { size: 15, gap: 10 });
+  return doc({ title: 'AI + WebRTC 실시간 3D 웨비나', sub: '3D 공간 안의 화상 회의 — 브라우저 클라이언트 ↔ 실시간 서버 ↔ AI 서비스', body, footer: '프레임워크 경계를 넘는 데이터 흐름(WebRTC → Canvas → 3D 텍스처)을 이해하는 것이 핵심' });
+};
+
+D['bci-process'] = () => {
+  const nodes = [
+    { c: 'cyan', cap: 'INPUT', t: 'EEG 헤드셋', l: ['원시 뇌파 신호'] },
+    { c: 'indigo', cap: 'PROCESS', t: 'OpenViBE', l: ['대역 필터 (α · β · θ)', '집중도 · 이완도 추출'] },
+    { c: 'violet', cap: 'TRANSPORT', t: 'OSC 전송', l: ['특징값만 보낸다', '저지연 · 범용'] },
+    { c: 'pink', cap: 'ENGINE', t: 'UE5 OSC 수신', l: ['실시간 변수로 매핑'] },
+    { c: 'green', cap: 'OUTPUT', t: '인터랙션', l: ['라이팅 · 파티클', '오브젝트 트리거'] },
+  ];
+  let body = `<path d="M40 245 ${Array.from({ length: 44 }, (_, i) => `Q${60 + i * 30} ${i % 2 ? 215 : 275} ${75 + i * 30} 245`).join(' ')}" fill="none" stroke="#6366f1" stroke-opacity="0.25" stroke-width="2"/>`;
+  nodes.forEach((n, i) => {
+    const x = 64 + i * 262;
+    body += box({ x, y: 156, w: 232, h: 178, c: n.c, cap: n.cap, title: n.t, lines: n.l, ts: 21, ls: 15, lh: 26, hl: i === 4 });
+    if (i < 4) body += arrow(x + 236, 245, x + 258, 245, nodes[i + 1].c);
+  });
+  // OSC 주소 → 엔진 반응
+  body += panel(64, 356, 1280, 160, 'OSC 주소 → 엔진 반응', 'violet');
+  [['/brain/focus', '환경 라이팅 변화'], ['/brain/relax', '파티클 밀도 제어'], ['/brain/trigger', '오브젝트 인터랙션']].forEach(([a, r], i) => {
+    const x = 88 + i * 420;
+    body += `<rect x="${x}" y="404" width="392" height="88" rx="12" fill="#0a0a0f" stroke="#27273a"/>`;
+    body += T(x + 20, 440, a, 'font-size:17px;font-weight:700;fill:#ddd6fe', 'mono') + T(x + 20, 470, '→ ' + r, 'font-size:16px;fill:#bbf7d0');
+  });
+  body += box({ x: 64, y: 536, w: 1280, h: 120, c: 'gray', cap: '설계 판단', title: '원본 뇌파 대신 전처리된 특징값을 OSC로', ts: 20, ls: 15, lines: ['안정성과 반응 속도가 모두 좋아지고, 엔진은 집중도 · 이완도 같은 의미 있는 값만 받는다'] });
+  return doc({ title: 'Brain-Wave × Unreal', sub: 'EEG 신호를 실시간 UE5 인터랙션으로', body, footer: 'EEG SDK와 엔진 사이에 직접 경로가 없을 때 — OSC를 범용 미들웨어로' });
+};
+
+// 실제 대시보드 화면을 익명화해 다시 그린 UI 목업 (원본 캡처에 실명·핸들·브라우저 탭 노출 → 교체)
+D['dnable-dashboard'] = () => {
+  let body = '';
+  // 창 프레임
+  body += `<rect x="48" y="148" width="1312" height="604" rx="16" fill="#0a0a0f" stroke="#27273a"/>`;
+  body += `<rect x="48" y="148" width="1312" height="56" rx="16" fill="#12121a"/><rect x="48" y="188" width="1312" height="16" fill="#12121a"/>`;
+  body += `<path d="M76 164 l14 10 l-14 10z M100 164 l-14 10 l14 10z" fill="#818cf8"/>` + T(112, 184, 'Studio Pipeline', 'font-size:19px;font-weight:800;fill:#c7d2fe');
+  body += chip(820, 160, '개발자', 'indigo', 13).svg;
+  let bx = 920;
+  [['Admin', 'amber'], ['Refresh', 'gray'], ['Check Updates', 'violet'], ['Docs', 'gray']].forEach(([t, c]) => { const ch = chip(bx, 160, t, c, 13); body += ch.svg; bx += ch.w + 10; });
+  // 브랜치 흐름
+  body += T(72, 236, 'BRANCH FLOW', 'fill:#71717a', 'cap');
+  body += `<rect x="72" y="248" width="1264" height="52" rx="10" fill="#12121a" stroke="#27273a"/>`;
+  body += T(92, 280, 'Release', 'font-size:15px;font-weight:700') + chip(160, 258, 'v0.0.1', 'green', 15).svg + T(258, 280, '→', 'font-size:16px;fill:#71717a') + T(286, 280, 'v0.0.2', 'font-size:15px;font-weight:700;fill:#fbbf24') + T(352, 280, 'no new commits', 'font-size:13px;fill:#52525b', 'mono');
+  const branches = [['MAIN', 'main', '#a78bfa', 0, 'Current'], ['DEV', 'dev', '#34d399', 16, 'synced'], ['FEATURES', 'feature/toon', '#60a5fa', 40, 'synced'], ['', 'feature/broadcast', '#60a5fa', 40, 'synced']];
+  body += `<path d="M84 314 V500" stroke="#3f3f46" stroke-width="2"/>`;
+  branches.forEach(([grp, name, col, ind, tag], i) => {
+    const y = 316 + i * 48;
+    if (grp) body += T(96 + ind, y + 4, grp, 'font-size:11px;fill:#52525b', 'cap');
+    body += `<path d="M84 ${y + 26} H${100 + ind}" stroke="${col}" stroke-width="2"/>`;
+    body += `<rect x="${100 + ind}" y="${y + 8}" width="${1236 - ind}" height="36" rx="8" fill="#12121a" stroke="#27273a"/>`;
+    body += `<circle cx="${118 + ind}" cy="${y + 26}" r="6" fill="${col}"/>` + T(132 + ind, y + 32, name, 'font-size:15px;font-weight:700');
+    body += T(290 + ind, y + 31, '4f163ade8', 'font-size:12px;fill:#71717a', 'mono') + T(380 + ind, y + 31, '[렌더링] GBuffer 툰 채널 + RT Shadow 채널 분리', 'font-size:13px;fill:#8b8b96');
+    body += chip(1240, y + 12, tag, tag === 'Current' ? 'indigo' : 'green', 12).svg;
+  });
+  // 파이프라인 단계
+  body += T(72, 532, 'PIPELINE STEPS', 'fill:#71717a', 'cap');
+  [['01', 'Sync Vanilla', 'Epic 업스트림 받기'], ['02', 'Build Vanilla', '원본 엔진 빌드'], ['03', 'Update Custom', '원본 → 커스텀 머지'], ['04', 'Build Custom', '커스텀 엔진 빌드'], ['09', 'Push Engine', '저장소에 푸시'], ['ue', 'Upload Build', 'SVN 업로드']].forEach(([n, t, d], i) => {
+    const x = 72 + i * 212;
+    body += `<rect x="${x}" y="544" width="200" height="64" rx="10" fill="#12121a" stroke="#27273a"/>` + T(x + 14, 582, n, 'font-size:14px;font-weight:700;fill:#818cf8', 'mono') + T(x + 46, 572, t, 'font-size:14px;font-weight:700') + T(x + 46, 594, d, 'font-size:12px;fill:#71717a');
+  });
+  // 에셋 감사
+  body += T(72, 640, 'ASSET AUDIT', 'fill:#71717a', 'cap') + chip(1240, 622, 'Run Audit', 'gray', 12).svg;
+  [['10,024', 'ASSETS', '#e4e4e7'], ['4,475', 'VIOLATIONS', '#fbbf24'], ['2,680', 'PREFIX', '#fbbf24'], ['1,662', 'SUFFIX', '#fbbf24'], ['133', 'FOLDER', '#fbbf24']].forEach(([v, k, col], i) => {
+    const x = 72 + i * 254;
+    body += `<rect x="${x}" y="654" width="240" height="78" rx="10" fill="#12121a" stroke="#27273a"/>` + T(x + 20, 694, v, `font-size:26px;font-weight:800;fill:${col}`, 'mono') + T(x + 20, 718, k, 'font-size:11px;fill:#71717a', 'cap');
+  });
+  return doc({ title: 'Studio Pipeline 대시보드', sub: 'Gitflow 시각화 · 엔진 빌드 단계 · 에셋 감사를 한 화면에', body });
+};
+
+D['dnable-debug-ui'] = () => {
+  let body = '';
+  // ① 불러오기
+  body += panel(64, 150, 632, 250, '① 데이터 불러오기', 'cyan');
+  [['카메라 세팅 불러오기', 'Import Camera Settings'], ['샷 구성 불러오기', 'Import Shot Composition'], ['컷 시퀀스 불러오기', 'Import Cut Sequence']].forEach(([t, e], i) => {
+    const y = 196 + i * 64;
+    body += `<rect x="88" y="${y}" width="584" height="52" rx="10" fill="#0f1a22" stroke="#22d3ee" stroke-opacity="0.6"/>` + T(108, y + 24, t, 'font-size:16px;font-weight:700;fill:#a5f3fc') + T(108, y + 43, e, 'font-size:12px;fill:#71717a');
+    body += `<rect x="600" y="${y + 12}" width="56" height="28" rx="6" fill="#164e63"/>` + T(611, y + 31, '실행', 'font-size:13px;font-weight:700;fill:#a5f3fc');
+  });
+  // ② 데이터 확인 + Help
+  body += panel(712, 150, 632, 250, '② 불러온 데이터 확인', 'indigo');
+  [['Tracking', '카메라 85mm · f/1.8 · 프러스텀'], ['Shot Composition', '스토리보드 기준 샷 배치']].forEach(([t, d], i) => {
+    const y = 196 + i * 96;
+    body += `<rect x="736" y="${y}" width="584" height="80" rx="10" fill="#15152a" stroke="#818cf8" stroke-opacity="0.5"/>` + T(756, y + 32, t, 'font-size:16px;font-weight:700;fill:#c7d2fe') + T(756, y + 58, d, 'font-size:14px;fill:#a1a1aa');
+    body += chip(1240, y + 24, 'Help', 'amber', 13).svg;
+  });
+  // ③ 미리보기
+  body += panel(64, 416, 632, 244, '③ 시각적 미리보기', 'violet');
+  body += `<rect x="88" y="462" width="284" height="174" rx="10" fill="#0a0a0f" stroke="#27273a"/>`;
+  body += `<circle cx="300" cy="520" r="16" fill="#fbbf24" fill-opacity="0.25" stroke="#fbbf24" stroke-width="2"/><circle cx="300" cy="520" r="5" fill="#fbbf24"/><path d="M130 600 L292 524" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 4"/><rect x="114" y="592" width="30" height="20" rx="4" fill="#a78bfa"/>` + T(108, 628, '룩앳 타깃 하이라이트', 'font-size:13px;fill:#ddd6fe');
+  body += `<rect x="388" y="462" width="284" height="174" rx="10" fill="#0a0a0f" stroke="#27273a"/>`;
+  body += `<path d="M420 590 L640 486 L640 600 z" fill="#a78bfa" fill-opacity="0.12" stroke="#a78bfa" stroke-width="1.5"/><rect x="408" y="580" width="26" height="20" rx="4" fill="#a78bfa"/>` + T(408, 628, '카메라 프러스텀 시각화', 'font-size:13px;fill:#ddd6fe');
+  // ④ 워크플로우
+  body += panel(712, 416, 632, 244, '④ 워크플로우 관리', 'green');
+  body += chipRow(736, 476, [['Import', 'green'], ['Compose', 'green'], ['Review', 'green'], ['Final', 'green']], { size: 16, arrows: true, gap: 10 });
+  body += box({ x: 736, y: 532, w: 584, h: 104, c: 'amber', cap: 'HELP → 매뉴얼', title: '막히면 단계별 매뉴얼로 바로 이동', ts: 17, ls: 14, lines: ['버튼마다 해당 단계 문서가 연결된다'] });
+  return doc({ title: '맞춤형 에디터 UI', sub: '카메라 · 샷 · 컷 세팅을 버튼 하나로 — 처음 쓰는 사람도 같은 결과', body, footer: '복잡한 세팅을 버튼으로 감싸고, 결과는 눈으로 확인하게 한다' });
+};
+
+// ═════════════════════════ 실행 ═════════════════════════
+const filter = process.argv.slice(2);
+const pick = (n) => !filter.length || filter.some((f) => n.includes(f));
+for (const [name, fn] of Object.entries(D)) {
+  if (pick(name)) fs.writeFileSync(path.join(DIR, `${name}.svg`), fn());
+}
+const svgs = fs.readdirSync(DIR).filter((f) => f.endsWith('.svg') && pick(f));
+for (const f of svgs) {
+  const name = f.replace(/\.svg$/, '');
+  const img = sharp(path.join(DIR, f), { density: 144 }).resize(W, H);
+  await img.clone().webp({ quality: 90 }).toFile(path.join(IMG, `${name}.webp`));
+  if (name === 'dnable-cell-shading') await img.clone().jpeg({ quality: 88 }).toFile(path.join(IMG, `${name}.jpg`)); // og:image
+  console.log('✓', name);
+}
