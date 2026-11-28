@@ -10,12 +10,14 @@
           {
             "type": "command",
             "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-commit-tag.sh\"",
-            "statusMessage": "커밋 태그 검증 중..."
+            "statusMessage": "커밋 태그 검증 중...",
+            "timeout": 15
           },
           {
             "type": "command",
             "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-secrets.sh\"",
-            "statusMessage": "비밀키/금칙어 스캔 중..."
+            "statusMessage": "비밀키/금칙어 스캔 중...",
+            "timeout": 15
           }
         ]
       }
@@ -27,7 +29,8 @@
           {
             "type": "command",
             "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/bash-failure-analyzer.sh\"",
-            "statusMessage": "실패 패턴 분석 중..."
+            "statusMessage": "실패 패턴 분석 중...",
+            "timeout": 15
           }
         ]
       }
@@ -38,7 +41,13 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-reminder.sh\""
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-reminder.sh\"",
+            "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/handoff-index.sh\"",
+            "timeout": 15
           }
         ]
       }
@@ -48,7 +57,13 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/detect-user-correction.sh\""
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/detect-user-correction.sh\"",
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/detect-handoff-request.sh\"",
+            "timeout": 15
           }
         ]
       }
@@ -58,7 +73,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-stop.sh\""
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-stop.sh\"",
+            "timeout": 30
           }
         ]
       }

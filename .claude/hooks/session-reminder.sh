@@ -8,6 +8,7 @@ python3 -c '' >/dev/null 2>&1 || python3() { command python "$@"; }
 
 cat <<'STATIC'
 포트폴리오 프로젝트 규칙 리마인더:
+0. 응답은 항상 한국어로 (표·요약·질문 포함). 코드·경로·식별자만 원문. 짧고 쉬운 말로.
 1. 정적 웹사이트(HTML/CSS/JS) + GitHub Pages 자동 배포. main 푸시 = 배포.
 2. 커밋 메시지: 한국어 태그 필수 ([기능][수정][문서][스타일][리팩터][콘텐츠][구조][긴급]) — PreToolUse 훅이 차단함.
 3. 셸은 bash (Unix 구문: ls/cat/grep/rm). Windows CMD 구문(dir/type/findstr) 금지.
@@ -21,6 +22,7 @@ cat <<'STATIC'
    - 응답 중지 후 재프롬프트 → 가장 강한 교정 신호로 처리.
    - 동일 실수 반복 → confidence +1. 5/5 도달 → /promote 로 CLAUDE.md 승격 제안.
    - 발생 즉시 제안. 대화 끝에 몰아서 확인 금지.
+9. 작업 중단·인계: "다음에 이어서/시간상 못 끝냄" → /handoff (저장소 문서가 정본, 메모리 아님). 재개·할 일 → /todo.
 STATIC
 
 # feedback/*.md 의 confidence 점수를 파싱해 고신뢰/승격대기/최근 엔트리를 주입

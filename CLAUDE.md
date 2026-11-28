@@ -1,5 +1,9 @@
 # CLAUDE.md — Portfolio Project
 
+## 응답 언어 (필수)
+- **모든 응답은 한국어로 작성한다.** 표·요약·질문·보고 포함. 영어로 답하지 않는다.
+- 코드·파일 경로·명령어·식별자(id, 함수명 등)만 원문 그대로 둔다.
+
 ## Project Overview
 kim98828의 개인 포트폴리오 웹사이트. 순수 HTML/CSS/JS 기반 정적 사이트.
 GitHub Pages로 배포.
