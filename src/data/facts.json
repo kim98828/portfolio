@@ -76,10 +76,15 @@
       "label": "C++ 클래스(+)",
       "measure": "manual"
     },
-    "live_episodes": {
-      "value": 18,
-      "label": "BEGRITZ 주간 라이브 회차",
-      "measure": "manual (공식 유튜브 스트림 목록 — EP.01 2026-08-20, Ep.18 2026-12-23)"
+    "pilot_runs": {
+      "value": 20,
+      "label": "라이브 전 파일럿 방송 횟수",
+      "measure": "manual (본인 확인 2026-12-25)"
+    },
+    "live_runs": {
+      "value": 11,
+      "label": "직접 진행한 라이브 횟수 — 이후 시스템으로 정리해 팀에 위임",
+      "measure": "manual (본인 확인 2026-12-25)"
     }
   }
 }

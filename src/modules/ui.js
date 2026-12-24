@@ -2,6 +2,7 @@
 // UI Interactions — Nav, Scroll, Typing, Counters, Popups
 // ============================================
 
+import { initCardGraph } from './card-graph.js';
 import { archToSvg } from './arch-svg.js';
 
 /** Render a blog card's "Architecture": SVG for trees, <pre> for flow/box. */
@@ -146,7 +147,7 @@ export function initUI() {
     // Vite splits each dynamic import() into its own chunk, so the data is
     // fetched on demand rather than bundled into the initial payload.
     lazyLoadOnView(document.getElementById('blog-grid'), () =>
-        import('../data/blogData.js').then(m => initBlogCards(observer, m.blogData, m.blogCategories)).catch(() => {}));
+        import('../data/blogData.js').then(m => initBlogCards(observer, m.blogData, m.blogCategories, m)).catch(() => {}));
 
     lazyLoadOnView(document.getElementById('skills'), () =>
         import('../data/codeData.js').then(m => initCodePopup(observer, m.codeData)).catch(() => {}));
@@ -268,7 +269,7 @@ const CAT_ICONS = {
 };
 
 // --- Blog Cards (role-lens filter × category sections) ---
-function initBlogCards(observer, blogData, blogCategories) {
+function initBlogCards(observer, blogData, blogCategories, { blogLinks, blogShortNames }) {
     const blogGrid = document.getElementById('blog-grid');
     if (!blogGrid || !blogData) return;
 
@@ -312,6 +313,15 @@ function initBlogCards(observer, blogData, blogCategories) {
         return out;
     }
 
+    const detailHTML = (card) => `
+                <div class="blog-detail-label">${card.image ? '결정' : 'Solution'}</div>
+                <p class="blog-detail-text">${card.solution}</p>
+                ${card.insight ? `<div class="blog-detail-label">Key Insight</div>
+                <div class="blog-detail-insight">${card.insight}</div>` : ''}
+                ${card.image ? `<a href="${import.meta.env.BASE_URL}images/${card.image}.webp" target="_blank" rel="noopener noreferrer"><img class="blog-detail-image" width="1408" height="768" src="${import.meta.env.BASE_URL}images/${card.image}.webp" alt="${card.title}" loading="lazy"></a>` : ''}
+                ${card.arch ? `<div class="blog-detail-label">Architecture</div>${renderArch(card.arch)}` : ''}
+    `;
+
     const cardHTML = (card, extraClass = '') => `
         <div class="blog-card reveal${extraClass}" data-tag="${card.tag}" data-id="${card.id}">
             <div class="blog-card-header">
@@ -324,12 +334,7 @@ function initBlogCards(observer, blogData, blogCategories) {
                 <span>Detail</span>
             </div>
             <div class="blog-card-detail">
-                <div class="blog-detail-label">${card.image ? '결정' : 'Solution'}</div>
-                <p class="blog-detail-text">${card.solution}</p>
-                ${card.insight ? `<div class="blog-detail-label">Key Insight</div>
-                <div class="blog-detail-insight">${card.insight}</div>` : ''}
-                ${card.image ? `<a href="${import.meta.env.BASE_URL}images/${card.image}.webp" target="_blank" rel="noopener noreferrer"><img class="blog-detail-image" width="1408" height="768" src="${import.meta.env.BASE_URL}images/${card.image}.webp" alt="${card.title}" loading="lazy"></a>` : ''}
-                ${card.arch ? `<div class="blog-detail-label">Architecture</div>${renderArch(card.arch)}` : ''}
+                ${detailHTML(card)}
             </div>
         </div>
     `;
@@ -398,6 +403,25 @@ function initBlogCards(observer, blogData, blogCategories) {
         reveal(cta, immediate);
     }
 
+    // 그래프 / 목록 전환 — 넓은 화면은 그래프, 휴대폰은 목록이 먼저
+    const graphRoot = document.getElementById('card-graph');
+    const viewSwitch = document.getElementById('blog-view');
+    const graph = graphRoot && initCardGraph({
+        root: graphRoot, cats, cards: blogData, links: blogLinks, shortNames: blogShortNames,
+        detailHTML, imageBase: `${import.meta.env.BASE_URL}images/`,
+    });
+    const show = (view) => {
+        parent.dataset.view = view;
+        viewSwitch.querySelectorAll('button').forEach(b => {
+            b.classList.toggle('active', b.dataset.view === view);
+            b.setAttribute('aria-pressed', String(b.dataset.view === view));
+        });
+    };
+    if (graph && viewSwitch) {
+        viewSwitch.addEventListener('click', (e) => { const b = e.target.closest('[data-view]'); if (b) show(b.dataset.view); });
+        show(window.matchMedia('(min-width: 900px)').matches ? 'graph' : 'list');
+    }
+
     if (lensFilter) {
         const buttons = lensFilter.querySelectorAll('.domain-filter-btn');
         buttons.forEach(btn => {
@@ -405,6 +429,7 @@ function initBlogCards(observer, blogData, blogCategories) {
                 buttons.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 render(btn.dataset.lens, true);
+                graph?.filter(new Set(cardsForLens(btn.dataset.lens).map(c => c.id)));
             });
         });
     }

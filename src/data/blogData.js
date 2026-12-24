@@ -61,6 +61,77 @@ export const blogCategories = [
     ] },
 ];
 
+// 그래프에서 대표 카드 27장에 붙는 짧은 이름
+export const blogShortNames = {
+    'featured-toon-buffer': '부위별 그림자',
+    'engine-58-port': 'UE 5.8 이식',
+    'substrate-toon-bsdf': '툰 셰이딩 공존',
+    'live-system-handover': '라이브 시스템 인계',
+    'broadcast-role-split': '4K 송출 PC 분리',
+    'live-overlay': '스마트폰 자막',
+    'render-hub-direct': '렌더 직통 전송',
+    'render-verify-states': '렌더 자동 검증',
+    'vcam-arkit': '아이폰 가상 카메라',
+    'tracking-guard': '트래킹 유실 감시',
+    'multi-livelink': '5인 몸·얼굴 동기화',
+    'dcc-retarget-sop': '리타겟 자동화',
+    'asset-lifecycle': '요청부터 컨펌까지',
+    'asset-validation-gate': '규칙 위반 검사',
+    'asset-identity-split': '이름과 코드 분리',
+    'notion-dashboard': '웹 대시보드',
+    'electron-launcher': '자동 업데이트 런처',
+    'studio-xam-webrtc': '3D 화상 회의',
+    'canonical-db-cutover': 'DB 무중단 이전',
+    'render-share-asymmetric-route': '연결 경로 복구',
+    'notion-docker-nas': '사내 팀 서버',
+    'release-artifact-parity': '동일 배포 묶음',
+    'delta-prebuilt': '변경분만 전송',
+    'automation-dry-deploy': '규칙 원본 하나',
+    'conf-safe-write': '안전한 계정 등록',
+    'role-aware-harness': '역할별 AI 권한',
+    'rbac-dashboard': '역할별 실행 권한',
+};
+
+// 영역을 넘나드는 연결 [카드, 카드, 이유]. 카드 본문에 같은 시스템이 적혀 있는 것만 넣는다 (추측 금지).
+export const blogLinks = [
+    ['render-hub-direct', 'render-share-asymmetric-route', '같은 렌더 PC 프로그램이 담당'],
+    ['render-verify-states', 'handoff-system', '렌더 리뷰 화면을 인계 문서로 이어받음'],
+    ['vcam-arkit', 'multi-livelink', '아이폰 신호를 같은 방식으로 받음'],
+    ['camera-system', 'broadcast-role-split', '추적 카메라를 두 PC에서 맞춤'],
+    ['camera-system', 'broadcast-4ch', '같은 카메라들이 방송 채널로 나감'],
+    ['camera-system', 'gamemode', '공연 진행이 카메라를 함께 관리'],
+    ['multi-livelink', 'notion-timecode', '모캡과 영상의 시간을 맞춤'],
+    ['multi-livelink', 'live-interaction', '모캡 동작으로 생방송 게임을 조작'],
+    ['tracking-guard', 'live-system-handover', '같은 라이브 시스템의 안전장치'],
+    ['live-overlay', 'notion-docker-nas', '같은 사내 서버에서 운영'],
+    ['optimization', 'broadcast-4ch', '여러 채널 송출까지 포함한 성능 예산'],
+    ['asset-lifecycle', 'canonical-db-cutover', '작업목록과 요청 폼을 새 DB로 이전'],
+    ['tasks-board-sync', 'canonical-db-cutover', '같은 작업목록이 원본'],
+    ['engine-reconcile', 'canonical-db-cutover', '에셋 목록도 같은 순서로 이전'],
+    ['asset-identity-split', 'filesystem-db', '에셋 폴더 이름과 구조 규칙'],
+    ['asset-validation-gate', 'automation-dry-deploy', '위반 판정 규칙을 한 곳에서 관리'],
+    ['engine-reconcile', 'automation-dry-deploy', '대조 규칙을 한 곳에서 관리'],
+    ['role-pipeline', 'delta-prebuilt', '아티스트에게 미리 빌드한 엔진을 전달'],
+    ['pipeline-orchestration', 'rbac-dashboard', '같은 설치 단계를 역할별로 허용'],
+    ['role-pipeline', 'rbac-dashboard', '역할 구분을 실행 권한에 적용'],
+    ['notion-dashboard', 'rbac-dashboard', '대시보드의 실행 권한'],
+    ['conf-safe-write', 'notion-docker-nas', '팀 서버의 계정 등록'],
+    ['role-aware-harness', 'claude-harness', '개발자용 AI 도구를 다른 직군으로 확장'],
+    ['role-aware-harness', 'mcp-toolset', '엔진 안의 값을 AI로 확인'],
+    ['engine-fork', 'claude-harness', '수정 표시가 없으면 저장을 차단'],
+    ['substrate-toon-bsdf', 'mcp-toolset', '툰 재질 규칙을 AI 도구가 검사'],
+    ['substrate-toon-bsdf', 'ai-authoring-pipeline', '털 재질을 같은 툰 위에서 제작'],
+    ['notion-cvm', 'dcc-plugins', '엔진과 같은 색으로 미리 보기'],
+    ['dcc-plugins', 'asset-validation', '이름과 규격 규칙을 검사'],
+    ['ai-workflow', 'notion-docker-nas', '사내 서버 컨테이너에서 실행'],
+    ['electron-launcher', 'xroom-launcher', '같은 런처의 빌드와 배포'],
+    ['electron-launcher', 'xroom-3ch-deploy', '런처를 배포 채널 하나로 통합'],
+    ['xroom-jwt', 'xroom-patch', '인증된 업데이트만 허용'],
+    ['xroom-composure', 'xroom-saveload', '합성 설정의 저장과 복원'],
+    ['xroom-ppt', 'xroom-saveload', '발표 슬롯의 저장과 복원'],
+    ['xroom-mediaplane', 'xroom-saveload', '영상 화면의 저장과 복원'],
+];
+
 export const blogData = [
     // ── Featured 3 ──
     {
@@ -100,7 +171,7 @@ export const blogData = [
         tag: 'Broadcast',
         title: '혼자 만든 라이브 시스템을 팀의 것으로 — 방송 시스템 인수인계',
         problem: '라이브 시스템을 사실상 혼자 만들어, 내가 없으면 방송을 고칠 수 없었다.',
-        solution: '방송 코드를 독립 플러그인으로 떼고, 문서를 설계와 현황으로 나누고, 점검을 자동화한 뒤 넘겼다. 이 시스템으로 BEGRITZ가 2026년 8월부터 주간 라이브를 이어 가고 있다.',
+        solution: '방송 코드를 독립 플러그인으로 떼고, 문서를 설계와 현황으로 나누고, 점검을 자동화했다. 파일럿 20회와 라이브 11회를 직접 진행한 뒤 팀에 맡겼다.',
         image: 'live-handover'
     },
     {

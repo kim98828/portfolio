@@ -358,7 +358,7 @@ D['about-growth-map'] = () => {
   const steps = [
     { x: 64, y: 448, c: 'cyan', cap: '1 · FOUNDATION', title: 'Core Developer', who: 'XR 프로덕션 · 1인 개발', lines: ['연구개발 계획서부터 전 시스템 구축', '960+ 커밋 · CES 혁신상 · 에디슨 어워드', '해외 방송국 납품 · Steam 2년 운영'] },
     { x: 504, y: 300, c: 'indigo', cap: '2 · ARCHITECTURAL MATURITY', title: 'System Architect', who: 'XR 프로덕션 후반', lines: ['클래스 400줄 이내 · 컨텍스트 단위 모듈', '초기 ChatGPT를 프로덕션에 도입', 'AI 기여 비율을 점진적으로 확대'] },
-    { x: 944, y: 152, c: 'green', cap: '3 · ENGINEERING LEAD', title: 'Engineering Lead', who: '버추얼 아이돌 BEGRITZ · 현재', lines: ['엔진 소스 수정 툰 셰이딩 파이프라인', '4K SDI + NDI + OSC 라이브 방송 개발 · 인계', '개발팀장 · AI·팀원·외부 리소스 조율'] },
+    { x: 944, y: 152, c: 'green', cap: '3 · ENGINEERING LEAD', title: 'Engineering Lead', who: '버추얼 남자 아이돌 BEGRITZ · 현재', lines: ['엔진 소스 수정 툰 셰이딩 파이프라인', '4K SDI + NDI + OSC 라이브 방송 개발 · 인계', '개발팀장 · AI·팀원·외부 리소스 조율'] },
   ];
   let body = '';
   steps.forEach((st, i) => {
@@ -535,10 +535,10 @@ D['live-system-map'] = () => {
   b += box({ x: 1040, y: 182, w: 304, h: 160, c: 'gray', title: '방송 화면 합성', ts: 22, ls: 17, lh: 28, lines: ['4K 영상 + 오버레이', 'OBS 송출'] });
   b += arrow(966, 262, 1032, 262, 'indigo') + curve('M966 482 C1010 482 996 316 1032 316', 'pink');
   b += arrow(1192, 348, 1192, 386, 'green');
-  b += box({ x: 1040, y: 394, w: 304, h: 140, c: 'green', hl: true, title: 'BEGRITZ 라이브', ts: 24, ls: 18, lh: 30, lines: ['매주 유튜브 생방송', `${FACT.live_episodes}회 진행`] });
+  b += box({ x: 1040, y: 394, w: 304, h: 140, c: 'green', hl: true, title: 'BEGRITZ 라이브', ts: 24, ls: 18, lh: 30, lines: ['버추얼 남자 아이돌', '유튜브 생방송'] });
   b += T(64, 584, '방송 사고를 막는 장치', 'fill:#34d399', 'cap');
   b += chipRow(64, 602, [['방송 전 자동 점검', 'green'], ['모캡이 끊기면 캐릭터 숨김', 'green'], ['프리뷰를 거쳐야만 송출', 'green'], ['오타 방지 확정 전송', 'green']], { size: 18, gap: 14 });
-  return doc({ title: 'BEGRITZ 라이브 시스템', sub: '매주 생방송에 쓰는 시스템을 직접 설계 · 개발', body: b, footer: '버튼과 폰만으로 5인 버추얼 라이브를 진행한다 — 이후 팀에 인계해 함께 확장 중' });
+  return doc({ title: '라이브 방송 구성', sub: '버추얼 남자 아이돌 BEGRITZ의 유튜브 라이브를 위해 직접 설계 · 개발', body: b, footer: `파일럿 ${FACT.pilot_runs}회, 라이브 ${FACT.live_runs}회를 직접 진행한 뒤 시스템으로 정리해 팀에 맡겼다` });
 };
 
 D['live-role-split'] = () => {
@@ -699,7 +699,7 @@ const area = (id, title, stages, rules, c, linked = true) => { D[`area-${id}`] =
   rules.forEach((r, i) => { const y = 464 + i * 88; b += `<rect x="64" y="${y}" width="1280" height="74" rx="14" fill="#1a1a25" stroke="#27273a"/><circle cx="104" cy="${y + 37}" r="9" fill="${C[c][0]}"/>` + t(134, y + 48, r, 31, '#e4e4e7', 600); });
   return doc({ title, body: b }); }; };
 area('graphics', '그래픽스 · 엔진', [['엔진 이식', 'UE 5.8'], ['툰 셰이딩', '조명 단계에서'], ['룩 조절', '아티스트가 직접'], ['방송 · 영상', '같은 그림']], ['원본 엔진은 따라갈 수 있는 형태로 유지한다', '화면 효과가 아니라 조명 계산에서 그림을 만든다', '조절은 프로그래머 없이 아티스트가 한다'], 'violet');
-area('live', '라이브 방송', [['모캡 · 카메라', '실시간 입력'], ['프리뷰 PC', '조작 전담'], ['송출 PC', '4K 출력 전담'], ['생방송', 'BEGRITZ 주간 라이브']], ['한 PC에 조작과 송출을 함께 맡기지 않는다', '틀린 그림보다 없는 그림이 낫다', '내가 없어도 팀이 고칠 수 있어야 한다'], 'indigo');
+area('live', '라이브 방송', [['모캡 · 카메라', '실시간 입력'], ['프리뷰 PC', '조작 전담'], ['송출 PC', '4K 출력 전담'], ['생방송', 'BEGRITZ 유튜브']], ['한 PC에 조작과 송출을 함께 맡기지 않는다', '틀린 그림보다 없는 그림이 낫다', '내가 없어도 팀이 고칠 수 있어야 한다'], 'indigo');
 area('cinematic', '시네마틱', [['촬영', '아이폰 가상 카메라'], ['렌더', '직통으로 전송'], ['자동 검증', '프레임 · 속도 대조'], ['컨펌', '결정권자가 확정']], ['검증을 통과한 영상만 검토한다', '끊긴 전송은 처음부터가 아니라 이어서 한다', '사람이 정한 상태는 시스템이 되돌리지 않는다'], 'amber');
 area('mocap', '모션캡처', [['몸 5명', '한 통로로 통합'], ['얼굴 5명', '아이폰'], ['시간 맞춤', '3프레임 정렬'], ['유실 감시', '0.15초마다']], ['늦은 신호를 기다려 몸과 표정을 맞춘다', '끊기면 사람보다 먼저 시스템이 숨긴다', '반복되는 세팅은 저장해서 다시 쓴다'], 'pink');
 area('pipeline', '제작 파이프라인', [['요청', '폼으로 접수'], ['작업', '폴더 자동 생성'], ['검사', '규칙 위반 차단'], ['컨펌', '승인 · 리테이크']], ['단계마다 문을 두고, 틀리면 넘어가지 않는다', '규칙의 원본은 한 곳에만 둔다', '사람 이름과 시스템 이름을 나눈다'], 'cyan');

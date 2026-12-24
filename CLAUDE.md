@@ -63,7 +63,7 @@ robots.txt      — 크롤러 차단
 4. **Skills** (03) — 담당 기술 영역 지도 + 기술 스택 + 코드 팝업
 5. **Career** (04) — 경력 타임라인
 6. **Projects** (05) — XROOM, DNABLE 프로젝트 카드
-7. **Technical** (06) — 기술 선택 이유 + 아홉 영역별 도식(`area-*`)과 문제·결정 카드
+7. **Technical** (06) — 기술 선택 이유 + 카드 그래프(`card-graph.js`, 연결은 `blogLinks`) + 아홉 영역별 도식(`area-*`)과 문제·결정 카드 목록
 8. **Contact** (07) — 메시지 폼 + 연락처
 
 ## Important Notes

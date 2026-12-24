@@ -87,12 +87,23 @@ const DIST = path.join(TEMP, 'dist');
 // ───────────── 정적 검사 ─────────────
 async function checkContent() {
   const problems = [];
-  const { blogData, blogCategories } = await import(pathToFileURL(path.resolve('src/data/blogData.js')));
+  const { blogData, blogCategories, blogLinks, blogShortNames } = await import(pathToFileURL(path.resolve('src/data/blogData.js')));
   const { codeData } = await import(pathToFileURL(path.resolve('src/data/codeData.js')));
   const placed = blogCategories.flatMap((c) => c.cards);
   placed.filter((id, i) => placed.indexOf(id) !== i).forEach((id) => problems.push(`blogCategories: 두 영역에 들어간 카드 '${id}'`));
   placed.filter((id) => !blogData.some((b) => b.id === id)).forEach((id) => problems.push(`blogCategories: 없는 카드 '${id}'`));
   for (const c of blogCategories) if (!fs.existsSync(`public/images/area-${c.id}.webp`)) problems.push(`영역 도식 없음 'area-${c.id}'`);
+  const areaOf = new Map(blogCategories.flatMap((c) => c.cards.map((id) => [id, c.id])));
+  const pairs = new Set();
+  for (const [a, b, why] of blogLinks) {
+    const pair = [a, b].sort().join(' ↔ ');
+    if (!areaOf.has(a) || !areaOf.has(b)) problems.push(`blogLinks: 없는 카드 '${pair}'`);
+    else if (areaOf.get(a) === areaOf.get(b)) problems.push(`blogLinks: 같은 영역끼리의 연결 '${pair}'`);
+    if (pairs.has(pair)) problems.push(`blogLinks: 연결 중복 '${pair}'`);
+    if (!why) problems.push(`blogLinks: 이유 없음 '${pair}'`);
+    pairs.add(pair);
+  }
+  for (const c of blogCategories) for (const id of c.cards.slice(0, 3)) if (!blogShortNames[id]) problems.push(`blogShortNames: 대표 카드 이름 없음 '${id}'`);
   const seen = new Set();
   for (const card of blogData) {
     if (seen.has(card.id)) problems.push(`blogData: id 중복 '${card.id}'`);
@@ -237,6 +248,22 @@ async function measure() {
   const grid = document.getElementById('blog-grid');
   if (grid) {
     for (let i = 0; i < 40 && !document.querySelector('.blog-card'); i++) { grid.scrollIntoView({ behavior: 'instant' }); await pause(150); }
+    // 그래프: 점을 하나씩 눌러 옆 창이 맞게 열리는지
+    document.querySelector('#blog-view [data-view="graph"]').click();
+    const dots = [...document.querySelectorAll('.graph-node')];
+    const panel = document.querySelector('.card-graph-panel');
+    if (dots.length !== window.expectedCards) problems.push(`그래프 점 ${dots.length}개 (데이터는 ${window.expectedCards}개)`);
+    for (const dot of [...dots, ...document.querySelectorAll('.graph-hub')]) {
+      const name = dot.dataset.id || dot.dataset.hub;
+      dot.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      if (panel.hidden || !panel.querySelector('h4')?.textContent) problems.push(`그래프 '${name}' 가 열리지 않음`);
+      else if (dot.dataset.id && panel.querySelector('h4').textContent !== dot.getAttribute('aria-label')) problems.push(`그래프 '${name}' 가 다른 카드를 엶`);
+      if (panel.scrollWidth > panel.clientWidth + 1) problems.push(`그래프 '${name}' 옆 창이 가로로 넘침`);
+      if (root.scrollWidth > root.clientWidth + 1) { overflow(`그래프 '${name}'`); break; }
+    }
+    panel.querySelector('.graph-close').click();
+    if (!panel.hidden) problems.push('그래프 옆 창이 닫히지 않음');
+    document.querySelector('#blog-view [data-view="list"]').click();
     const cards = [...document.querySelectorAll('.blog-card')];
     if (cards.length !== window.expectedCards) problems.push(`블로그 카드 ${cards.length}개 (데이터는 ${window.expectedCards}개)`);
     const style = document.createElement('style');

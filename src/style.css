@@ -646,6 +646,40 @@ img {
     transform: scale(1.03);
 }
 
+.project-gallery.two { grid-template-columns: repeat(2, 1fr); margin-top: 0; }
+
+.project-caption {
+    margin: 0.5rem 0 0.8rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.project-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+    margin: 0 0 1.4rem;
+    padding: 0;
+    list-style: none;
+}
+
+.project-steps li {
+    padding: 0.8rem;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+}
+
+.project-steps li:last-child { border-color: #34d399; }
+
+.project-steps strong {
+    display: block;
+    font-size: 1.2rem;
+    color: var(--text-primary);
+}
+
 .project-badge-container {
     display: flex;
     gap: 8px;
@@ -2567,6 +2601,159 @@ img {
     margin: 0 0 0.75rem;
 }
 .blog-lens { margin-bottom: 1.5rem; }
+
+/* ---- 카드 그래프 ---- */
+.blog-view { margin-bottom: 1rem; }
+[data-view="graph"] > .blog-grid,
+[data-view="list"] > .card-graph { display: none; }
+
+.card-graph { position: relative; }
+
+.card-graph-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-secondary);
+}
+
+.card-graph svg {
+    display: block;
+    width: 100%;
+    min-width: 860px;
+    height: auto;
+}
+
+.graph-spoke { stroke: var(--cat-accent); stroke-opacity: 0.16; }
+
+.graph-link {
+    fill: none;
+    stroke: #a5b4fc;
+    stroke-width: 1.4;
+    stroke-opacity: 0.4;
+    transition: stroke-opacity 0.2s;
+}
+
+.graph-hub,
+.graph-node { cursor: pointer; outline: none; transition: opacity 0.2s; }
+
+.graph-hub circle {
+    fill: color-mix(in srgb, var(--cat-accent) 22%, var(--bg-primary));
+    stroke: var(--cat-accent);
+    stroke-width: 2;
+}
+
+.graph-hub text {
+    fill: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    text-anchor: middle;
+}
+
+.graph-hit { fill: transparent; }
+.graph-dot { fill: var(--cat-accent); fill-opacity: 0.75; }
+.graph-node.featured .graph-dot { fill-opacity: 1; }
+
+.graph-node text {
+    fill: var(--text-primary);
+    font-size: 15px;
+    font-weight: 500;
+    paint-order: stroke;
+    stroke: var(--bg-secondary);
+    stroke-width: 5px;
+    stroke-linejoin: round;
+}
+
+.graph-node:hover .graph-dot,
+.graph-node:focus-visible .graph-dot,
+.graph-hub:focus-visible circle { stroke: #fff; stroke-width: 2.5; }
+
+.focused .graph-node:not(.on),
+.focused .graph-hub:not(.on) { opacity: 0.28; }
+.focused .graph-link { stroke-opacity: 0.08; }
+.focused .graph-link.on { stroke-opacity: 1; stroke-width: 2.4; }
+.graph-node.off { opacity: 0.12; }
+
+.card-graph-tip {
+    position: absolute;
+    z-index: 2;
+    max-width: 300px;
+    margin: 0;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    background: var(--bg-card-hover);
+    color: var(--text-primary);
+    font-size: 0.82rem;
+    transform: translate(-50%, -100%);
+    opacity: 0;
+    pointer-events: none;
+}
+.card-graph-tip.show { opacity: 1; }
+
+.card-graph-panel {
+    position: relative;
+    margin-top: 1rem;
+    padding: 1.2rem;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+}
+
+.card-graph-panel h4 { margin: 0.7rem 0 0.9rem; font-size: 1.1rem; line-height: 1.45; }
+.card-graph-panel .blog-detail-label { margin-top: 1rem; }
+
+.graph-area {
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--cat-accent);
+    border-radius: 100px;
+    background: none;
+    color: var(--cat-accent);
+    font: inherit;
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+
+.graph-close {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.8rem;
+    border: 0;
+    background: none;
+    color: var(--text-secondary);
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.graph-jump {
+    display: block;
+    width: 100%;
+    margin-top: 0.4rem;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--cat-accent);
+    border-radius: 6px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 0.85rem;
+    text-align: left;
+    cursor: pointer;
+}
+.graph-jump:hover { background: var(--bg-card-hover); }
+.graph-jump small { display: block; margin-top: 0.15rem; color: var(--text-muted); }
+
+@media (min-width: 900px) {
+    .card-graph-panel {
+        position: absolute;
+        inset: 0.8rem 0.8rem 0.8rem auto;
+        width: 420px;
+        margin: 0;
+        overflow-y: auto;
+        box-shadow: var(--shadow);
+    }
+    .card-graph-panel.left { inset: 0.8rem auto 0.8rem 0.8rem; }
+}
 .domain-filter-btn[data-lens="engine"].active { background: rgba(245,158,11,0.12); border-color: #f59e0b; color: #f59e0b; }
 .domain-filter-btn[data-lens="ta"].active { background: rgba(139,92,246,0.12); border-color: #8b5cf6; color: #8b5cf6; }
 .domain-filter-btn[data-lens="pipeline"].active { background: rgba(6,182,212,0.12); border-color: #06b6d4; color: #06b6d4; }
