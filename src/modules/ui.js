@@ -322,6 +322,7 @@ function initBlogCards(observer, blogData, blogCategories) {
                 <p class="blog-detail-text">${card.solution}</p>
                 <div class="blog-detail-label">Key Insight</div>
                 <div class="blog-detail-insight">${card.insight}</div>
+                ${card.image ? `<a href="${import.meta.env.BASE_URL}images/${card.image}.webp" target="_blank" rel="noopener noreferrer"><img class="blog-detail-image" width="1408" height="768" src="${import.meta.env.BASE_URL}images/${card.image}.webp" alt="${card.title}" loading="lazy"></a>` : ''}
                 ${card.arch ? `<div class="blog-detail-label">Architecture</div>${renderArch(card.arch)}` : ''}
             </div>
         </div>

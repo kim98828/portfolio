@@ -525,25 +525,8 @@
                     <h3 class="project-title">DNABLE</h3>
                     <p class="project-subtitle">버추얼 아이돌 BEGRITZ(비그릿츠) — 매주 라이브 <span data-fact="live_episodes" data-fmt="{}회">18회</span> (2026.08.20~)</p>
                     <p class="project-desc">
-                        <span data-fact="studio_size" data-fmt="{}인">30인</span> 조직의 5인조 버추얼 아이돌 BEGRITZ 프로젝트를 위한 UE5.8 기반 풀 프로덕션 엔진.
-                        개발팀장으로 팀을 이끌며 엔진 소스를 직접 수정하여 NPR/PBR 하이브리드 렌더링을 구현하고,
-                        실시간 방송 송출부터 모션캡처, AI 자동화까지 통합한 올인원 시스템을 구축.
-                        GUI 기반 셋업 파이프라인과 CRM 대시보드를 제작하여 <span data-fact="artists" data-fmt="{}인">15인</span> 이상에게 배포.
+                        <span data-fact="studio_size" data-fmt="{}인">30인</span> 조직의 개발팀장. 엔진 소스를 수정한 NPR 렌더링부터 라이브 방송, 모션캡처, 제작 자동화까지 직접 구축.
                     </p>
-                    <div class="live-built">
-                        <h4>BEGRITZ 라이브 시스템 — 전부 직접 설계·개발</h4>
-                        <ul>
-                            <li><strong>4K 송출</strong><span>송출·프리뷰 PC 분리, 60Hz 카메라 동기화</span></li>
-                            <li><strong>카메라 시스템</strong><span>고정·추적·가상 카메라, 프리뷰 후 전환</span></li>
-                            <li><strong>30대 모자이크</strong><span>카메라 30대를 한 화면으로 감시</span></li>
-                            <li><strong>원격 제어</strong><span>물리 버튼 플러그인 → OSC로 카메라·의상·연출</span></li>
-                            <li><strong>방송 전 자동 점검</strong><span>5개 항목 검사와 원클릭 수정</span></li>
-                            <li><strong>스마트폰 오버레이</strong><span>자막·점수·반응 댓글을 폰에서 바로 변경</span></li>
-                            <li><strong>모캡 미니게임</strong><span>팔 동작으로 하는 벽돌깨기, 방송 투입</span></li>
-                            <li><strong>트래킹 유실 감시</strong><span>모캡이 끊기면 캐릭터 자동 숨김</span></li>
-                        </ul>
-                        <p>주간 라이브 <span data-fact="live_episodes" data-fmt="{}회">18회</span> 운영 · 현재는 팀에 인계해 함께 확장 중</p>
-                    </div>
                     <div class="project-features">
                         <div class="feature">
                             <div class="feature-icon">
@@ -650,30 +633,30 @@
                                 <div class="challenge-card">
                                     <span class="challenge-num">01</span>
                                     <h4>PBR 파이프라인의 NPR 렌더링 한계</h4>
-                                    <p class="challenge-problem">UE5의 Deferred Shading은 PBR 전용. Post-Process Material로는 GBuffer에 커스텀 데이터를 쓸 수 없어 조명 모델 자체를 NPR로 변경 불가.</p>
-                                    <p class="challenge-solution">엔진 소스 직접 수정 — ShadingCommon.ush에 SHADINGMODELID_TOON 추가. Deferred Lighting에서 동작하는 NPR BxDF 구현. Anisotropy로 NPR↔PBR 실시간 블렌딩.</p>
-                                    <p class="challenge-impact">아티스트가 머티리얼 에디터에서 NPR/PBR 비율 즉시 조정. 8개 렌더링 모듈 독립 제어 가능.</p>
+                                    <p class="challenge-problem">UE5 조명 모델은 PBR 전용이라 후처리로는 NPR로 바꿀 수 없다.</p>
+                                    <p class="challenge-solution">엔진 소스에 Toon 셰이딩 모델과 BxDF를 직접 추가.</p>
+                                    <p class="challenge-impact">아티스트가 NPR/PBR 비율을 즉시 조정.</p>
                                 </div>
                                 <div class="challenge-card">
                                     <span class="challenge-num">02</span>
                                     <h4>5인 동시 모캡의 스레드 경합</h4>
-                                    <p class="challenge-problem">ARKit 페이셜 데이터가 GameThread와 AnimationThread에서 동시 접근 — Mutex 사용 시 프레임 드롭 발생.</p>
-                                    <p class="challenge-solution">TSharedPtr Atomic Swap 기반 Lock-Free 스냅샷 패턴 설계. 워커 인스턴스를 원자적으로 교체하여 읽기 스레드는 항상 일관된 데이터 보장.</p>
-                                    <p class="challenge-impact">Lock 없이 60fps 실시간 페이셜 리매핑 유지. 5인 동시 캡처에서도 프레임 드롭 제로.</p>
+                                    <p class="challenge-problem">두 스레드가 얼굴 데이터에 동시 접근, Mutex는 프레임 드롭.</p>
+                                    <p class="challenge-solution">Atomic Swap 기반 Lock-Free 스냅샷으로 교체.</p>
+                                    <p class="challenge-impact">5인 동시 캡처에서 60fps 유지, 프레임 드롭 제로.</p>
                                 </div>
                                 <div class="challenge-card">
                                     <span class="challenge-num">03</span>
                                     <h4>DeckLink 4채널 SDI 동시 출력 (초기 구성)</h4>
-                                    <p class="challenge-problem">4개 독립 SDI 채널(본방송, 프리뷰, Key, Fill)로 동시 출력 필요. UE5 기본 미디어 출력은 단일 채널만 지원하며 채널 간 프레임 동기화 미보장.</p>
-                                    <p class="challenge-solution">DeckLink SDK 직접 연동하여 멀티 채널 출력 시스템 구축. 채널별 독립 RenderTarget + Genlock Reference 기반 프레임 동기화. Stream Deck OSC로 원격 채널 제어.</p>
-                                    <p class="challenge-impact">4채널 동시 SDI 출력으로 프로덕션 방송 표준 충족. 실시간 채널 전환 및 모자이크 프리뷰 운용. 이후 송출·프리뷰 PC의 역할을 나누고 4K 단일 송출로 전환.</p>
+                                    <p class="challenge-problem">UE5 기본 출력은 단일 채널, 채널 간 동기화도 보장되지 않는다.</p>
+                                    <p class="challenge-solution">DeckLink SDK 직접 연동, 채널별 RenderTarget + Genlock 동기화.</p>
+                                    <p class="challenge-impact">4채널 동시 출력 → 이후 PC 역할을 나눠 4K 단일 송출로 전환.</p>
                                 </div>
                                 <div class="challenge-card">
                                     <span class="challenge-num">04</span>
                                     <h4><span data-fact="studio_size" data-fmt="{}인">30인</span> 조직의 이종 도구 환경 통합</h4>
-                                    <p class="challenge-problem">개발자 2인은 Git + 소스 빌드, 아티스트 <span data-fact="artists" data-fmt="{}인">15인</span> 이상은 SVN + 프리빌드 엔진. 역할별 필요 도구와 설정이 달라 환경 구축에 1~2일 소요. 엔진 업데이트 시 전체 팀 동기화 실패 빈번.</p>
-                                    <p class="challenge-solution">Python 기반 통합 파이프라인(StudioSetup) 구축. 역할별 셋업 자동화(Developer/Character/Level/Viewer), Gitflow 전략 수립, <span data-fact="harness_commands" data-fmt="{}개">30개</span> Claude 슬래시 커맨드로 AI 자동화, FastAPI 대시보드로 팀 상태 관리. SVN 훅을 통한 15인 이상 동시 배포 제어, 프리컴파일 엔진 NAS 자동 전달.</p>
-                                    <p class="challenge-impact">환경 구축 1~2일 → 원클릭 30분. SVN 훅 기반 배포 컨트롤로 아티스트가 빌드 시스템을 절대 만지지 않는 구조 확립. Notion 일일/주간 보고 자동화.</p>
+                                    <p class="challenge-problem">역할마다 도구와 설정이 달라 환경 구축에 1~2일이 걸렸다.</p>
+                                    <p class="challenge-solution">역할별 셋업 자동화 + 아티스트 <span data-fact="artists" data-fmt="{}인">15인</span> 이상에게 프리빌드 엔진 배포 + 관제 대시보드.</p>
+                                    <p class="challenge-impact">환경 구축 1~2일 → 원클릭 30분.</p>
                                 </div>
                             </div>
                             <div class="arch-box" style="margin-top: 1.5rem;">
@@ -764,6 +747,9 @@
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                     </a>
                 </div>
+                <a class="live-map" href="/images/live-system-map.webp" target="_blank" rel="noopener noreferrer">
+                    <img width="1408" height="768" src="/images/live-system-map.webp" alt="BEGRITZ 라이브 시스템 전체 구조 — 모캡·물리 버튼·스마트폰 입력에서 프리뷰/송출 PC와 오버레이를 거쳐 생방송까지" loading="lazy">
+                </a>
             </div>
 
         </div>

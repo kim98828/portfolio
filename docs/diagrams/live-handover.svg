@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1408" height="768" viewBox="0 0 1408 768">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d0d14"/><stop offset="1" stop-color="#101020"/></linearGradient>
+<linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.035"/></pattern>
+<clipPath id="ball"><circle cx="0" cy="0" r="38"/></clipPath>
+<marker id="ar-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22d3ee"/></marker><marker id="ar-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker><marker id="ar-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#34d399"/></marker><marker id="ar-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f87171"/></marker><marker id="ar-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#818cf8"/></marker><marker id="ar-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a78bfa"/></marker><marker id="ar-pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f472b6"/></marker><marker id="ar-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#71717a"/></marker>
+<style>
+text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #e4e4e7; }
+.h1 { font-size: 40px; font-weight: 800; letter-spacing: -0.5px; }
+.sub { font-size: 20px; fill: #a1a1aa; }
+.cap { font-size: 13px; font-weight: 700; letter-spacing: 2px; }
+.b { font-size: 17px; fill: #c4c4cc; }
+.s { font-size: 14px; fill: #8b8b96; }
+.mono { font-family: 'Consolas', 'Fira Code', monospace; }
+</style>
+</defs>
+<rect width="1408" height="768" fill="url(#bg)"/>
+<rect width="1408" height="768" fill="url(#grid)"/>
+<rect width="1408" height="4" fill="url(#brand)"/>
+<text x="64" y="86" class="h1">혼자 만든 라이브 시스템을 팀의 것으로</text>
+<text x="64" y="122" class="sub">직접 개발 → 인계 → 팀이 이어서 확장</text>
+<text x="64" y="170" class="cap">넘기기 전에 바꾼 것</text><rect x="64" y="186" width="396" height="124" rx="14" fill="#0f1a22" stroke="#22d3ee" stroke-opacity="0.75" stroke-width="1"/><text x="84" y="222" style="font-size:22px;font-weight:700;fill:#e4e4e7">플러그인 분리</text><text x="84" y="252" style="font-size:17px;fill:#a1a1aa">게임 코드에서 독립</text><path d="M464 248L500 248" fill="none" stroke="#52525b" stroke-width="2.5" marker-end="url(#ar-gray)"/><rect x="506" y="186" width="396" height="124" rx="14" fill="#15152a" stroke="#818cf8" stroke-opacity="0.75" stroke-width="1"/><text x="526" y="222" style="font-size:22px;font-weight:700;fill:#e4e4e7">문서 두 갈래</text><text x="526" y="252" style="font-size:17px;fill:#a1a1aa">설계 이유 / 현재 구성</text><path d="M906 248L942 248" fill="none" stroke="#52525b" stroke-width="2.5" marker-end="url(#ar-gray)"/><rect x="948" y="186" width="396" height="124" rx="14" fill="#0d1f17" stroke="#34d399" stroke-opacity="0.75" stroke-width="1"/><text x="968" y="222" style="font-size:22px;font-weight:700;fill:#e4e4e7">자동 점검</text><text x="968" y="252" style="font-size:17px;fill:#a1a1aa">기억 대신 검사로</text><text x="64" y="368" class="cap">방송 코드 커밋</text><text x="64" y="434" style="font-size:22px;font-weight:700">~ 9월</text><rect x="300" y="390" width="892" height="70" rx="8" fill="#6366f1"/><text x="320" y="434" style="font-size:22px;font-weight:700;fill:#fff">본인 155</text><rect x="1196" y="390" width="4" height="70" rx="2" fill="#059669"/><text x="1214" y="434" style="font-size:20px;fill:#bbf7d0">그 외 1</text><text x="64" y="534" style="font-size:22px;font-weight:700">10월 ~ 12월</text><rect x="300" y="490" width="411" height="70" rx="8" fill="#6366f1"/><text x="320" y="534" style="font-size:22px;font-weight:700;fill:#fff">본인 33</text><rect x="715" y="490" width="485" height="70" rx="8" fill="#059669"/><text x="735" y="534" style="font-size:22px;font-weight:700;fill:#fff">다른 개발자 3인 39</text><text x="300" y="614" style="font-size:22px;font-weight:700;fill:#bbf7d0">54% 를 팀이 작성 — 가상 카메라 안정화 · 예약 재생 · 자동 복구</text>
+<g transform="translate(64 676)"><rect width="1280" height="56" rx="12" fill="#12121a" stroke="#27273a"/><rect width="6" height="56" rx="3" fill="url(#brand)"/><text x="28" y="35" class="b" style="fill:#e4e4e7">인수인계는 문서를 건넨 날이 아니라, 다른 사람이 고쳐 방송에 내보낸 날 끝난다</text></g>
+</svg>

@@ -518,6 +518,98 @@ D['dnable-debug-ui'] = () => {
   return doc({ title: '맞춤형 에디터 UI', sub: '카메라 · 샷 · 컷 세팅을 버튼 하나로 — 처음 쓰는 사람도 같은 결과', body, footer: '복잡한 세팅을 버튼으로 감싸고, 결과는 눈으로 확인하게 한다' });
 };
 
+// ── 라이브 시스템 ──
+D['live-system-map'] = () => {
+  let b = '';
+  b += T(64, 166, '입력', '', 'cap') + T(440, 166, '엔진 · 서버', '', 'cap') + T(1040, 166, '방송', '', 'cap');
+  b += box({ x: 64, y: 182, w: 290, h: 104, c: 'violet', title: '출연자 5인', ts: 22, ls: 17, lines: ['바디 + 얼굴 모션캡처'] });
+  b += box({ x: 64, y: 306, w: 290, h: 104, c: 'amber', title: '오퍼레이터', ts: 22, ls: 17, lines: ['물리 버튼 플러그인'] });
+  b += box({ x: 64, y: 430, w: 290, h: 104, c: 'pink', title: 'PD · 진행자', ts: 22, ls: 17, lines: ['스마트폰'] });
+  b += panel(440, 182, 520, 228);
+  b += box({ x: 460, y: 202, w: 220, h: 188, c: 'cyan', title: '프리뷰 PC', ts: 22, ls: 17, lh: 28, dot: true, lines: ['카메라 30대 모자이크', '고정 · 추적 · 가상', '확인 후 전환'] });
+  b += box({ x: 740, y: 202, w: 200, h: 188, c: 'indigo', hl: true, title: '송출 PC', ts: 22, ls: 17, lh: 28, dot: true, lines: ['4K 단일 출력', '의상 · 연출', '모캡 미니게임'] });
+  b += arrow(684, 296, 732, 296, 'cyan') + T(688, 280, '60Hz', 'font-size:15px;font-weight:700;fill:#a5f3fc');
+  b += box({ x: 440, y: 430, w: 520, h: 104, c: 'pink', title: '실시간 오버레이 서버', ts: 22, ls: 17, lines: ['자막 · 점수판 · 티커 · 반응 댓글'] });
+  b += arrow(360, 234, 432, 234, 'violet') + arrow(360, 358, 432, 358, 'amber') + T(374, 344, 'OSC', 'font-size:15px;font-weight:700;fill:#fde68a') + arrow(360, 482, 432, 482, 'pink');
+  b += box({ x: 1040, y: 182, w: 304, h: 160, c: 'gray', title: '방송 화면 합성', ts: 22, ls: 17, lh: 28, lines: ['4K 영상 + 오버레이', 'OBS 송출'] });
+  b += arrow(966, 262, 1032, 262, 'indigo') + curve('M966 482 C1010 482 996 316 1032 316', 'pink');
+  b += arrow(1192, 348, 1192, 386, 'green');
+  b += box({ x: 1040, y: 394, w: 304, h: 140, c: 'green', hl: true, title: 'BEGRITZ 라이브', ts: 24, ls: 18, lh: 30, lines: ['매주 유튜브 생방송', `${FACT.live_episodes}회 진행`] });
+  b += T(64, 584, '방송 사고를 막는 장치', 'fill:#34d399', 'cap');
+  b += chipRow(64, 602, [['방송 전 자동 점검', 'green'], ['모캡이 끊기면 캐릭터 숨김', 'green'], ['프리뷰를 거쳐야만 송출', 'green'], ['오타 방지 확정 전송', 'green']], { size: 18, gap: 14 });
+  return doc({ title: 'BEGRITZ 라이브 시스템', sub: '매주 생방송에 쓰는 시스템을 직접 설계 · 개발', body: b, footer: '버튼과 폰만으로 5인 버추얼 라이브를 진행한다 — 이후 팀에 인계해 함께 확장 중' });
+};
+
+D['live-role-split'] = () => {
+  let b = '';
+  b += panel(64, 156, 420, 490, '전 — 한 PC 가 모두 담당', 'red');
+  b += box({ x: 94, y: 210, w: 360, h: 96, c: 'red', center: true, title: '엔진 PC 1대', ts: 24, ls: 17, lines: ['여러 채널 동시 출력'] });
+  ['채널 1', '채널 2', '채널 3', '채널 4'].forEach((t, i) => { const x = 94 + i * 92; b += arrow(x + 42, 312, x + 42, 384, 'red') + box({ x, y: 392, w: 84, h: 60, center: true, title: t, ts: 17 }); });
+  b += T(274, 540, '1080p × 4', 'font-size:34px;font-weight:800;fill:#fecaca;text-anchor:middle');
+  b += panel(524, 156, 820, 490, '후 — PC 마다 역할 하나', 'green');
+  b += box({ x: 794, y: 206, w: 280, h: 76, c: 'amber', center: true, title: '물리 버튼', ts: 22 });
+  b += curve('M860 288 C860 330 720 310 720 350', 'amber') + curve('M1008 288 C1008 330 1150 310 1150 350', 'amber');
+  b += T(934, 326, '같은 명령을 동시에', 'font-size:18px;font-weight:600;fill:#fde68a;text-anchor:middle');
+  b += box({ x: 560, y: 358, w: 300, h: 130, c: 'cyan', title: '프리뷰 PC', ts: 24, ls: 18, lh: 28, dot: true, lines: ['멀티뷰', '카메라 조작'] });
+  b += box({ x: 1010, y: 358, w: 300, h: 130, c: 'indigo', hl: true, title: '송출 PC', ts: 24, ls: 18, lh: 28, dot: true, lines: ['4K 단일 출력', '전환 결과만 송출'] });
+  b += arrow(866, 424, 1000, 424, 'cyan') + T(934, 410, '카메라 60Hz', 'font-size:17px;font-weight:700;fill:#a5f3fc;text-anchor:middle');
+  b += box({ x: 560, y: 520, w: 750, h: 100, title: '추적 카메라는 좌표가 아니라 "구도 입력값"을 보낸다', ts: 20, ls: 17, lines: ['좌표는 다음 틱에 다시 계산돼 사라진다'] });
+  return doc({ title: '채널을 늘리는 대신 역할을 나누다', sub: '4채널 동시 출력 → 4K 단일 송출', body: b, footer: '두 PC 가 같은 명령을 받아 같은 상태가 되므로, 컷 순간 화면이 어긋나지 않는다' });
+};
+
+D['live-handover'] = () => {
+  let b = T(64, 170, '넘기기 전에 바꾼 것', '', 'cap');
+  b += flow(64, 186, 124, [
+    { c: 'cyan', title: '플러그인 분리', ts: 22, ls: 17, lines: ['게임 코드에서 독립'] },
+    { c: 'indigo', title: '문서 두 갈래', ts: 22, ls: 17, lines: ['설계 이유 / 현재 구성'] },
+    { c: 'green', title: '자동 점검', ts: 22, ls: 17, lines: ['기억 대신 검사로'] },
+  ], { w: 396, gap: 46 });
+  b += T(64, 368, '방송 코드 커밋', '', 'cap');
+  const bar = (y, label, me, other) => {
+    const full = 900, mw = Math.round(full * me / (me + other)), x = 300;
+    let o = T(64, y + 44, label, 'font-size:22px;font-weight:700');
+    o += `<rect x="${x}" y="${y}" width="${mw - 2}" height="70" rx="8" fill="#6366f1"/>` + T(x + 20, y + 44, `본인 ${me}`, 'font-size:22px;font-weight:700;fill:#fff');
+    o += `<rect x="${x + mw + 2}" y="${y}" width="${full - mw - 2}" height="70" rx="${Math.min(8, (full - mw) / 3)}" fill="#059669"/>`;
+    o += full - mw > 200 ? T(x + mw + 22, y + 44, `다른 개발자 3인 ${other}`, 'font-size:22px;font-weight:700;fill:#fff') : T(x + full + 14, y + 44, `그 외 ${other}`, 'font-size:20px;fill:#bbf7d0');
+    return o;
+  };
+  b += bar(390, '~ 9월', 155, 1) + bar(490, '10월 ~ 12월', 33, 39);
+  b += T(300, 614, '54% 를 팀이 작성 — 가상 카메라 안정화 · 예약 재생 · 자동 복구', 'font-size:22px;font-weight:700;fill:#bbf7d0');
+  return doc({ title: '혼자 만든 라이브 시스템을 팀의 것으로', sub: '직접 개발 → 인계 → 팀이 이어서 확장', body: b, footer: '인수인계는 문서를 건넨 날이 아니라, 다른 사람이 고쳐 방송에 내보낸 날 끝난다' });
+};
+
+D['live-overlay'] = () => {
+  let b = '';
+  b += `<rect x="64" y="160" width="250" height="480" rx="34" fill="#12121a" stroke="#f472b6" stroke-width="2"/><rect x="150" y="176" width="78" height="8" rx="4" fill="#3f3f46"/>`;
+  b += T(189, 222, '폰 컨트롤', 'font-size:20px;font-weight:700;text-anchor:middle');
+  [['자막', 'cyan'], ['점수판', 'amber'], ['티커', 'green'], ['반응 댓글', 'violet']].forEach(([t, c], i) => { b += box({ x: 86, y: 246 + i * 70, w: 206, h: 56, c, center: true, title: t, ts: 19 }); });
+  b += `<rect x="86" y="540" width="206" height="60" rx="14" fill="#be185d"/>` + T(189, 577, '전송', 'font-size:22px;font-weight:800;fill:#fff;text-anchor:middle');
+  b += arrow(322, 400, 402, 400, 'pink') + T(362, 384, '변경', 'font-size:17px;fill:#fbcfe8;text-anchor:middle');
+  b += box({ x: 412, y: 310, w: 230, h: 180, c: 'pink', hl: true, center: true, title: '상태 서버', ts: 24, ls: 18, lh: 30, lines: ['보관만 한다', '외부 패키지 0개'] });
+  b += arrow(650, 400, 730, 400, 'pink') + T(690, 384, '즉시', 'font-size:17px;fill:#fbcfe8;text-anchor:middle');
+  b += `<rect x="742" y="196" width="602" height="400" rx="16" fill="#0a0a0f" stroke="#52525b" stroke-width="2"/>` + T(1043, 184, '방송 화면 (브라우저 소스 1개)', 'font-size:18px;font-weight:600;fill:#a1a1aa;text-anchor:middle');
+  for (let i = 0; i < 5; i++) { const x = 850 + i * 96; b += `<circle cx="${x}" cy="360" r="24" fill="#27273a"/><path d="M${x - 38} 470 Q${x - 38} 394 ${x} 394 Q${x + 38} 394 ${x + 38} 470z" fill="#27273a"/>`; }
+  b += box({ x: 762, y: 214, w: 150, h: 58, c: 'amber', center: true, title: '3 : 2', ts: 22 });
+  b += T(1010, 250, 'ㅋㅋㅋㅋ', 'font-size:26px;font-weight:800;fill:#ddd6fe') + T(1180, 296, '888888', 'font-size:22px;font-weight:800;fill:#ddd6fe');
+  b += box({ x: 852, y: 484, w: 382, h: 50, c: 'cyan', center: true, title: '오늘의 게스트를 소개합니다', ts: 19 });
+  b += `<rect x="744" y="552" width="598" height="40" fill="#0d1f17"/>` + T(770, 579, '매주 수요일 밤 8시 라이브', 'font-size:18px;font-weight:600;fill:#bbf7d0');
+  return doc({ title: '스마트폰으로 바꾸는 생방송 자막', sub: '방송 PC 를 만지지 않고 폰에서 바로', body: b, footer: '기본값은 "전송을 눌러야 반영" — 오타가 그대로 생방송에 나가지 않게' });
+};
+
+D['live-tracking-guard'] = () => {
+  let b = '';
+  const man = (x, y, c, extra = '') => `<g transform="translate(${x} ${y})" fill="${c}"><circle r="22" cy="-62"/><rect x="-20" y="-34" width="40" height="66" rx="12"/>${extra || '<rect x="-38" y="-32" width="14" height="56" rx="7"/><rect x="24" y="-32" width="14" height="56" rx="7"/>'}<rect x="-18" y="30" width="15" height="62" rx="7"/><rect x="3" y="30" width="15" height="62" rx="7"/></g>`;
+  const col = [[64, 'green', '정상', '그대로 표시'], [394, 'red', '모캡 끊김', '여러 본이 동시에 초기값'], [724, 'amber', '자동 숨김', 'T포즈 노출 차단'], [1054, 'green', '복구', '잠시 확인 후 다시 표시']];
+  col.forEach(([x, c, t, d], i) => {
+    b += box({ x, y: 160, w: 290, h: 360, c, hl: i === 2, center: true, title: t, ts: 26 }) + T(x + 145, 492, d, 'font-size:18px;fill:#c4c4cc;text-anchor:middle');
+    if (i < 3) b += arrow(x + 294, 340, x + 326, 340, 'gray');
+  });
+  b += man(209, 350, '#34d399') + man(539, 350, '#f87171', '<rect x="-78" y="-32" width="156" height="15" rx="7"/>') + man(1199, 350, '#34d399');
+  b += `<g opacity="0.9"><rect x="809" y="270" width="120" height="170" rx="14" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="8 7"/></g>` + T(869, 364, '숨김', 'font-size:24px;font-weight:800;fill:#fde68a;text-anchor:middle');
+  b += chipRow(64, 566, [['0.15초마다 확인', 'cyan'], ['운영자 강제 표시 가능', 'indigo'], ['미니게임도 끊긴 동안 목숨 유지', 'violet']], { size: 20, gap: 16 });
+  return doc({ title: '모캡이 끊겨도 방송 사고가 되지 않게', sub: '바디 트래킹 유실 감시', body: b, footer: '라이브에서는 틀린 그림보다 없는 그림이 낫다' });
+};
+
 // ═════════════════════════ 실행 ═════════════════════════
 const filter = process.argv.slice(2);
 const pick = (n) => !filter.length || filter.some((f) => n.includes(f));
