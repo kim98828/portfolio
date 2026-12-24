@@ -333,7 +333,7 @@ Web Frontend/Backend 풀스택`
 <span class="code-comment">[1] 에셋 요청 폼</span>
 Custom HTML Form → Webhook 접수
   → 유형 분기 (신규 / 의상 / 배경 / 소품)
-  → Notion 인벤토리 DB upsert
+  → 작업 DB upsert (제작관리 웹 내부 API 경유)
 
 <span class="code-comment">[2] 작업 시작 → 폴더 생성</span>
 Start 버튼 → teamserver API
@@ -573,7 +573,7 @@ steamcmd +login +run_app_build
     cpp: {
         label: 'DNABLE — DeckLink Multi-Channel Output',
         lang: 'C++',
-        desc: 'DeckLink SDK 직접 연동 4채널 SDI 동시 출력. 채널별 독립 RenderTarget + Genlock 프레임 동기화',
+        desc: '초기 구성 — DeckLink SDK 직접 연동 4채널 SDI 동시 출력. 채널별 독립 RenderTarget + Genlock 프레임 동기화',
         code: `<span class="code-type">void</span> <span class="code-type">UBroadcastOutputManager</span>::<span class="code-fn">InitializeChannels</span>(
     <span class="code-type">int32</span> NumChannels) {
     <span class="code-key">for</span> (<span class="code-type">int32</span> i = <span class="code-num">0</span>; i &lt; NumChannels; ++i) {
@@ -942,7 +942,7 @@ svn-resolver     → Git 오버레이 충돌 분석 (비수정)
     streamdeck: {
         label: 'DNABLE — Stream Deck Broadcast Plugin',
         lang: 'TypeScript',
-        desc: 'Stream Deck 물리 버튼으로 UE 4채널 방송 제어. OSC 전송 + Property Inspector + 캐릭터별 팔로우캠 색상',
+        desc: 'Stream Deck 물리 버튼으로 UE 방송 제어. OSC 전송 + Property Inspector + 캐릭터별 팔로우캠 색상',
         code: `<span class="code-key">class</span> <span class="code-type">CameraSwitchAction</span> <span class="code-key">extends</span> <span class="code-type">SingletonAction</span> {
     <span class="code-fn">onKeyDown</span>(ev: <span class="code-type">KeyDownEvent</span>&lt;<span class="code-type">Settings</span>&gt;) {
         <span class="code-key">const</span> { channel, character } = ev.payload.settings;
