@@ -155,3 +155,5 @@ section:last-child{margin-bottom:0}
   .prev{font-size:8pt;margin-bottom:3px;line-height:1.4}
   .led{font-size:7.8pt;padding:.8px 0}
 }
+.award-ico { width: 1.99em; height: 1.7em; margin-right: 0.35em; vertical-align: -0.5em; }
+.award-ico.ces { width: 2.50em; height: 1.45em; vertical-align: -0.4em; }

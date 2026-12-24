@@ -10,7 +10,7 @@ GitHub Pages로 배포.
 
 ## Tech Stack
 - **Frontend**: HTML5 + CSS3 + Vanilla JavaScript (프레임워크 없음)
-- **Backend**: Google Apps Script (Telegram 알림 + Google Sheets 로깅)
+- **Backend**: Google Apps Script (메일 알림 + Google Sheets 로깅)
 - **Hosting**: GitHub Pages
 - **Fonts**: Inter (UI), Fira Code (코드 블록)
 
@@ -67,7 +67,7 @@ robots.txt      — 크롤러 차단
 8. **Contact** (07) — 메시지 폼 + 연락처
 
 ## Important Notes
-- `backend.gs`에 Telegram Bot Token이 포함됨 — 민감 정보 주의
+- `backend.gs` 는 메일로 알린다(`MailApp`, 받는 주소는 스크립트 속성 `NOTIFY_EMAIL`). 배포 방법은 `docs/apps-script-deploy.md`
 - `EXPECTED` SHA-256 해시는 연락처 기반 잠금 — 변경 시 주의
 - 이미지는 외부 CDN URL 사용 (로컬 파일 아님)
 - `codeData.js`의 코드 예제는 HTML 이스케이프 필요 (`&amp;`, `&lt;` 등)

@@ -267,7 +267,7 @@ DeckLink + NDI 동시 출력 가능`
   ├─ Canvas Particle Renderer
   ├─ SHA-256 Password Lock
   ├─ Google Apps Script Backend
-  ├─ Telegram Bot Integration
+  ├─ Email Notification
   └─ Responsive Design
 
 <span class="code-comment">// 활용 영역</span>

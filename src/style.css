@@ -697,6 +697,40 @@ img {
     color: var(--accent-light);
 }
 
+.award-ico {
+    width: 2.11em;
+    height: 1.8em;
+    margin-right: 0.35em;
+    vertical-align: -0.55em;
+}
+
+.award-ico.ces {
+    width: 2.76em;
+    height: 1.6em;
+    vertical-align: -0.45em;
+}
+
+.award-ico.lg {
+    width: 66px;
+    height: 56px;
+    margin: 0;
+}
+
+.award-ico.ces.lg {
+    width: 66px;
+    height: 38px;
+}
+
+.career-cross-icon.award {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 66px;
+    height: 58px;
+    margin-top: 0;
+    color: var(--text-primary);
+}
+
 .project-badge.award {
     background: rgba(234, 179, 8, 0.12);
     border-color: rgba(234, 179, 8, 0.3);

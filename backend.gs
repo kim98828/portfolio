@@ -5,10 +5,8 @@
 // 1. https://script.google.com 접속
 // 2. 새 프로젝트 만들기
 // 3. 이 코드 전체 복사 → 붙여넣기
-// 4. ⚙️ 프로젝트 설정 → "스크립트 속성"에 아래 두 값 추가:
-//      TELEGRAM_TOKEN = <BotFather에서 발급한 토큰>
-//      CHAT_ID        = <알림 받을 Chat ID>
-//    (코드에 직접 토큰을 넣지 말 것 — 저장소에 비밀값이 새어나갑니다.)
+// 4. ⚙️ 프로젝트 설정 → "스크립트 속성"의 NOTIFY_EMAIL 로 받는 주소를 바꿀 수 있다
+//    (없으면 아래 DEFAULT_NOTIFY_EMAIL). 편집기에서 testMail 을 한 번 실행해 메일 권한을 승인한다.
 // 5. 상단 메뉴 "배포" → "새 배포"
 // 6. 유형: "웹 앱"
 // 7. 실행 주체: "나" / 액세스: "모든 사용자"
@@ -17,6 +15,8 @@
 // ============================================
 
 const SHEET_NAME = 'PortfolioLog';
+const DEFAULT_NOTIFY_EMAIL = 'kim98828@gmail.com'; // 사이트에 공개된 연락처
+const MAIL_RESERVE = 20; // 하루 발송 한도 중 문의 메일용으로 남겨 두는 수
 
 // ---- 비밀값 / 설정은 Script Properties 에서만 읽는다 ----
 function getConfig(key) {
@@ -124,15 +124,14 @@ function handleVisit(data) {
   logToSheet([timestamp, 'VISIT', browser, platform, language, screenRes, referrer, '']);
   incrementVisitCounter();
 
-  const msg = `🔓 <b>포트폴리오 열람!</b>\n\n`
-    + `📅 시간: ${timestamp}\n`
-    + `🌐 브라우저: ${browser}\n`
-    + `💻 플랫폼: ${platform}\n`
-    + `🔤 언어: ${language}\n`
-    + `📐 해상도: ${screenRes}\n`
-    + `🔗 유입: ${referrer}`;
-
-  sendTelegram(msg);
+  sendMail('[포트폴리오] 방문자 알림', [
+    '시간: ' + timestamp,
+    '브라우저: ' + browser,
+    '플랫폼: ' + platform,
+    '언어: ' + language,
+    '해상도: ' + screenRes,
+    '유입: ' + referrer
+  ].join('\n'), { reserve: MAIL_RESERVE });
 }
 
 // ---- 메시지 처리 ---- (성공 여부 boolean 반환)
@@ -149,13 +148,13 @@ function handleMessage(data) {
   // 데이터 저장(핵심) 먼저 — 알림이 실패해도 문의는 유실되지 않는다.
   logToSheet([timestamp, 'MESSAGE', '', '', '', '', '', name + ' | ' + email + ' | ' + message]);
 
-  const msg = `💬 <b>새 메시지 도착!</b>\n\n`
-    + `📅 시간: ${timestamp}\n`
-    + `👤 이름: ${name}\n`
-    + `📧 이메일: ${email}\n`
-    + `💭 메시지:\n${message}`;
-
-  sendTelegram(msg);
+  sendMail('[포트폴리오] 새 메시지: ' + name.replace(/\s+/g, ' '), [
+    '시간: ' + timestamp,
+    '이름: ' + name,
+    '이메일: ' + email,
+    '',
+    message
+  ].join('\n'), { replyTo: isValidEmail(rawEmail) ? rawEmail : '' });
   return true;
 }
 
@@ -206,37 +205,24 @@ function migrateVisitCounter() {
   PropertiesService.getScriptProperties().setProperty('VISIT_COUNT', String(count));
 }
 
-// ---- Telegram 전송 (부가 기능 — 실패해도 요청 전체를 깨지 않는다) ----
-function sendTelegram(text) {
-  const token = getConfig('TELEGRAM_TOKEN');
-  const chatId = getConfig('CHAT_ID');
-
-  // 설정이 없으면 조용히 건너뛴다 (로깅/저장은 이미 끝난 상태).
-  if (!token || !chatId) {
-    console.error('sendTelegram skipped: TELEGRAM_TOKEN / CHAT_ID 스크립트 속성이 설정되지 않음');
-    return;
-  }
-
-  const url = `https://api.telegram.org/bot${token}/sendMessage`;
-  const payload = {
-    chat_id: chatId,
-    text: text,
-    parse_mode: 'HTML'
-  };
-
+// ---- 메일 전송 (부가 기능 — 실패해도 요청 전체를 깨지 않는다) ----
+// 하루 발송 한도가 있어, 방문 알림은 한도가 reserve 이하로 남으면 건너뛴다(시트에는 남는다).
+function sendMail(subject, body, options) {
+  const opts = options || {};
   try {
-    const res = UrlFetchApp.fetch(url, {
-      method: 'post',
-      contentType: 'application/json',
-      payload: JSON.stringify(payload),
-      muteHttpExceptions: true   // HTTP 오류로 예외가 던져지지 않게 → 호출부로 전파 차단
-    });
-    const code = res.getResponseCode();
-    if (code < 200 || code >= 300) {
-      console.error('Telegram API ' + code + ': ' + res.getContentText());
+    if (MailApp.getRemainingDailyQuota() <= (opts.reserve || 0)) {
+      console.warn('sendMail skipped: 하루 발송 한도 임박');
+      return;
     }
+    const mail = { to: getConfig('NOTIFY_EMAIL') || DEFAULT_NOTIFY_EMAIL, subject: subject, body: body, name: 'Portfolio' };
+    if (opts.replyTo) mail.replyTo = opts.replyTo;
+    MailApp.sendEmail(mail);
   } catch (err) {
-    // 네트워크/타임아웃 등 — 알림 실패는 치명적이지 않으므로 로그만 남기고 삼킨다.
-    console.error('sendTelegram error: ' + (err && err.stack ? err.stack : err));
+    console.error('sendMail error: ' + (err && err.stack ? err.stack : err));
   }
+}
+
+// 편집기에서 한 번 실행해 메일 권한을 승인하고 수신을 확인한다. (오류를 삼키지 않는다)
+function testMail() {
+  MailApp.sendEmail(getConfig('NOTIFY_EMAIL') || DEFAULT_NOTIFY_EMAIL, '[포트폴리오] 메일 알림 시험', '이 메일이 보이면 설정이 끝났습니다.');
 }

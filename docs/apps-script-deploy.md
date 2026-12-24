@@ -21,7 +21,7 @@ clasp login          # 브라우저에서 구글 인증 → ~/.clasprc.json 생�
   안에 이미 들어 있다 — `.../macros/s/<여기가 배포 ID>/exec` 의 `AKfycb...` 부분.
   현재 값:
   ```
-  AKfycbwjybNykq_dgtRSKpq5eVd2xEplXI0cx92e9Xau7ehIwDmWnYvhiW-rnxxvGU0yYt22Rw
+  AKfycbwUejavE49n-NQbydpYyy0t0VGIPQ_C0pUbOAuIJSH4OYNAk1V6mKNcEe6YlX69Qzw
   ```
   (확실치 않으면 `clasp deployments` 로 /exec 에 연결된 배포 ID 를 확인한다.)
   > 이 배포 ID 를 갱신해야 `modules/config.js` 의 `BACKEND_URL`(/exec)이 유지된다.
