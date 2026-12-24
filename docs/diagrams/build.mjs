@@ -611,18 +611,23 @@ D['live-tracking-guard'] = () => {
   return doc({ title: '모캡이 끊겨도 방송 사고가 되지 않게', sub: '바디 트래킹 유실 감시', body: b, footer: '라이브에서는 틀린 그림보다 없는 그림이 낫다' });
 };
 
-// ═════════════════════════ 팀장으로 일하는 방식 · 영역별 · 대표 카드 ═════════════════════════
+// ═════════════════════════ 매니징 · 영역별 · 대표 카드 ═════════════════════════
 const t=(x,y,s,size,fill='#e4e4e7',w=500,a='start')=>T(x,y,s,`font-size:${size}px;font-weight:${w};fill:${fill};text-anchor:${a}`);
 const person=(x,y,c,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="${c}" stroke-width="3.5"><circle r="11" cy="-14"/><path d="M-20 20a20 20 0 0 1 40 0z"/></g>`;
 const pc=(x,y,c)=>`<g transform="translate(${x} ${y})" fill="none" stroke="${c}" stroke-width="3.5"><rect x="-24" y="-20" width="48" height="32" rx="4"/><path d="M-12 21h24M0 12v9"/></g>`;
 const file=(x,y,c)=>`<g transform="translate(${x} ${y})" fill="none" stroke="${c}" stroke-width="3.5"><path d="M-16 -22h22l10 10v34h-32zM-8 0h16M-8 9h16"/></g>`;
 const store=(x,y,c)=>`<g transform="translate(${x} ${y})" fill="none" stroke="${c}" stroke-width="3.5"><rect x="-18" y="-24" width="36" height="46" rx="5"/><path d="M-9 -12h18M-9 0h18M-9 11h6"/></g>`;
+D['lead-workflow']=()=>{const N=[['요청 접수','무엇이 필요한지 확인','gray'],['기존 문서 찾기','AI가 관련 문서부터','cyan'],['심층 분석','문서와 코드를 함께','indigo'],['구현','분석한 내용대로','indigo'],['기술 문서 작성','AI가 읽을 기록','cyan'],['도식화 · 공유','비개발자의 언어로','green']];
+const w=184,g=35.2,X=i=>64+i*(w+g);let b='';N.forEach(([n,d,c],i)=>{const x=X(i);b+=box({x,y:140,w,h:176,c,hl:i===4||i===5})+t(x+w/2,182,i+1,22,i?C[c][0]:'#a1a1aa',800,'middle')+t(x+w/2,234,n,25,'#fff',800,'middle')+t(x+w/2,274,d,18,'#c4c4cc',500,'middle')+(i<5?arrow(x+w+4,228,x+w+g-6,228,c):'')});
+const a=X(4)+w/2,z=X(1)+w/2;b+=`<path d="M${a} 322V368H${z}V332" fill="none" stroke="#22d3ee" stroke-width="3" stroke-dasharray="8 7"/><path d="M${z-9} 336L${z} 320L${z+9} 336z" fill="#22d3ee"/><rect x="${(a+z)/2-190}" y="348" width="380" height="40" rx="20" fill="#0f0f17"/>`+t((a+z)/2,376,'다음 작업에서 AI가 다시 찾아 읽는다',21,'#a5f3fc',700,'middle');
+[['AI가 읽는 기술 문서','cyan',file,['구조와 수정한 이유를 자세히 남긴다','사람이 잘 읽지 않는 긴 문서도 AI는 읽는다','다음 분석은 이 문서에서 시작한다']],['비개발자가 읽는 도식','green',person,['기술 용어를 알아들을 수 있는 말로 바꾼다','흐름과 전후 차이를 그림으로 보여 준다','완성한 도식을 팀에 공유한다']]].forEach(([n,c,ic,L],i)=>{const x=64+i*652;b+=box({x,y:414,w:628,h:264,c})+ic(x+52,468,C[c][0],1.1)+t(x+92,478,n,29,'#fff',800);L.forEach((l,j)=>{b+=`<circle cx="${x+40}" cy="${535+j*48}" r="6" fill="${C[c][0]}"/>`+t(x+60,543+j*48,l,23,'#d4d4d8')})});
+return doc({title:'업무 방식',sub:'기존 문서에서 시작해, AI용 기록과 사람용 도식으로 끝난다',body:`<g transform="translate(0 28)">${b}</g>`})};
 D['lead-control-map']=()=>{const A=[
 ['그래픽스 · 엔진','UE 5.8 이식 · 툰 셰이딩'],['라이브 방송','4K 송출 · 원격 제어','팀에 인계'],['시네마틱','렌더 전송 · 자동 검증'],
 ['모션캡처','5인 동시 · 끊김 자동 감시'],['제작 파이프라인','요청 → 검사 → 컨펌 한 줄로'],['프론트엔드','제작 대시보드 · 런처'],
 ['인프라','사내 서버 · DB 무중단 이전'],['데브옵스','자동 배포 · 변경분만 전송'],['보안','역할별 권한 · 안전한 계정 등록']];
 let b='';A.forEach(([n,s,tag],i)=>{const x=64+(i%3)*434,y=160+Math.floor(i/3)*166,c=tag?'green':'indigo';b+=box({x,y,w:412,h:148,c})+t(x+26,y+66,n,32,'#fff',800)+t(x+26,y+108,s,22,'#c4c4cc');if(tag){const w=chip(0,0,tag,c,17).w;b+=chip(x+412-w-16,y+16,tag,c,17).svg}});
-return doc({title:'그래픽스 TD가 아홉 영역을 하나로 잇는다',sub:'영역마다 직접 설계하고 개발한 결과물이 있다',body:b,footer:'각 영역의 문제와 결정은 아래 영역별 도식에서 볼 수 있다'})};
+return doc({title:'담당 기술 영역',sub:'그래픽스 TD로 시작해 직접 설계하고 개발해 온 범위',body:b,footer:'영역별 문제와 결정은 Technical 항목에 정리'})};
 D['lead-decision-page']=()=>{const arrow0=()=>'';let b=panel(64,150,900,508)+t(92,198,'의상 시안, 어떻게 고를까?',27,'#fff',800);b+=chip(840,172,'가상 예시','gray',16).svg;
 const O=[['한 화면에서 비교','green',[file,file,person],'나란히 보고 선택','한 번에 결정','시안이 다 모여야 함',1],['3D로 입혀 보기','green',[file,pc,person],'움직임까지 확인','실제 모습 확인','준비 시간 필요'],['담당자가 고르기','amber',[file,arrow0,person],'바로 제작 시작','가장 빠름','의견을 못 모음']];
 O.forEach(([n,c,ic,after,plus,minus,rec],i)=>{const x=88+i*288,col=C[c][0];b+=`<rect x="${x}" y="222" width="272" height="412" rx="14" fill="#1a1a25" stroke="${rec?'#818cf8':'#3f3f46'}" stroke-width="${rec?3:1.5}"/>`+t(x+20,260,n,20,'#fff',700);
@@ -631,17 +636,17 @@ ic.forEach((f,j)=>{b+=f(x+48+j*88,342,'#a5b4fc')});if(i!==2)b+=arrow(x+78,342,x+
 b+=`<rect x="${x+16}" y="392" width="92" height="104" rx="10" fill="#27272f"/><rect x="${x+138}" y="392" width="118" height="104" rx="10" fill="${C[c][1]}" stroke="${col}"/>`+t(x+62,418,'지금',15,'#a1a1aa',600,'middle')+t(x+62,460,'채팅으로',16,'#e4e4e7',600,'middle')+arrow(x+111,444,x+134,444)+t(x+197,418,'고르면',15,C[c][2],600,'middle');
 const w=after.split(' '),h=Math.ceil(w.length/2);b+=t(x+197,452,w.slice(0,h).join(' '),16,'#fff',700,'middle')+t(x+197,475,w.slice(h).join(' '),16,'#fff',700,'middle')+t(x+20,546,'✓',20,'#34d399',800)+t(x+46,546,plus,17,'#d4d4d8')+t(x+20,590,'!',20,'#f87171',800)+t(x+46,590,minus,17,'#d4d4d8')});
 [['1','질문은 한 문장','기술 용어 없이'],['2','선택지는 그림으로','차이가 한눈에'],['3','고른 뒤를 보여 준다','지금 → 고르면'],['4','감수할 점도 함께','추천은 하되 숨기지 않는다'],['5','고른 결과는 바로 복사','논의 메모까지 한 번에']].forEach(([n,a,d],i)=>{const y=160+i*100;b+=`<circle cx="1008" cy="${y+36}" r="20" fill="#6366f1"/>`+t(1008,y+43,n,20,'#fff',800,'middle')+t(1044,y+32,a,22,'#fff',700)+t(1044,y+60,d,17,'#a1a1aa')});
-return doc({title:'보고서를 읽게 하지 않고, 고르게 한다',sub:'기술을 몰라도 고를 수 있게 만든 회의용 결정 화면',body:b,footer:'어려운 기술을 쉬운 선택지로 바꾸는 것까지가 보고다'})};
+return doc({title:'의사결정 화면',sub:'선택지와 결과를 그림으로 비교하는 회의 자료',body:b,footer:'선택지마다 결과, 장점, 감수할 점을 같은 형식으로 비교한다'})};
 D['lead-delegation-curve']=()=>{let b=panel(64,150,800,508,'방송 플러그인 월별 커밋');const {months,me,team}=SERIES.live_plugin_commits,M=months.map((m,i)=>[m,me[i],team[i]]);
 M.forEach(([m,a,o],i)=>{const x=116+i*182,k=14.5,Y=592;b+=`<rect x="${x}" y="${Y-a*k}" width="58" height="${a*k}" rx="6" fill="#818cf8"/>`+t(x+29,Y-a*k-12,a,24,'#c7d2fe',800,'middle')+(o?`<rect x="${x+66}" y="${Y-o*k}" width="58" height="${o*k}" rx="6" fill="#34d399"/>`:'')+t(x+95,Y-o*k-12,o,24,'#bbf7d0',800,'middle')+t(x+62,632,m,20,'#d4d4d8',600,'middle')});
 b+=`<path d="M92 592H836" stroke="#52525b" stroke-width="2"/><rect x="600" y="172" width="18" height="18" rx="4" fill="#818cf8"/>`+t(626,187,'나',18)+`<rect x="670" y="172" width="18" height="18" rx="4" fill="#34d399"/>`+t(696,187,'팀원',18);
 [['9월','분리','혼자 만든 방송 코드를 독립 플러그인으로','indigo'],['10월','참여','팀원이 직접 고치기 시작','cyan'],['11월','역전','팀원 커밋이 내 커밋보다 많아짐','green']].forEach(([m,a,d,c],i)=>{const y=150+i*173;b+=box({x:890,y,w:454,h:162,c,hl:i===2})+t(916,y+42,m,18,C[c][2],700)+t(916,y+86,a,32,'#fff',800)+t(916,y+126,d,19,'#c4c4cc')});
-return doc({title:'위임은 말이 아니라 커밋으로 확인한다',sub:'내가 만든 라이브 방송 시스템이 팀의 것이 되기까지 (2026년, 12월은 25일까지)',body:b,footer:'넘긴 날이 아니라, 다른 사람이 고치기 시작한 날 위임이 끝난다'})};
-D['lead-delegate-thinking']=()=>{let b=person(140,330,'#818cf8',2.2)+t(140,412,'팀장',24,'#fff',800,'middle')+t(140,444,'깊게 고민한다',18,'#a1a1aa',500,'middle')+arrow(220,340,288,340,'indigo');b+=panel(300,150,700,508,'인계 문서 한 장','indigo');
+return doc({title:'라이브 시스템 인계 현황',sub:'직접 개발한 방송 플러그인의 월별 커밋 (2026년, 12월은 25일까지)',body:b,footer:'11월부터 팀원 커밋이 더 많다'})};
+D['lead-delegate-thinking']=()=>{let b=person(140,330,'#818cf8',2.2)+t(140,412,'팀장',24,'#fff',800,'middle')+t(140,444,'검토 · 결정',18,'#a1a1aa',500,'middle')+arrow(220,340,288,340,'indigo');b+=panel(300,150,700,508,'인계 문서 한 장','indigo');
 [['확정된 결정','다시 논의하지 않을 것','green'],['버린 대안과 이유','같은 고민을 두 번 하지 않게','amber'],['막힌 점','모르는 것은 모른다고 적는다','red'],['다음 작업과 완료 기준','어디까지 하면 끝인지','cyan']].forEach(([a,d,c],i)=>{const y=200+i*112;b+=box({x:324,y,w:652,h:98,c})+t(352,y+42,a,26,'#fff',800)+t(352,y+74,d,19,'#c4c4cc')});
 b+=arrow(1006,260,1080,260,'green')+arrow(1006,400,1080,400,'green')+arrow(1006,550,1080,550,'amber');
 b+=person(1130,254,'#34d399',1.5)+t(1180,254,'팀원',24,'#fff',800)+t(1180,282,'이어서 개발',18,'#a1a1aa')+file(1130,400,'#34d399')+t(1180,396,'AI 에이전트',24,'#fff',800)+t(1180,424,'문서 보고 재개',18,'#a1a1aa')+person(1130,546,'#fbbf24',1.5)+t(1180,546,'나중의 나',24,'#fff',800)+t(1180,574,'설명 없이 복귀',18,'#a1a1aa');
-return doc({title:'일이 아니라 고민을 넘긴다',sub:'결론만 주면 다시 물어보게 된다. 생각한 과정까지 넘겨야 맡길 수 있다',body:b,footer:'인계 문서는 저장소에 두고, 고민한 기록은 지우지 않고 쌓는다'})};
+return doc({title:'인계 문서 구성',sub:'결론과 함께 검토 과정도 남겨, 이어받은 사람이 바로 시작한다',body:b,footer:'인계 문서는 저장소에 두고, 검토 기록은 지우지 않고 쌓는다'})};
 
 // ── 대표 카드: 전 → 후 비교 한 장 ──
 // nodes: [제목, 설명] · 마지막 칸이 결과

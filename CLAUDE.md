@@ -58,12 +58,12 @@ robots.txt      — 크롤러 차단
 
 ## Sections (index.html)
 1. **Hero** — 타이핑 효과 + 파티클 캔버스
-2. **Leadership** (01) — 팀장으로 일하는 방식: 도식 4장 (`lead-*`)
-3. **About** (02) — 자기소개 + 정보 카드
-4. **Career** (03) — 경력 타임라인
-5. **Projects** (04) — XROOM, DNABLE 프로젝트 카드
-6. **Technical** (05) — 기술 선택 이유 + 아홉 영역별 도식(`area-*`)과 문제·결정 카드
-7. **Skills** (06) — 기술 스택 + 코드 팝업
+2. **About** (01) — 자기소개 + 정보 카드
+3. **Management** (02) — 업무 방식 도식 + 보고 · 인계 · 결과 도식 (`lead-*`)
+4. **Skills** (03) — 담당 기술 영역 지도 + 기술 스택 + 코드 팝업
+5. **Career** (04) — 경력 타임라인
+6. **Projects** (05) — XROOM, DNABLE 프로젝트 카드
+7. **Technical** (06) — 기술 선택 이유 + 아홉 영역별 도식(`area-*`)과 문제·결정 카드
 8. **Contact** (07) — 메시지 폼 + 연락처
 
 ## Important Notes

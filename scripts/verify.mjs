@@ -141,14 +141,17 @@ async function checkAnonymity() {
 // ───────────── 화면 검사 (헤드리스 크롬) ─────────────
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.json': 'application/json' };
 
+const SITE = '/portfolio/';                                  // GitHub Pages 는 하위 경로에 올라간다 (vite.config.js 의 base)
+
 async function checkScreen() {
   const server = http.createServer((request, response) => {
-    const file = path.join(DIST, decodeURIComponent(new URL(request.url, 'http://x').pathname));
-    if (!file.startsWith(DIST) || !fs.existsSync(file) || !fs.statSync(file).isFile()) { response.writeHead(404).end(); return; }
+    const { pathname } = new URL(request.url, 'http://x');
+    const file = path.join(DIST, decodeURIComponent(pathname.slice(SITE.length)) || 'index.html');
+    if (!pathname.startsWith(SITE) || !file.startsWith(DIST) || !fs.existsSync(file) || !fs.statSync(file).isFile()) { response.writeHead(404).end(); return; }
     response.writeHead(200, { 'content-type': MIME[path.extname(file)] || 'application/octet-stream' }).end(fs.readFileSync(file));
   });
   await new Promise((r) => { server.listen(0, '127.0.0.1', r); });
-  const origin = `http://127.0.0.1:${server.address().port}`;
+  const origin = `http://127.0.0.1:${server.address().port}${SITE.slice(0, -1)}`;
   const profile = path.join(TEMP, 'chrome');
   const chrome = spawn(findChrome(), ['--headless=new', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
     '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1 , EXCLUDE fonts.googleapis.com , EXCLUDE fonts.gstatic.com', 'about:blank'], { stdio: 'ignore' });
@@ -260,6 +263,9 @@ async function inspect(browser, origin, page, width, height) {
   const { blogData } = await import(pathToFileURL(path.resolve('src/data/blogData.js')));
   const tab = await openPage(browser, `${origin}/${page}`, width, height);
   const problems = await tab.evaluate(`window.expectedCards=${blogData.length};(${measure})()`);
+  // 카드까지 다 그려진 뒤, 사이트 안쪽 링크를 하나씩 열어 본다
+  problems.push(...await tab.evaluate(`Promise.all([...new Set([...document.querySelectorAll('a[href]')].map((a) => a.href.split('#')[0]))]
+    .filter((u) => u.startsWith(location.origin)).map(async (u) => ((await fetch(u)).ok ? null : '열리지 않는 링크 ' + new URL(u).pathname))).then((r) => r.filter(Boolean))`));
   return [...new Set([...tab.errors, ...problems])].map((p) => `${label}: ${p}`);
 }
 
@@ -273,7 +279,7 @@ async function countPrintedPages(browser, origin, page) {
 
 // ───────────── 실행 ─────────────
 const node = process.execPath;
-const build = () => need(node, ['node_modules/vite/bin/vite.js', 'build', '--outDir', DIST, '--logLevel', 'warn']);
+const build = () => need(node, ['node_modules/vite/bin/vite.js', 'build', '--outDir', DIST, '--logLevel', 'warn'], { env: { ...process.env, DEPLOY_TARGET: 'github-pages' } });
 let building;
 const CHECKS = {
   '빌드': async () => { await (building ??= build()); return 'vite build'; },
