@@ -66,6 +66,11 @@
       "value": 75,
       "label": "C++ 클래스(+)",
       "measure": "manual"
+    },
+    "live_episodes": {
+      "value": 18,
+      "label": "BEGRITZ 주간 라이브 회차",
+      "measure": "manual (공식 유튜브 스트림 목록 — EP.01 2026-08-20, Ep.18 2026-12-23)"
     }
   }
 }
