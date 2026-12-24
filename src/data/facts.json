@@ -1,6 +1,15 @@
 {
   "_doc": "포트폴리오·이력서에 노출되는 사실 수치의 단일 정본. 바꾸면 node scripts/facts.mjs apply 로 모든 표면에 반영. 측정 가능한 값은 bash .claude/sync/collect-facts.sh 가 원본 소스에서 다시 재서 차이를 알려준다.",
   "as_of": "2026-12-25",
+  "series": {
+    "live_plugin_commits": {
+      "label": "방송 플러그인 월별 커밋 — 본인 / 팀원 (병합 제외, 12월은 25일까지)",
+      "measure": "git log --no-merges -- <방송 플러그인 폴더> 를 월 · 작성자별로 집계",
+      "months": ["9월", "10월", "11월", "12월"],
+      "me": [18, 12, 13, 8],
+      "team": [0, 6, 22, 11]
+    }
+  },
   "facts": {
     "years": {
       "value": 6,

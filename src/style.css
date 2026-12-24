@@ -707,7 +707,6 @@ img {
 }
 .blog-detail-image { margin-top: 14px; }
 .blog-card.expanded:has(.blog-detail-image) { grid-column: 1 / -1; }
-.blog-card.expanded .blog-card-detail:has(.blog-detail-image) { max-height: 1600px; }
 
 .project-features {
     display: flex;
@@ -1843,6 +1842,28 @@ img {
     gap: 1.2rem;
 }
 
+/* 영역 도식(왼쪽) + 대표 카드 3장(오른쪽), 나머지 카드는 아래 두 칸 */
+.blog-area-map { display: block; }
+
+.blog-area-map img,
+.lead-maps img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.lead-maps {
+    display: grid;
+    gap: 1.6rem;
+}
+
+@media (min-width: 1000px) {
+    .blog-category-grid { grid-template-columns: 3fr 2fr; grid-auto-flow: dense; }
+    .blog-area-map { grid-column: 1; grid-row: 1 / span 3; }
+}
+
 /* Cards behind "+N more" — hidden until the section is expanded */
 .blog-category:not(.expanded-all) .blog-card.blog-cat-hidden { display: none; }
 
@@ -1988,7 +2009,7 @@ img {
 }
 
 .blog-card.expanded .blog-card-detail {
-    max-height: 600px;
+    max-height: 2400px;
     opacity: 1;
     margin-top: 1rem;
     padding-top: 1rem;

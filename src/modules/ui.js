@@ -256,12 +256,15 @@ function initCodePopup(observer, codeData) {
 // Category header icons (Feather-style line glyphs), keyed by category id.
 // A new category adds its accent in blogData.js and its icon here.
 const CAT_ICONS = {
-    rendering: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+    graphics:  '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
     pipeline:  '<line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/>',
-    broadcast: '<circle cx="12" cy="12" r="2"/><path d="M4.93 19.07a10 10 0 0 1 0-14.14M7.76 16.24a6 6 0 0 1 0-8.48M16.24 7.76a6 6 0 0 1 0 8.48M19.07 4.93a10 10 0 0 1 0 14.14"/>',
-    tool:      '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
-    delivery:  '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
+    live:      '<circle cx="12" cy="12" r="2"/><path d="M4.93 19.07a10 10 0 0 1 0-14.14M7.76 16.24a6 6 0 0 1 0-8.48M16.24 7.76a6 6 0 0 1 0 8.48M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+    devops:    '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
     mocap:     '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',
+    cinematic: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 12h20"/>',
+    frontend:  '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    infra:     '<rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/>',
+    security:  '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
 };
 
 // --- Blog Cards (role-lens filter × category sections) ---
@@ -288,17 +291,20 @@ function initBlogCards(observer, blogData, blogCategories) {
         ];
     };
 
-    // Group a card pool into ordered category buckets. Any card whose tag is
+    // Group a card pool into ordered category buckets. Any card whose id is
     // unmapped falls into a trailing '기타' bucket so nothing silently drops.
-    const tagToCat = new Map();
-    cats.forEach(c => c.tags.forEach(t => tagToCat.set(t, c.id)));
-    function groupByCategory(pool) {
+    const cardToCat = new Map();
+    cats.forEach(c => c.cards.forEach((id, order) => cardToCat.set(id, { cat: c.id, order })));
+    function groupByCategory(pool, lens) {
         const buckets = new Map(cats.map(c => [c.id, []]));
         const misc = [];
         pool.forEach(card => {
-            const cid = tagToCat.get(card.tag);
-            (cid ? buckets.get(cid) : misc).push(card);
+            const place = cardToCat.get(card.id);
+            (place ? buckets.get(place.cat) : misc).push(card);
         });
+        // 전체 보기는 정해 둔 순서, 렌즈를 고르면 그 역할이 주력인 카드가 먼저
+        const rank = card => (lens !== 'all' && card.domains[0] !== lens ? 1000 : 0) + cardToCat.get(card.id).order;
+        buckets.forEach(list => list.sort((a, b) => rank(a) - rank(b)));
         const out = cats
             .map(c => ({ id: c.id, name: c.name, accent: c.accent, cards: buckets.get(c.id) }))
             .filter(g => g.cards.length > 0);
@@ -318,10 +324,10 @@ function initBlogCards(observer, blogData, blogCategories) {
                 <span>Detail</span>
             </div>
             <div class="blog-card-detail">
-                <div class="blog-detail-label">Solution</div>
+                <div class="blog-detail-label">${card.image ? '결정' : 'Solution'}</div>
                 <p class="blog-detail-text">${card.solution}</p>
-                <div class="blog-detail-label">Key Insight</div>
-                <div class="blog-detail-insight">${card.insight}</div>
+                ${card.insight ? `<div class="blog-detail-label">Key Insight</div>
+                <div class="blog-detail-insight">${card.insight}</div>` : ''}
                 ${card.image ? `<a href="${import.meta.env.BASE_URL}images/${card.image}.webp" target="_blank" rel="noopener noreferrer"><img class="blog-detail-image" width="1408" height="768" src="${import.meta.env.BASE_URL}images/${card.image}.webp" alt="${card.title}" loading="lazy"></a>` : ''}
                 ${card.arch ? `<div class="blog-detail-label">Architecture</div>${renderArch(card.arch)}` : ''}
             </div>
@@ -347,7 +353,10 @@ function initBlogCards(observer, blogData, blogCategories) {
                     <span class="blog-category-count">${group.cards.length}</span>
                 </header>
                 <div class="blog-category-body">
-                    <div class="blog-category-grid">${cards}</div>
+                    <div class="blog-category-grid">
+                        ${group.id === 'misc' ? '' : `<a class="blog-area-map" href="${import.meta.env.BASE_URL}images/area-${group.id}.webp" target="_blank" rel="noopener noreferrer"><img width="1408" height="768" src="${import.meta.env.BASE_URL}images/area-${group.id}.webp" alt="${group.name} 한눈에 보기" loading="lazy"></a>`}
+                        ${cards}
+                    </div>
                     ${more}
                 </div>
             </section>`;
@@ -363,7 +372,7 @@ function initBlogCards(observer, blogData, blogCategories) {
         parent.querySelectorAll('.blog-cta-overlay').forEach(el => el.remove());
 
         const pool = cardsForLens(lens);
-        blogGrid.innerHTML = groupByCategory(pool).map(sectionHTML).join('');
+        blogGrid.innerHTML = groupByCategory(pool, lens).map(sectionHTML).join('');
 
         // Visible cards animate in; cards behind "+N more" are pre-shown
         // (hidden by CSS) so they appear instantly when the section expands.
@@ -416,7 +425,9 @@ function initBlogCards(observer, blogData, blogCategories) {
         }
 
         const card = e.target.closest('.blog-card');
-        if (card) card.classList.toggle('expanded');
+        if (!card) return;
+        // 그림 카드는 펼치면 한 줄 전체로 옮겨 가므로 따라가서 보여 준다
+        if (card.classList.toggle('expanded') && card.querySelector('.blog-detail-image')) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     });
 
     render('all', false);

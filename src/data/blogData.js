@@ -7,13 +7,58 @@
 // 어떤 카테고리에도 안 잡히는 tag 는 '기타'로 폴백(카드가 사라지지 않게).
 // 순서 = 화면 노출 순서.
 // accent = 섹션 강조색(--cat-accent), icon = ui.js 아이콘 사전 키.
+// cards = 영역에 속한 카드와 노출 순서. 앞 3장이 대표 카드(그림 중심), 나머지는 '더 보기'.
+// 카드를 새로 쓰면 여기에도 id 를 넣는다 (npm run verify 가 빠진 카드를 잡는다). 영역 도식 = images/area-<id>.webp
 export const blogCategories = [
-    { id: 'rendering', name: '실시간 렌더링 · TA',  accent: '#8b5cf6', tags: ['Rendering', 'Compositing', 'Camera', 'Animation', 'Character', 'Optimization'] },
-    { id: 'pipeline',  name: '파이프라인 · 자동화',  accent: '#06b6d4', tags: ['Pipeline', 'DevOps'] },
-    { id: 'broadcast', name: '방송 · 스트리밍',      accent: '#6366f1', tags: ['Broadcast', 'Streaming'] },
-    { id: 'tool',      name: '툴 · 프로덕트',        accent: '#10b981', tags: ['Tool'] },
-    { id: 'delivery',  name: '배포 · 네트워킹',      accent: '#f59e0b', tags: ['Delivery', 'Networking', 'SaveLoad'] },
-    { id: 'mocap',     name: '모션캡처',            accent: '#ec4899', tags: ['MoCap'] },
+    { id: 'graphics', name: '그래픽스 · 엔진', accent: '#8b5cf6', cards: [
+        'featured-toon-buffer', 'engine-58-port', 'substrate-toon-bsdf',
+        'featured-viewport-compositing', 'toon-shading', 'custom-gbuffer', 'fov-outline', 'face-sdf',
+        'smooth-normal', 'engine-outline', 'phantom-gi', 'character-exposure', 'optimization',
+        'notion-cvm', 'notion-rt-shadow', 'notion-mrt-limit', 'engine-57-port', 'toon-light-params',
+        'toon-shadow-blur', 'toonactor-pivot', 'lookdev', 'xroom-composure', 'engine-fork',
+        'blueprint-to-cpp-translator', 'character-parts', 'buoyancy', 'arm-collision', 'material-chain',
+        'prop-variation-csv', 'bp-architecture',
+    ] },
+    { id: 'live', name: '라이브 방송', accent: '#6366f1', cards: [
+        'live-system-handover', 'broadcast-role-split', 'live-overlay',
+        'featured-hardware-integration', 'broadcast-4ch', 'osc-control', 'xroom-ndi', 'xroom-ndi-audio',
+        'xroom-ffmpeg', 'notion-timecode', 'notion-osc', 'live-interaction', 'broadcast-ready',
+        'cuesheet-notion', 'streamdeck-plugin', 'mosaic-ndi', 'output-profile', 'preview-bus-switching',
+        'watchdog-crash-loop', 'button-action-library', 'paraguay-delivery', 'gamemode', 'xroom-mediaplane',
+    ] },
+    { id: 'cinematic', name: '시네마틱', accent: '#f59e0b', cards: [
+        'render-hub-direct', 'render-verify-states', 'vcam-arkit',
+        'camera-system', 'task-state-machine',
+    ] },
+    { id: 'mocap', name: '모션캡처', accent: '#ec4899', cards: [
+        'tracking-guard', 'multi-livelink', 'dcc-retarget-sop',
+        'arkit-remap', 'tiptoe-fix', 'axis-remap', 'notion-foot-fix', 'dcc-plugins',
+        'bci-unreal', 'azure-kinect-lidar',
+    ] },
+    { id: 'pipeline', name: '제작 파이프라인', accent: '#06b6d4', cards: [
+        'asset-lifecycle', 'asset-validation-gate', 'asset-identity-split',
+        'role-pipeline', 'sop-resolve-tracking', 'engine-reconcile', 'automation-notify-ops', 'tasks-board-sync',
+        'asset-validation', 'notify-fatigue-redesign', 'pipeline-orchestration', 'notion-python-pipeline', 'ai-authoring-pipeline',
+        'mcp-toolset', 'ai-workflow', 'appsscript-actionlist', 'svn-git-overlay', 'chat-calendar-bot',
+    ] },
+    { id: 'frontend', name: '프론트엔드 · 프로덕트', accent: '#10b981', cards: [
+        'notion-dashboard', 'electron-launcher', 'studio-xam-webrtc',
+        'xroom-ppt', 'xroomlite-iteration', 'webgl-photobooth', 'xroom-design-system', 'opencv-photobooth',
+        'threejs-homepage', 'xroom-architecture', 'unity-porting-lessons', 'smart-factory', 'xr-education',
+    ] },
+    { id: 'infra', name: '인프라', accent: '#22d3ee', cards: [
+        'canonical-db-cutover', 'render-share-asymmetric-route', 'notion-docker-nas',
+        'filesystem-db', 'xroom-saveload', 'xroom-multiplayer',
+    ] },
+    { id: 'devops', name: '데브옵스 · AI 운영', accent: '#fbbf24', cards: [
+        'release-artifact-parity', 'delta-prebuilt', 'automation-dry-deploy',
+        'claude-harness', 'knowledge-harness', 'handoff-system', 'docs-link-graph', 'notion-prebuilt-100gb',
+        'xroom-event-branch', 'xroom-launcher', 'xroom-patch', 'xroom-3ch-deploy', 'steam-gs-launch',
+    ] },
+    { id: 'security', name: '보안', accent: '#f87171', cards: [
+        'conf-safe-write', 'role-aware-harness', 'rbac-dashboard',
+        'xroom-jwt',
+    ] },
 ];
 
 export const blogData = [
@@ -22,24 +67,10 @@ export const blogData = [
         id: 'featured-toon-buffer',
         domains: ['engine', 'ta'],
         tag: 'Rendering',
-        title: 'DNABLE — 섀도우 채널 분리와 커스텀 Toon 버퍼 설계',
-        problem: 'UE5 기본 GBuffer로는 Toon 렌더링에 필요한 그림자 제어가 불가능했다. 머리카락 그림자가 얼굴에 지거나, 반음영 구간을 아티스트가 독립적으로 조절할 수 없는 문제가 반복되었다.',
-        solution: '커스텀 Toon Buffer A·B·C를 설계하여 섀도우 채널을 완전히 분리했다. 얼굴·몸체·헤어 각각의 그림자를 독립 채널로 렌더링하여, 아티스트가 채널별로 그림자를 그릴지 말지를 개별 제어할 수 있도록 구현. 반음영, 섀도우 블러, 다중 광원, GI, Fake GI, 아웃라인, 림라이트, 반투명까지 성능 저하 없이 송출 검증 완료.',
-        insight: '렌더링 문제를 "셰이더 코드"가 아니라 "버퍼 아키텍처"에서 해결하면, 아티스트에게 프로그래머 없이도 라이팅을 제어할 수 있는 권한을 넘겨줄 수 있다.',
-        arch: `Custom Toon Buffer Architecture
-├── Toon Buffer A — Shadow Control
-│   ├── Face Shadow Channel (독립 on/off)
-│   ├── Hair Shadow Channel (독립 on/off)
-│   └── Body Shadow Channel (독립 on/off)
-├── Toon Buffer B — Shading Parameters
-│   ├── Half-Shadow Range (반음영 구간)
-│   ├── Shadow Blur Intensity
-│   └── Rim Light Mask
-├── Toon Buffer C — Extended
-│   ├── Outline Thickness
-│   ├── Translucency Mask (반투명)
-│   └── Fake GI Intensity
-└── Result → 성능 저하 없이 실시간 송출 검증`
+        title: '그림자를 부위별로 켜고 끄는 툰 버퍼 설계',
+        problem: '머리카락 그림자가 얼굴에 떨어져도 아티스트가 조절할 방법이 없었다.',
+        solution: '그림자 채널을 얼굴·몸·머리로 나눈 전용 버퍼를 만들어 조절 권한을 아티스트에게 넘겼다.',
+        image: 'card-toon-buffer'
     },
     {
         id: 'featured-viewport-compositing',
@@ -70,9 +101,7 @@ export const blogData = [
         title: '혼자 만든 라이브 시스템을 팀의 것으로 — 방송 시스템 인수인계',
         problem: '라이브 시스템을 사실상 혼자 만들어, 내가 없으면 방송을 고칠 수 없었다.',
         solution: '방송 코드를 독립 플러그인으로 떼고, 문서를 설계와 현황으로 나누고, 점검을 자동화한 뒤 넘겼다. 이 시스템으로 BEGRITZ가 2026년 8월부터 주간 라이브를 이어 가고 있다.',
-        insight: '인수인계는 다른 사람이 내 코드를 고쳐 방송에 내보낸 날 끝난다.',
-        image: 'live-handover',
-        arch: null
+        image: 'live-handover'
     },
     {
         id: 'broadcast-role-split',
@@ -81,9 +110,7 @@ export const blogData = [
         title: '채널을 늘리는 대신 PC 역할을 나누다 — 4K 단일 송출 전환',
         problem: 'PC를 둘로 나누자, 상태가 어긋나면 컷 순간 검은 화면이 나갈 수 있었다.',
         solution: '송출 PC는 4K 출력만, 프리뷰 PC는 조작만 맡는다. 버튼 명령은 두 PC에 동시에, 카메라 위치는 60Hz로 한 방향으로만 보낸다.',
-        insight: '결과값이 아니라 입력값을 동기화해야 할 때가 있다. 추적 카메라는 좌표 대신 구도 입력값을 보내자 두 화면이 맞았다.',
-        image: 'live-role-split',
-        arch: null
+        image: 'live-role-split'
     },
     {
         id: 'live-overlay',
@@ -92,9 +119,7 @@ export const blogData = [
         title: '스마트폰으로 바꾸는 생방송 자막 — 의존성 0개 실시간 오버레이',
         problem: '자막·점수를 바꾸려면 송출 중인 방송 PC를 직접 만져야 했다.',
         solution: '폰에서 입력하면 방송 화면에 바로 반영된다. 서버는 상태만 보관하고, 외부 패키지 없이 동작하며, NAS가 새 버전을 스스로 배포한다.',
-        insight: '기본값은 실시간이 아니라 "확정 전송"이다. 오타가 방송에 나가는 위험이 연출 이득보다 크다.',
-        image: 'live-overlay',
-        arch: null
+        image: 'live-overlay'
     },
     {
         id: 'tracking-guard',
@@ -103,9 +128,7 @@ export const blogData = [
         title: '모캡이 끊겨도 방송 사고가 되지 않게 — 트래킹 유실 감시',
         problem: '모캡이 끊기면 캐릭터가 T포즈나 찌그러진 모습으로 생방송에 노출된다.',
         solution: '0.15초마다 여러 본을 확인해 유실이면 자동으로 숨기고, 복구되면 잠시 기다렸다 다시 보여 준다.',
-        insight: '실패를 없앨 수 없다면 어떤 모습으로 실패할지를 정해야 한다.',
-        image: 'live-tracking-guard',
-        arch: null
+        image: 'live-tracking-guard'
     },
     {
         id: 'featured-hardware-integration',
@@ -287,16 +310,10 @@ Arrow Keys ──→ 카메라 순환
         id: 'multi-livelink',
         domains: ['engine', 'ta'],
         tag: 'MoCap',
-        title: '10개 LiveLink 동시 운용 — 5인 모캡 라이브 아키텍처',
-        problem: '5명의 버추얼 아이돌을 바디(MotionBuilder) + 페이셜(iPhone ARKit) 모캡으로 동시 구동하면 10개 LiveLink 서브젝트의 네이밍, 네트워크, Timecode 동기화가 필요.',
-        solution: '바디 5명은 단일 Message Bus(UDP 6666)로 통합 전송, 페이셜 5명은 고정 IP별 ARKit(포트 11111). UTimecodeSynchronizer 3프레임 버퍼로 유선(~10ms) vs WiFi(~30-50ms) 레이턴시 정렬.',
-        insight: 'MotionBuilder가 5명의 바디 서브젝트를 하나의 Message Bus 연결로 스트리밍하면 네트워크 핸드셰이크와 방화벽 룰이 단일 포트로 단순화된다.',
-        arch: `[MotionBuilder] ──Message Bus UDP 6666──→ 5× Body Subjects
-[iPhone ×5] ──ARKit UDP 11111──→ 5× Facial Subjects
-                                    ↓
-                    UTimecodeSynchronizer (3-frame buffer)
-                                    ↓
-                    Per-Character Child AnimBP binding`
+        title: '5명의 몸과 얼굴, 신호 10개를 한 박자로',
+        problem: '몸과 얼굴 신호가 도착하는 시간이 서로 달라 맞춰야 했다.',
+        solution: '몸은 한 통로로 모으고, 3프레임을 모아 시간을 맞췄다.',
+        image: 'card-livelink'
     },
     {
         id: 'arkit-remap',
@@ -438,20 +455,10 @@ Viewer     : 00A→10→05→06s (read-only)`
         id: 'asset-validation-gate',
         domains: ['pipeline', 'backend'],
         tag: 'Pipeline',
-        title: '커밋·NAS·엔진 3소스 SOP 위반 자동 검출 — 방치 추적까지',
-        problem: '캐릭터·배경·소품 에셋이 수백 개로 늘면서 네이밍 규칙과 폴더 구조 SOP 위반을 사람이 일일이 잡는 것이 불가능해졌다. 위반이 엔진까지 흘러 들어간 뒤 발견되면 되돌리는 비용이 몇 배로 커진다.',
-        solution: '세 개의 독립 소스에서 위반을 검출한다 — ① SVN 커밋 훅이 경로·파일명 룰을 즉시 검사(post-commit → 웹훅), ② NAS 폴더를 평일 주기로 스캔, ③ 엔진 콘텐츠를 CLI/대시보드에서 감사. 룰 정본은 한 곳(감사 모듈)에 두고 커밋 검사 노드와 동기화한다. 위반은 파트별 채팅방으로 라우팅하고, 신규·재발·해결을 키로 추적하며 방치 7일/14일에 에스컬레이션, 담당자별 리더보드로 귀속한다.',
-        insight: '위반 검증은 "한 번 훑기"가 아니라 "상태 기계"다. 신규/재발/해결/방치를 키 기반으로 추적해야 알림 피로 없이 실제 개선을 유도할 수 있고, 검출 소스를 커밋·파일시스템·엔진 세 층으로 나누면 어느 단계에서 새는지가 드러난다.',
-        arch: `SOP Violation Detection (3 sources)
-├── SVN Commit Hook ──► 경로·파일명 룰 (즉시)
-├── NAS Scan (평일 주기) ──► 카테고리별 폴더 검사
-└── Engine Audit (CLI/대시보드) ──► 콘텐츠 감사
-         │  Rule Source of Truth (감사 모듈 정본)
-    ┌────┴───────────────┐
-파트별 채팅방 라우팅   담당자 리더보드
-├── 신규/재발/해결 추적 (키 기반)
-├── 방치 에스컬레이션 (7일 / 14일)
-└── 위반 제로 축하`
+        title: '규칙 위반을 세 곳에서 자동으로',
+        problem: '에셋이 수백 개로 늘어 사람이 규칙 위반을 다 잡을 수 없었다.',
+        solution: '올릴 때, 저장소, 엔진 세 곳에서 검사하고 해결될 때까지 추적한다.',
+        image: 'card-asset-gate'
     },
     {
         id: 'sop-resolve-tracking',
@@ -495,18 +502,10 @@ Catalog "엔진 반영" 컬럼 자동 채움
         id: 'asset-lifecycle',
         domains: ['pipeline', 'backend'],
         tag: 'Pipeline',
-        title: '요청·시작·컨펌·리테이크를 폼과 게이트로 묶은 무인 생산 라이프사이클',
-        problem: '에셋 하나가 요청 → 작업 → 검수 → 컨펌까지 여러 손을 거치는데 상태가 채팅과 구두로만 흘러, 요청 누락·중복 작업·미검수 통과가 잦았다.',
-        solution: '커스텀 HTML 폼(웹훅 접수)으로 요청을 받고, "작업 시작" 시 NAS 폴더 SOP 트리를 자동 생성한다. 컨펌 제출 폼(이미지 업로드)으로 결과를 올리면 관리자가 컨펌/리테이크 버튼으로 판정하고, 제출 시점에 검증 게이트가 누락·SOP 위반을 잡으면 아예 차단한다. 순수 에셋 리스트와 작업목록·위반목록을 분리한 정규화 모델 위에서, 전 과정을 무인 스케줄러(cron)가 주기적으로 돌린다.',
-        insight: '파이프라인의 각 전이(요청/시작/제출/컨펌)에 게이트를 걸면, 검수 통과가 담당자의 성실함이 아니라 시스템의 불변조건이 된다 — 사람이 잊어도 파이프라인이 잊지 않는다.',
-        arch: `Asset Production Lifecycle
-[요청] HTML 폼 → 웹훅 접수
-[작업 시작] → NAS 폴더 SOP 트리 자동 생성
-[컨펌 제출] 이미지 업로드 폼
-   └─ 검증 게이트: 누락·SOP 위반 시 제출 차단
-[관리자 판정] 컨펌 / 리테이크
-정규화 모델: 순수 에셋 리스트 ↔ 작업목록 / 위반목록
-전 과정 무인 스케줄러(cron) 주기 실행`
+        title: '요청부터 컨펌까지 한 줄로',
+        problem: '상태가 채팅과 말로 오가 누락과 중복, 미검수 통과가 잦았다.',
+        solution: '요청·시작·제출·컨펌마다 검사를 두고, 틀리면 다음으로 못 넘어가게 했다.',
+        image: 'card-asset-lifecycle'
     },
     {
         id: 'automation-notify-ops',
@@ -528,34 +527,19 @@ Catalog "엔진 반영" 컬럼 자동 채움
         id: 'automation-dry-deploy',
         domains: ['backend', 'pipeline'],
         tag: 'DevOps',
-        title: '로직은 한 곳, 실행은 여러 런타임 — 룰이 갈라지지 않는 자동화 배포',
-        problem: '같은 업무 규칙(위반 판정·리컨사일·리마인더)이 워크플로우 엔진·스크립트·스케줄러 여러 런타임에서 돌아야 했다. 각 런타임에 로직을 복붙하면 룰이 갈라져 한쪽만 고쳐지는 사고가 반복되고, 어느 게 진짜인지 아무도 모르게 된다.',
-        solution: '업무 로직을 단일 소스(정본)에 두고, 워크플로우 엔진 노드는 트리거·전달만 담당해 로직 중복을 제거(DRY)했다. 워크플로우 정의는 파일로 버전관리해 푸시 시 CI가 자동 배포하고, 서버 직접 배포가 필요한 구성요소만 별도 수동 절차로 분리했다. 스케줄은 평일 업무시간 정각 주기로 무인 실행하되, 외부 저장소·NAS 미도달 시 빈 결과로 degrade해 파이프라인이 멈추지 않게 했다. 시간 판정은 런타임이 UTC라도 항상 KST 보정을 강제.',
-        insight: '멀티 런타임 자동화의 핵심은 "어디서 실행되든 진실은 한 곳"이다. 로직을 정본 한 곳에 몰고 각 런타임은 얇은 어댑터로 두면, 룰이 갈라지지 않고 배포도 파일 푸시 한 번으로 수렴한다. degrade 설계가 없으면 외부 의존 하나가 죽을 때 자동화 전체가 멈춘다.',
-        arch: `DRY 자동화 배포
-로직 정본 (단일 소스)
-   ├── 워크플로우 엔진 = 트리거/전달만 (로직 0)
-   ├── 스케줄러(cron) = 평일 정각 무인 실행
-   ├── 외부(저장소·NAS) 미도달 → 빈 결과 degrade (무중단)
-   └── 시간 판정 = UTC→KST 보정 강제
-배포: 워크플로우 정의 push → CI 자동 배포
-      서버 구성요소만 수동 분리 배포`
+        title: '규칙은 한 곳, 실행은 여러 곳',
+        problem: '같은 규칙을 여러 곳에 복사해 두니 한쪽만 고쳐지는 사고가 반복됐다.',
+        solution: '규칙 원본을 한 곳에 두고 나머지는 전달만 맡겼다. 올리면 자동으로 배포된다.',
+        image: 'card-dry-deploy'
     },
     {
         id: 'asset-identity-split',
         domains: ['pipeline', 'backend'],
         tag: 'Pipeline',
-        title: '한글 표시명 ↔ 영문 폴더 코드 — 사람과 시스템이 각자의 이름을 쓰는 에셋 아이덴티티',
-        problem: '아티스트는 에셋을 한글 이름으로 부르는데, NAS 폴더·엔진 경로·SOP는 영문 코드만 허용한다. 하나의 이름 필드로 둘을 겸하게 두자 한글이 폴더 경로에 섞여 깨진 디렉토리(garbage 경로)가 생기고, 요청 폼에서 상위작업(부모)을 고를 때 그 항목이 무엇을 가리키는지 분간이 안 됐다.',
-        solution: '표시명(한글)과 폴더 코드(영문 SOP)를 별도 필드로 분리해 카탈로그가 둘을 모두 보유하게 했다. 사람이 보는 모든 UI(요청 폼·배정 알림·리포트)는 한글 표시명을, 시스템이 만드는 모든 경로(NAS 폴더·작업목록 키·엔진 반영 키)는 영문 코드를 쓴다. 요청 폼의 부모 드롭다운은 작업목록이 아니라 카탈로그를 소스로 삼아 "한글명 + 코드"를 함께 보여주고, 폴더 코드는 사람이 입력하지 않고 코드 기반으로 자동 생성해 오타·한글 혼입을 원천 차단한다. 입력단에서 한글·공백·특수문자는 타이핑 즉시 제거하고 백엔드가 동일 규칙으로 재검증한다.',
-        insight: '이름은 한 개가 아니라 "청중별로 다른 여러 개"다. 사람의 이름과 시스템의 키를 한 필드에 겹치면 반드시 한쪽이 깨진다. 표시명과 코드를 분리하고 코드를 자동 파생시키면, 사람은 읽기 좋은 이름을 쓰면서도 경로·키는 항상 안전한 불변식을 유지한다.',
-        arch: `Asset Identity (표시명 ↔ 코드)
-카탈로그 = { 한글 표시명, 영문 폴더 코드 } 동시 보유
-├── 사람 UI (요청 폼·배정 알림·리포트) → 한글 표시명
-├── 시스템 경로 (NAS 폴더·작업목록 키·엔진 반영 키) → 영문 코드
-├── 부모 드롭다운 소스 = 카탈로그 ("한글명 + 코드" 동시 표기)
-└── 코드 = 자동 생성 (수동 입력 X) → 한글·오타 혼입 원천 차단
-입력 검증: 프론트 즉시 제거 + 백엔드 재검증 (2중)`
+        title: '사람이 부르는 이름과 시스템 이름을 나누다',
+        problem: '이름 칸 하나를 함께 쓰다 한글이 폴더 경로에 섞여 경로가 깨졌다.',
+        solution: '사람에게는 한글 이름, 시스템에는 자동으로 만든 영문 코드를 쓴다.',
+        image: 'card-asset-identity'
     },
     {
         id: 'tasks-board-sync',
@@ -841,16 +825,10 @@ Raster:  DeferredLight → SurfaceShadow/TransmissionShadow = 1.0`
         id: 'notion-dashboard',
         domains: ['frontend', 'pipeline'],
         tag: 'Pipeline',
-        title: 'WPF 런처의 한계를 넘어 — 웹 기반 파이프라인 대시보드',
-        problem: 'PowerShell WPF 런처의 비동기 처리가 불안정하고, 한글 인코딩 충돌(CP949 vs UTF-8), 실시간 상태 확인이 불가능. 30인 조직에 배포하기엔 안정성이 부족.',
-        solution: 'HTML/JS 웹 대시보드 + PowerShell HttpListener 백엔드로 전면 전환. Git 3개 저장소 + SVN 2개 상태를 실시간 JSON API로 수집. 파이프라인 스크립트 10개를 원클릭 실행 + 500ms 폴링 로그 스트리밍. 역할별(Developer/Character/Level/Viewer) UI 필터링.',
-        insight: 'WPF는 단일 사용자 도구에 적합하지만, 팀 전체에 배포하려면 웹이 유일한 답이다. 브라우저는 인코딩, OS 호환성, 업데이트 문제를 한 번에 해결한다.',
-        arch: `Browser ← HTTP → DashboardServer.ps1
-├── GET /api/status  → Git×3 + SVN×2 상태 JSON
-├── GET /api/scripts → 실행 가능한 파이프라인 목록
-├── POST /api/run/:s → bat 스크립트 비동기 실행
-├── GET /api/log     → 500ms 폴링 실시간 로그
-└── POST /api/stop   → 프로세스 종료`
+        title: '설치형 런처를 웹 대시보드로',
+        problem: '설치형 런처는 멈추고 글자가 깨져 30인 조직에 배포하기 어려웠다.',
+        solution: '웹으로 바꿔 저장소 상태와 실행 로그를 역할별 화면에서 보게 했다.',
+        image: 'card-dashboard'
     },
     {
         id: 'notion-python-pipeline',
@@ -889,19 +867,10 @@ v2 패키징 (~100GB) — 성공
         id: 'notion-docker-nas',
         domains: ['backend', 'pipeline'],
         tag: 'DevOps',
-        title: 'NAS에 Docker로 팀 서버 배포 — 중앙 인증과 배포 관리',
-        problem: '15인 이상의 아티스트에게 SVN 계정 관리, 파이프라인 업데이트 알림, 접속 현황 모니터링을 수동으로 처리. 개발자가 빠지면 관리가 중단되는 SPOF 구조.',
-        solution: 'Synology NAS에 PHP+Apache Docker 컨테이너로 TeamServer API를 배포. 도메인 기반 역방향 프록시 구성. SVN 계정 기반 로그인/회원가입 + 관리자 승인 시스템. 12개 API 엔드포인트(checkin, user_login, approve, online, release_check 등)로 팀 상태 자동 관리.',
-        insight: 'NAS는 단순 파일 서버가 아니라 Docker를 돌릴 수 있는 상시 운영 서버다. 소규모 팀에서 AWS 비용 없이 팀 인프라를 유지하려면 NAS Docker가 최적의 선택지다.',
-        arch: `Synology NAS
-├── Docker: PHP 8.2 + Apache (TeamServer API)
-│     ├── /checkin     — 출근 체크인
-│     ├── /user_login  — SVN 계정 인증
-│     ├── /approve     — 관리자 승인
-│     ├── /online      — 접속 현황
-│     └── /release_*   — 업데이트 관리
-├── Reverse Proxy: api.team.internal
-└── SVN Server: 프로젝트 + 엔진 빌드`
+        title: '한 사람이 빠져도 돌아가는 팀 서버',
+        problem: '계정과 업데이트를 수작업으로 관리해, 담당자가 빠지면 관리도 멈췄다.',
+        solution: '이미 있는 사내 장비에 팀 서버를 올려 가입 승인과 현황 관리를 자동화했다.',
+        image: 'card-team-server'
     },
     // ── Animation ──
     {
@@ -1124,24 +1093,10 @@ FootTiptoeFixComponent
         id: 'electron-launcher',
         domains: ['frontend', 'pipeline'],
         tag: 'Pipeline',
-        title: 'Electron 런처 — React + CI/CD 자동 업데이트 시스템',
-        problem: 'XROOM 사용자들이 매번 수동으로 버전을 확인하고 다운로드해야 했다. Steam 외 배포 채널(직접 설치)에서 버전 파편화가 심각.',
-        solution: 'Electron + React로 데스크톱 런처 제작. electron-updater로 자동 업데이트 파이프라인 구축. AWS S3에 빌드 아티팩트 업로드, 런처가 시작 시 버전 체크 → 델타 다운로드 → 자동 패치. Redux로 다운로드 진행률, 설치 상태 관리.',
-        insight: '자동 업데이트의 핵심은 "사용자가 아무것도 하지 않아도 최신 버전"을 보장하는 것이다. 런처를 자체 제작하면 업데이트 UX뿐 아니라 사용 통계 수집까지 완전히 제어할 수 있다.',
-        arch: `Electron Launcher Pipeline
-├── Build (CI)
-│   ├── UE5 Package → Zip
-│   ├── Version Manifest (JSON)
-│   └── Upload → AWS S3
-├── Launcher (Electron + React)
-│   ├── Version Check → S3 Manifest
-│   ├── Delta Download (changed files only)
-│   ├── Progress UI (Redux state)
-│   └── Auto-Patch → Launch
-└── Channels
-    ├── Stable (production)
-    ├── Beta (QA)
-    └── Dev (internal)`
+        title: '스스로 업데이트하는 데스크톱 런처',
+        problem: '사용자가 직접 버전을 확인하고 받아야 해서 버전이 제각각이었다.',
+        solution: '런처가 켜질 때 버전을 확인하고 바뀐 파일만 받아 적용한다.',
+        image: 'card-launcher'
     },
     {
         id: 'smart-factory',
@@ -1254,23 +1209,10 @@ FootTiptoeFixComponent
         id: 'studio-xam-webrtc',
         domains: ['frontend', 'backend'],
         tag: 'Streaming',
-        title: 'studio-xam — Next.js + WebRTC 3D 웨비나 플랫폼',
-        problem: '3D 가상 공간에서 실시간 화상 회의를 진행하는 웨비나 플랫폼이 필요했다. 기존 화상 솔루션(Zoom 등)은 3D 환경과 통합이 불가능.',
-        solution: 'Next.js 13 + react-three-fiber로 3D 가상 공간 구현. WebRTC(socket.io-client)로 P2P 영상 통화, 3D 씬 안에 참가자 비디오를 텍스처로 매핑. MUI로 채팅/참가자 목록 UI, ChakraUI로 컨트롤 패널 구성.',
-        insight: 'WebRTC 비디오를 Three.js 텍스처로 바로 매핑하면 "3D 공간 안의 화상 통화"가 자연스럽게 구현된다. 프레임워크 경계를 넘는 데이터 흐름(WebRTC → Canvas → Three.js Texture)을 이해하는 것이 핵심.',
-        arch: `studio-xam Architecture
-├── Frontend (Next.js 13)
-│   ├── react-three-fiber (3D 공간)
-│   ├── WebRTC Video → Three.js Texture
-│   ├── MUI (채팅, 참가자)
-│   └── ChakraUI (컨트롤)
-├── Signaling (socket.io)
-│   ├── Room Management
-│   ├── WebRTC SDP Exchange
-│   └── Chat / Reactions
-└── Media
-    ├── P2P (소규모)
-    └── SFU 옵션 (대규모)`
+        title: '3D 공간 안의 화상 회의',
+        problem: '기존 화상 회의 서비스는 3D 공간과 합칠 수 없었다.',
+        solution: '참가자 영상을 3D 화면에 직접 입혀 한 공간에서 회의하게 했다.',
+        image: 'card-webinar'
     },
     // ══════════════════════════════════════
     // StudioSetup v1.16.x — 최신 개발 동기화
@@ -1280,11 +1222,10 @@ FootTiptoeFixComponent
         id: 'delta-prebuilt',
         domains: ['backend', 'pipeline'],
         tag: 'DevOps',
-        title: '델타 인코딩 프리빌트 배포 — 100GB 엔진을 변경분만 전송',
-        problem: '100GB 프리컴파일 엔진을 매 업데이트마다 통째로 SVN에 올리면 대역폭·디스크·시간이 폭발한다. 아티스트 30명이 매번 전체를 다시 받아야 하는 구조.',
-        solution: '엔진을 6개 카테고리(Binaries/Plugins/Content/Config/Source/Programs) ZIP으로 나누고, 직전 SVN 스테이징과 SHA-256을 비교해 변경된 파일만 커밋. 업로드 후 스테이징을 자동 정리해 디스크를 회수. 역할 전환 시 .svn↔.git 을 자동 감지·정리하여 혼합 VCS 상태로 빌드가 깨지는 것을 원천 차단.',
-        insight: '대용량 바이너리 배포는 결국 "전체 vs 증분"의 문제다. SHA-256 델타 비교 한 겹이면 100GB 전송이 실제 변경분(대개 수 GB)으로 줄어든다.',
-        arch: null
+        title: '100GB 엔진을 바뀐 만큼만 전송',
+        problem: '업데이트할 때마다 100GB를 모두가 다시 받아야 하는 구조였다.',
+        solution: '내용을 비교해 바뀐 파일만 보낸다. 대개 수 GB로 줄었다.',
+        image: 'card-delta'
     },
     // ── AI ──
     {
@@ -1351,39 +1292,19 @@ Feedback Loop → 신뢰도 5/5 → 규칙 자동 승격`
         id: 'engine-58-port',
         domains: ['engine', 'pipeline'],
         tag: 'Rendering',
-        title: 'UE 5.7 → 5.8 엔진 포팅을 2주에 — 패치 재적용에서 graft 3-way 머지로',
-        problem: '직전 메이저 업그레이드는 마커에서 패치를 추출해 클린 베이스에 재적용하는 방식이었다. 자동화율은 높았지만 upstream이 파일을 분할·이동한 영역에서는 패치가 붙을 자리를 잃어 orphan hunk가 남았고, 충돌 50개 파일과 재구현 3개 파일을 손으로 메워야 했다. 이번엔 셰이딩 아키텍처 이관까지 같은 창에 들어와 있었다.',
-        solution: 'orphan root로 시작하던 커스텀 엔진 히스토리를 upstream 태그에 로컬 graft로 접붙여, 패치 재적용이 아니라 VCS 자체의 3-way 머지가 돌게 만들었다. 결과는 자동 머지 89,777파일 · 충돌 44파일(실질 68 hunk) · 재구현 0건 — 리네임 감지가 upstream의 파일 분할·이동을 따라가면서 orphan hunk 문제가 사라졌다. 충돌 해결 원칙(upstream 기준 + 커스텀 블록 재통합 + 마커 보존 + 시그니처 적응 시 날짜 표기)을 먼저 고정하고, 푸시 형태는 종전처럼 orphan squash로 유지해 저장소 크기를 묶어 뒀다. 착수부터 에디터 빌드·셰이더 컴파일·셀 셰이딩 동작 확인, 그리고 셰이딩 모델의 Substrate 이관까지 약 2주.',
-        insight: '"패치를 다시 붙인다"와 "히스토리를 이어붙여 머지하게 한다"는 결과가 다르다. 전자는 리네임을 모르고, 후자는 VCS가 이미 알고 있는 리네임 정보를 그대로 쓴다. 포크를 upstream과 연결 가능한 형태로 유지해 두는 것 자체가 업그레이드 비용을 줄이는 설계였다.',
-        arch: `5.7 방식 — 패치 재적용
-  마커 추출 → 459 패치 → 클린 베이스 3-way
-  conflict 50 파일 + 재구현 3 파일 (orphan hunk 잔존)
-
-5.8 방식 — graft 3-way 머지 (채택)
-  orphan root ──graft──► upstream 태그
-      └ merge --no-commit --no-ff
-          ├── 자동 머지 89,777 파일
-          ├── 충돌 44 파일 / 실질 68 hunk
-          └── 재구현 0 (리네임 감지가 분할·이동 추적)
-  → orphan squash 로 푸시 (저장소 크기 유지)`
+        title: 'UE 5.8 엔진 이식을 약 2주에',
+        problem: '지난 이식은 패치를 다시 붙이는 방식이라 파일이 옮겨지면 손으로 메워야 했다.',
+        solution: '커스텀 엔진의 역사를 원본에 이어 붙여 병합했다. 충돌 44개 파일, 재구현 0건.',
+        image: 'card-engine-port'
     },
     {
         id: 'substrate-toon-bsdf',
         domains: ['engine', 'ta'],
         tag: 'Rendering',
-        title: '툰 셰이딩을 Substrate로 이관 — 엔진 기본 Toon과 충돌 없이 공존하는 커스텀 BSDF',
-        problem: '커스텀 툰은 레거시 디퍼드 셰이딩 모델(ID 13)에 얹혀 있었고, 그래서 엔진의 신규 머티리얼 시스템(Substrate)을 켤 수 없었다. 전용 MRT와 렌더타겟이 충돌하는 양자택일 상태였다. 더 나쁜 건 최신 엔진이 바로 그 ID 13을 자체 Substrate Toon용으로 선점했다는 것 — 업그레이드 첫 기동에서 툰 머티리얼이 엔진 기본 Toon으로 분류돼 셀 셰이딩이 통째로 꺼졌다.',
-        solution: '"둘 중 하나"를 "둘 다"로 바꿨다. 엔진 기본 Substrate Toon(타입 6 · ID 13)은 vanilla 그대로 보존하고, 커스텀 툰을 Substrate BSDF 타입 7 · GBuffer ID 14로 병렬 등록했다. 셰이딩 모델 열거형 · 머티리얼 HLSL 이미터 2종 · BxDF 디스패치 · 픽셀 인스펙터 · per-pixel 톤매퍼에 흩어져 있던 하드코딩 13을 전부 심볼로 치환하고, 셰이더 컴파일 매크로와 BxDF 함수명도 커스텀 접두사로 분리해 upstream과 이름이 겹치지 않게 했다. 첫 기동 사고의 실제 원인은 "열거형 서수가 곧 셰이더 ID로 방출된다"는 제약 — 비워진 13번 자리에 Hidden 예약 항목을 끼워 서수와 ID를 일치시켜 해결했다. 이관하면서 전용 GBuffer 한 장은 제거하고 픽셀 데이터를 기존 채널로 재배치해 대역폭도 줄였다.',
-        insight: '프레임워크가 내 자리를 선점하면 비켜주는 게 아니라 "옆자리를 정식으로 받아내는" 편이 낫다. 엔진 기본 구현을 vanilla로 보존한 채 커스텀을 병렬 타입으로 올리면, upstream 변경을 계속 따라가면서도 우리 룩을 잃지 않는다. 그리고 하드코딩된 숫자는 언젠가 반드시 다른 주인이 생긴다 — 심볼로 바꿔두는 것이 메이저 업그레이드 대비의 가장 싼 보험이다.',
-        arch: `Substrate 공존 구조
-├── 엔진 기본 Toon  = Substrate 타입 6 · ID 13  (vanilla 보존)
-└── 커스텀 Toon     = Substrate 타입 7 · ID 14  (직접 기록)
-         │
-   심볼 치환 (하드코딩 13 제거)
-   ├── 셰이딩 모델 enum (13 = Hidden 예약 → 서수 == 셰이더 ID)
-   ├── 컴파일 매크로 · BxDF 함수명 커스텀 접두사 분리
-   ├── HLSL 이미터 2종 · 픽셀 인스펙터 · per-pixel 톤매퍼
-   └── 전용 GBuffer 1장 제거 → CustomData + 기존 채널 재배치`
+        title: '엔진 기본 툰과 우리 툰을 함께 쓰는 구조',
+        problem: '새 엔진이 우리 툰의 번호를 먼저 차지해 셀 셰이딩이 꺼졌다.',
+        solution: '기본 툰은 그대로 두고, 우리 툰을 별도 번호로 나란히 등록했다.',
+        image: 'card-substrate'
     },
     {
         id: 'engine-57-port',
@@ -1452,11 +1373,10 @@ Feedback Loop → 신뢰도 5/5 → 규칙 자동 승격`
         id: 'dcc-retarget-sop',
         domains: ['ta', 'pipeline'],
         tag: 'MoCap',
-        title: '모캡 리타겟 세션 자동화 + 소품 타입 분리 — DCC와 엔진 사이의 규율',
-        problem: 'VICON/iPhone 모캡을 MotionBuilder에서 UE 스켈레톤으로 리타겟하는 작업이 매번 수작업이었다. 소품 리깅·머티리얼 규칙도 아티스트마다 제각각.',
-        solution: 'MotionBuilder 세션 자동화(fbx_import → characterize → retarget → session 영속화)로 리타겟 파이프라인을 정형화. 소품은 RTG(리그드·모캡 구동)/CTR(정적 지오메트리) 타입으로 분리해 리깅·머티리얼 LOD 규칙을 차등 적용. Substance Painter 텍스처는 엔진 톤매퍼와 매칭되는 리니어로 익스포트.',
-        insight: 'DCC 자동화의 핵심은 "아티스트가 엔진 규칙을 몰라도 되게" 만드는 것이다. 리타겟 세션을 영속화하면 5명분 모캡 셋업이 클릭 한 번으로 끝난다.',
-        arch: null
+        title: '모캡 옮기기 자동화와 소품 규칙',
+        problem: '모캡을 캐릭터에 옮기는 일이 매번 수작업이었고 소품 규칙도 제각각이었다.',
+        solution: '가져오기부터 세션 저장까지 자동화하고, 소품을 두 종류로 나눠 규칙을 정했다.',
+        image: 'card-retarget'
     },
     // ── Tool ──
     {
@@ -1543,19 +1463,10 @@ LightComponent → ShaderParameters → DeferredLightData
         id: 'vcam-arkit',
         domains: ['ta', 'engine'],
         tag: 'Camera',
-        title: 'DNABLE — 아이폰 6대를 가상 카메라로: LiveLink VCam 리그',
-        problem: '버추얼 아이돌 라이브에서 감독이 실제 카메라를 들고 움직이듯 가상 카메라를 손으로 조종하고 싶었다. 그것도 6대를 동시에, 각각 다른 조준 방식으로.',
-        solution: 'VCam 카메라 액터가 아이폰 ARKit LiveLink로 실시간 구동되며 기존 넘패드/퀵세이브 카메라 시스템에 통합. 3가지 조준 모드(FollowPhone=폰 방향 그대로 / Selfie=롤 +180° / LookAtTarget=캐릭터 소켓 추적). Tick에서 VCamComponent를 직접 업데이트해 에디터 한계를 우회, PixelStreaming으로 폰 입력을 수신. 프리셋으로 6대 일괄 스폰.',
-        insight: '가상 프로덕션의 몰입은 "손맛"에서 온다. 스마트폰의 ARKit 트래킹을 LiveLink 카메라로 바인딩하면, 전용 짐벌 없이도 6대의 핸드헬드 가상 카메라를 라이브로 운용할 수 있다.',
-        arch: `iPhone ×6 ──ARKit LiveLink──→ VCamComponent
-                                    │
-                          VCam Camera Actor
-                          ├── FollowPhone (폰 방향 raw)
-                          ├── Selfie (Roll +180°)
-                          └── LookAtTarget (캐릭터 소켓 추적)
-                                    │
-              기존 카메라 시스템(NumPad/QuickSave) 통합
-              PixelStreaming ← 폰 입력 수신`
+        title: '아이폰 6대를 가상 카메라로',
+        problem: '감독이 실제 카메라처럼 손으로 들고, 6대를 동시에 쓰고 싶어 했다.',
+        solution: '아이폰의 움직임을 가상 카메라에 연결하고 조준 방식 3가지를 만들었다.',
+        image: 'card-vcam'
     },
     {
         id: 'mosaic-ndi',
@@ -1680,11 +1591,10 @@ Fail  : <FAILED step=… idx=…> 파싱 → 다음행동 주입`
         id: 'rbac-dashboard',
         domains: ['backend', 'frontend'],
         tag: 'Tool',
-        title: 'StudioSetup — 역할 기반 접근제어 파이프라인 대시보드 API',
-        problem: '30인 팀에 파이프라인 실행 권한을 열어주면, 아티스트가 실수로 개발자 전용 빌드 스텝을 돌리거나 같은 작업을 중복 실행해 상태가 꼬인다.',
-        solution: 'FastAPI 대시보드에 역할×스텝 접근 매트릭스를 구현 — 개발자는 00·01~06·08·09·업로드, 아티스트는 00a·10·05·06s 서브셋만. `POST /api/run/{script}`가 사용자 역할을 검사하고 거부 시 감사 로그에 기록. 이미 실행 중이면 409 Conflict(더블클릭 가드, `force=true`로만 강제 종료), IP당 10req/60s 레이트리밋.',
-        insight: '팀 도구의 안정성은 "할 수 있는 것"이 아니라 "할 수 없게 막은 것"에서 온다. 역할 매트릭스로 권한을 게이트하고 중복 실행을 구조적으로 막으면, 사람의 실수가 시스템을 깨뜨리지 못한다.',
-        arch: null
+        title: '할 수 없는 일은 버튼부터 막는다',
+        problem: '실수로 개발자 전용 작업을 돌리거나 같은 작업을 두 번 실행할 수 있었다.',
+        solution: '역할별로 실행할 수 있는 작업을 정하고, 중복 실행은 거절하고 기록한다.',
+        image: 'card-rbac'
     },
     // ══════════════════════════════════════
     // 문서 기반 종합 반영 — AI / Tool
@@ -1837,51 +1747,19 @@ After — 상태가 곧 축
         id: 'release-artifact-parity',
         domains: ['pipeline', 'backend'],
         tag: 'Delivery',
-        title: '"내 PC에서만 안 돼요"를 구조로 없앤 릴리즈 패리티',
-        problem: '신규 팀원이 배포 ZIP을 받아 처음 실행하면 항상 실패했다. 설치는 성공했다고 찍히는데 바로 다음 줄에서 모듈을 못 찾는다. 게다가 같은 버전인데 배포 채널에 따라 ZIP 내용물이 달랐고, 의존성은 전부 하한만 걸려 있어 설치 시점마다 다른 버전이 잡혔다. 셋 다 이미 설치가 끝난 개발 머신에서는 재현되지 않는 종류의 결함이었다.',
-        solution: '세 층을 각각 막았다. ① 첫 실행 실패: editable 설치가 심는 경로 파일은 인터프리터 기동 시에만 처리되므로, 설치를 끝낸 그 프로세스에서 곧바로 import하면 못 찾는다 — 설치 후 사이트 경로를 현재 프로세스에 재적용하고 import 캐시를 무효화했다. 설치 판정도 버전 문자열 비교에서 "설치된 패키지의 실제 소스 경로가 지금 이 폴더인가"까지 확인하도록 바꿨다(같은 버전을 다른 폴더에 풀면 옛 폴더를 계속 바라보다 그 폴더를 지우는 순간 영구 고장이었다). 최후 방어선으로 그래도 안 되면 소스 경로를 직접 주입해 대시보드는 뜨게 하고 진단 명령을 함께 출력한다. ② 채널 불일치: 화이트리스트로 복사하던 릴리즈 패키징을 아카이브 산출 방식으로 통일해 두 채널이 같은 산출물을 내게 하고, 필수 파일 7종과 버전·태그 일치를 패키징 직후 검증해 어긋나면 릴리즈를 실패시켰다. ③ 의존성: 다음 메이저 전까지 상한을 고정하고, deprecated 이벤트 훅을 lifespan으로 옮겼다.',
-        insight: '"내 PC에서는 되는데"의 대부분은 운이 아니라 구조다 — 기존 설치가 결함을 가려주기 때문에 개발 머신에서는 영원히 재현되지 않는다. 그래서 검증도 "돌려보기"가 아니라 빈 환경 + 갓 푼 ZIP이라는 최초 상태를 재현하는 쪽이어야 하고, 화이트리스트처럼 사람이 계속 관리해야 하는 목록은 언젠가 반드시 한 줄 빠진다.',
-        arch: `Release Parity
-[packaging]
-  channel A (CI)   ─┐
-  channel B (NAS)  ─┴→ 동일 archive 산출 (whitelist 폐기)
-        └→ postcheck: 필수 파일 7종 + VERSION↔tag 일치
-              └ 불일치 → 릴리즈 실패 (깨진 ZIP 배포 차단)
-
-[first run]
-  install editable → .pth (다음 기동에만 반영)
-        └→ site 재적용 + import 캐시 무효화  ← 같은 프로세스에서 즉시 import 가능
-  install 판정 = version AND 설치본 소스 경로 == 이 ROOT
-        └ 최후 폴백: src 직접 주입 + 진단 출력
-
-[dependencies]
-  >=only  →  >=x,<next-major  (설치 시점 최신본 표류 차단)
-  on_event("startup") → lifespan`
+        title: '내 PC에서만 되는 배포를 없애다',
+        problem: '새 PC에서는 첫 실행이 늘 실패했지만 개발 PC에서는 재현되지 않았다.',
+        solution: '배포 묶음을 하나로 통일하고, 필수 파일이 다르면 배포를 멈추게 했다.',
+        image: 'card-release-parity'
     },
     {
         id: 'conf-safe-write',
         domains: ['backend', 'pipeline'],
         tag: 'DevOps',
-        title: '회원가입 한 번이 팀 전원의 접근을 끊을 수 있었다 — 설정 파일 안전 쓰기',
-        problem: '팀 서버의 계정 등록이 버전관리 서버의 권한·계정 설정 파일을 텍스트로 편집하는 구조였는데, 여기에 팀 전원을 잠글 수 있는 경로가 네 군데 있었다. ① 파일 읽기 실패를 검사하지 않아, 실패값이 문자열 연결에서 빈 문자열로 취급되면 원본이 통째로 사라진 설정이 저장된다. ② 사용자 입력을 정규식 치환문에 그대로 넣어, $나 역슬래시가 든 비밀번호·이름이 역참조로 해석되면 계정이 조용히 다른 값으로 등록되거나 그룹 라인이 깨진다(= 그 그룹 전원 접근 불가). ③ 직접 덮어쓰기라 중간에 죽으면 반쯤 기록된 파일이 남는다. ④ 서버 기본 템플릿은 상단 주석에 섹션 이름 문자열을 그대로 포함하는데, 정규식이 그 주석에 먼저 매치돼 신규 계정이 어떤 섹션에도 속하지 않는 자리에 삽입됐다 — 파싱이 깨져 전원 인증 실패로 이어졌다.',
-        solution: '읽기 실패와 빈 파일을 모두 "쓰기 중단"으로 처리하고, 모든 치환을 콜백 방식으로 바꿔 사용자 값이 치환문으로 해석될 여지를 없앴다. 쓰기는 백업 → 기존 섹션 소실 검사 → 임시 파일 → 원자적 이름 변경 순으로 재구성했고, 이름 변경이 디렉토리 권한 문제로 실패할 때만 직접 쓰기로 물러선다(그 시점엔 이미 검증과 백업을 마친 뒤다). 섹션 삽입은 정규식을 버리고 "줄 전체가 섹션 헤더인가"로만 판정해 주석 매치를 원천 차단하고, 줄 단위로 섹션 마지막 항목 뒤에 넣으며 개행 코드를 유지한다. 같은 지뢰가 아직 안 터졌을 뿐인 다른 함수도 함께 바꿨다.',
-        insight: '설정 파일을 텍스트로 편집하는 코드의 핵심은 쓰기 로직이 아니라 "쓰지 않을 조건"이다. 읽기 실패·빈 결과·섹션 소실 중 하나라도 걸리면 멈춰야 하고, 저장은 항상 원자적 교체여야 한다. 그리고 정규식으로 구조를 찾는 순간 주석까지 구조로 보인다 — 형식이 정해진 파일은 정규식보다 줄 단위 파싱이 안전하다.',
-        arch: `Safe Conf Write
-read
- ├─ read failed?  → abort  (false → "" 연결 방지)
- └─ empty file?   → abort
-
-mutate
- ├─ replace_callback()  ← 사용자 값이 역참조로 해석되지 않게
- └─ insert: 줄 전체가 "[section]" 인지로만 판정
-      └ 섹션 마지막 항목 뒤 삽입 · CRLF/LF 보존
-
-write
- ├─ .bak 백업
- ├─ 기존 섹션 소실 검사 → 하나라도 사라지면 abort
- ├─ tmp 파일 기록
- └─ rename (원자적 교체)
-      └ rename 실패(디렉토리 권한) → 직접 쓰기 폴백 (검증·백업 후)`
+        title: '가입 한 번이 전원을 잠그지 않게',
+        problem: '계정 등록 중 파일을 잘못 읽으면 팀 전원의 접속이 끊길 수 있었다.',
+        solution: '이상하면 쓰지 않고, 백업과 검사를 거친 뒤 한 번에 교체한다.',
+        image: 'card-safe-write'
     },
     // ══════════════════════════════════════
     // 개발내용 최신화 (소스 v1.74.2) — 렌더 전송·검증 / 하네스 확장
@@ -1890,92 +1768,37 @@ write
         id: 'render-hub-direct',
         domains: ['pipeline', 'backend'],
         tag: 'Pipeline',
-        title: '수 GB 렌더를 NAS·VPN 없이 — 작업자 PC ↔ 렌더 PC 직통 허브',
-        problem: '작업자가 렌더 결과(수 GB 영상·이미지 시퀀스)를 리뷰에 올리려면 NAS를 거쳐 VPN 터널을 타야 했다. 느리고, 끊기면 처음부터 다시였다. 폴더·파일 이름·버전 번호도 사람이 손으로 맞추다 보니 같은 컷에 엉뚱한 버전이 쌓였다. 게다가 https 제작관리 웹 안에서 사내 http 렌더 PC로 바로 보내면 브라우저가 혼합 콘텐츠로 막는다.',
-        solution: '렌더 PC 워커와 함께 뜨는 표준 라이브러리 HTTP 허브를 만들었다. 올리기는 32MB 조각 + offset 검사로 끊긴 지점부터 이어 올리고, 여러 명이 동시에 올릴 수 있다. 받기는 Range 다운로드. 폴더 생성·이름 규칙·버전 +1·완료 표시 파일은 허브가 정리해 사람 손을 뺐다. 입장은 제작관리 웹이 발급한 HMAC 입장권(역할·결정 계층 포함)으로만 하고, 토큰이 비어 있으면 fail-closed, 사설 IP만 받는다. 혼합 콘텐츠는 새 탭으로 우회했다. 2차에서 취소(서버 조각 삭제)·릴리즈 잠금·SHA-256 중복 경고(받으면서 계산)·역할별 권한(보기 전용은 받기만, Publish는 결정권자 이상)·CSRF 방어(JSON 전용 POST · SameSite=Strict · CSP)·양쪽 감사 로그를 붙였다. 워커는 감독 → 자식 구조로 바꿔, 새 커밋이 있고 · 업로드가 없고 · 트리가 깨끗하고 · fast-forward 가 가능할 때만 pull 후 재시작하게 했다. 테스트 53개, 루프백 1GB 기준 업로드 1.3GB/s · 다운로드 2.3GB/s.',
-        insight: '대용량 파일은 "어디를 거치느냐"가 속도와 안정성을 다 정한다. 중간 저장소를 빼고 끝점끼리 잇는다면, 중간 저장소가 대신 해주던 일(정리 규칙·권한·감사)은 허브가 떠맡아야 한다. 자동 업데이트의 본체는 "언제 하지 않을지"다 — 업로드 중 재시작 한 번이면 누군가의 몇 GB가 날아간다.',
-        arch: `Render Hub (렌더 PC, stdlib HTTP)
-제작관리 웹 ──HMAC 입장권(역할·결정 계층)──▶ 새 탭(혼합 콘텐츠 우회)
-                                               │
-upload  32MB chunk ─ offset 검사 ─ 이어 올리기 · 동시 N명
-   └ 확정: 폴더 · 이름 규칙 · 버전 +1 · 완료 표시 파일
-          ├ 릴리즈 잠금 / SHA-256 중복 경고(force)
-          └ 워커 wake → 색인 즉시 갱신
-download  Range · 진행 중 / 아카이브 목록
-guard  사설 IP만 · 토큰 없음 = fail-closed
-       viewer=받기만 · Publish=결정권자 이상
-       JSON POST · SameSite=Strict · CSP · audit log ×2
-
-worker  감독 ─▶ 자식(run)
-   새 커밋 ∧ 업로드 없음 ∧ 트리 깨끗 ∧ ff 가능 → pull --ff-only → 재시작`
+        title: '수 GB 렌더를 작업자 PC에서 렌더 PC로 바로',
+        problem: '렌더를 VPN과 NAS로 거쳐 보내느라 느렸고, 끊기면 처음부터 다시였다.',
+        solution: '두 PC를 직접 잇고 이어 올리기, 이름과 버전 정리, 권한과 기록까지 허브가 맡게 했다.',
+        image: 'card-render-hub'
     },
     {
         id: 'render-verify-states',
         domains: ['pipeline', 'backend'],
         tag: 'Pipeline',
-        title: '"올라왔다"와 "볼 수 있다"는 다르다 — 렌더 검증 상태 단계',
-        problem: '렌더가 폴더에 생기면 곧장 컨펌 요청으로 넘어갔다. 그래서 렌더 중 작업자 PC가 꺼져 반쯤 쓰인 영상, 프레임이 빠지거나 0바이트인 시퀀스, 프록시 fps가 원본과 달라 프레임이 어긋난 영상이 그대로 리뷰어에게 갔다. 플레이어는 fps·시작 프레임을 고정값으로 가정해서 버전을 비교하면 같은 프레임끼리 맞지 않았다. 업로드 기록이 없는 외부 렌더 툴 산출물은 "언제 다 쓴 건지" 판정할 근거조차 없었다.',
-        solution: '완료 판정된 버전을 먼저 "검증중"으로 알리고, 원본 프로브 → 프록시 생성(.part 임시 파일 → 이름 바꾸기, fps passthrough) → 원본↔프록시 프레임 수·fps 대조 → 시퀀스 결손 검사를 거쳐 통과/실패로 넘긴다. 결과·파일별 SHA-256·fps·프레임 수·시작 프레임(원본 타임코드)은 버전 폴더의 메타 파일 하나에 기록한다(워커가 쓰는 유일한 파일). 실패하면 협업 DB 렌더 행에 사유를 적고 채널에 알린다. 원칙은 두 가지다. 렌더 PC 사정(디스크·프로브 실행 실패·서버 끊김)은 검증실패로 찍지 않고 재시도한다. 사람이 정한 상태(컨펌 요청·완료·중단)는 시스템이 되돌리지 않는다. 검증실패는 시스템 전용 상태라 사람이 고를 수 없다. 기록이 없는 옛 버전은 프록시 재생성 없이 백필하고, 통과 기록은 있는데 프록시만 없으면 다시 만든다. 기록이 없는 외부 렌더는 "크기 안정 + 마지막 쓰기 후 10분"이면 검사로 넘겨 반쪽 파일을 실패로 잡는다. 플레이어는 버전별 fps·시작 프레임을 읽어 같은 샷 프레임끼리 비교한다.',
-        insight: '자동 판정의 신뢰는 "틀린 실패를 내지 않는 것"에서 나온다. 인프라 문제를 작업자 탓 실패로 찍기 시작하면 사람들은 그 상태를 무시하게 된다. 시스템이 쓰는 상태와 사람이 쓰는 상태의 경계를 정하고, 시스템은 자기 영역만 움직여야 한다.',
-        arch: `Render Verify
-감지(번인 / 업로드 기록 / 크기 안정 + 10분)
-  └▶ verifying ──┬ probe 원본
-                 ├ proxy  .part → rename (fps passthrough)
-                 ├ 원본 ↔ 프록시  frames · fps 대조
-                 └ 시퀀스  빠진 / 0바이트 프레임
-       ├ passed → 컨펌 요청
-       └ failed → 사유 본문 + 채널 알림   (시스템 전용 상태)
-
-렌더 PC 사정(디스크 · 프로브 실패 · 서버 끊김) → failed 아님, 재시도
-사람이 정한 상태(컨펌 요청 · 완료 · 중단)     → 되돌리지 않음
-
-버전 폴더 메타 파일 = 워커가 쓰는 유일한 파일
-  result · SHA-256/file · fps · frames · start frame(타임코드)
-backfill  기록 없음 → 기록만 / 통과인데 프록시 없음 → 재생성`
+        title: '검증을 통과한 렌더만 검토한다',
+        problem: '반쯤 쓰이거나 프레임이 빠진 영상이 그대로 검토자에게 갔다.',
+        solution: '원본과 대조하는 검증 단계를 넣고, 장비 문제는 실패로 찍지 않게 했다.',
+        image: 'card-render-verify'
     },
     {
         id: 'render-share-asymmetric-route',
         domains: ['backend', 'pipeline'],
         tag: 'Networking',
-        title: '마운트가 한 번도 붙지 않던 이유 — 응답만 VPN 터널로 새던 비대칭 경로',
-        problem: '제작관리 웹의 렌더 색인이 계속 503을 냈고, 화면에는 "No render output"만 떴다. 원인을 따라가 보니 NAS가 렌더 PC로 사내망 직통 SMB 마운트를 거는데, 렌더 PC가 VPN 클라이언트로도 붙어 있어 응답만 터널로 빠지면서 445 포트가 타임아웃되고 있었다. 마운트는 처음부터 한 번도 붙은 적이 없었다. 그런데 VPN 주소는 접속할 때마다 바뀌고, 고정 IP 설정도 없었다.',
-        solution: '마운트 원본을 렌더 PC의 VPN 주소로 바꾸고 실제 연결을 확인했다. 주소 변동은 추적으로 풀었다. 워커 하트비트가 지정 서브넷의 자기 주소를 보고하면, 서버는 사설 IPv4만 받아 바뀔 때만 기록한다. 마운트 스크립트는 기록된 주소가 현재 원본과 다르면 원본 호스트를 바꿔 다시 마운트한다. 그 직전에는 배포 시 마운트 폴더 자체가 없어 서버가 내려간 일이 있었는데, 이것도 자동 생성으로 막았다.',
-        insight: '"연결이 안 된다"는 요청이 아니라 응답 경로의 문제인 경우가 많다. 그리고 고정할 수 없는 값은 고정하려 들지 말고, 그 값을 아는 쪽이 알리고 쓰는 쪽이 따라가게 하면 된다.',
-        arch: `Before
-NAS ──SMB 445──▶ 렌더 PC (사내망 IP)
-                    └ 응답 → VPN 터널로 이탈 → timeout
-                    → 마운트 0회 → 색인 503
-
-After
-렌더 PC 워커 ── heartbeat(share_address) ──▶ 서버
-                                   └ 사설 IPv4만 · 바뀔 때만 기록
-mount 스크립트 ── 기록 주소 ≠ 현재 원본? → 원본 교체 → 재마운트
-배포 ── 마운트 폴더 없으면 자동 생성`
+        title: '응답이 다른 길로 새던 연결 문제',
+        problem: '서버와 렌더 PC가 한 번도 연결되지 않아 렌더가 화면에 나오지 않았다.',
+        solution: '오가는 경로를 맞추고, 주소가 바뀌면 렌더 PC가 알리고 서버가 다시 연결한다.',
+        image: 'card-asymmetric'
     },
     {
         id: 'role-aware-harness',
         domains: ['pipeline', 'ai'],
         tag: 'Pipeline',
-        title: '아티스트도 같은 AI 하네스를 쓴다 — 역할 권한 훅과 트러블슈팅 단일 창구',
-        problem: '개발자용으로 만든 AI 하네스를 리거·라이터·모델러가 쓰기 시작하자 두 가지가 터졌다. AI가 아티스트의 요청에 코드를 고치고 커밋할 수 있었고, 아티스트의 "안 돼요"를 하네스가 AI에 대한 교정 피드백으로 쌓았다. 막히면 개발자를 직접 찾아와 증상 설명부터 다시 시작했고, git이 없는 PC도 있었다.',
-        solution: '역할(로컬 설정)에 따라 동작하는 권한 훅을 넣었다. 비개발자는 문서만 수정·커밋할 수 있고 편집 툴·셸 쓰기·코드가 섞인 커밋·되돌리기 명령은 막힌다. 단 캐시 삭제·개인 설정 같은 트러블슈팅 기본 조치는 허용했다. 정책은 정책 모듈 한 곳이 정본이고, 역할별 주력 시스템과 먼저 볼 문서도 안내한다. 트러블슈팅은 하나의 명령으로 모았다. 내 PC 문제를 먼저 해결하고, 개발 결과물 문제라면 근거를 갖춘 이슈 보고서를 쓴다(질문은 최대 2회). 개발 채널에는 증상과 판단 요약을 알린다. git이 없는 PC는 협업 DB의 검증 보고 DB로 올리고 개발 측이 받아온다. 에디터가 켜져 있으면 엔진 MCP의 읽기 전용 툴(머티리얼 파라미터·라이트 검사)로 에셋 안쪽 값까지 확인하되 쓰기 툴은 금지한다. 교정 감지 훅은 비개발자의 "안 돼요"를 증상으로 분류하고, 세션 시작 때 내 보고서 상태를 보여준다.',
-        insight: '도구를 다른 직군에 열 때 필요한 건 기능 추가보다 같은 말의 다른 의미를 구분하는 일이다. 개발자의 "안 돼"는 AI에 대한 교정이지만 아티스트의 "안 돼요"는 증상 보고다. 권한도 막는 목록보다 "막지 말아야 할 기본 조치"를 먼저 정해야 실제로 쓰이는 도구가 된다.',
-        arch: `Role-Aware Harness
-role = 로컬 설정 (개발자 / 리거 · 라이팅 · 모델러 …)
-PreToolUse 권한 훅 (정본: 정책 모듈)
-  비개발자: 문서(.md)만 수정 · 커밋
-    ✗ 편집 툴 · 셸 쓰기 · 코드 섞인 커밋 · 되돌리기
-    ✓ 캐시 삭제 · 개인 설정   ← 트러블슈팅 기본 조치
-
-/verify (단일 창구)
-  ① 내 PC 문제 → 해결
-  ② 개발 결과물 문제 → 근거 갖춘 이슈 보고서 (질문 ≤ 2)
-       ├ git 있음 → 저장소 이슈 문서
-       └ git 없음 → 협업 DB 검증 보고 → 개발 측 pull
-     → 개발 채널 알림(증상 · 판단 요약)
-  에디터 켜짐 → 엔진 MCP 읽기 툴로 에셋 값 확인 (쓰기 금지)
-
-교정 감지 훅: 비개발자 "안 돼요" = 증상 ≠ AI 교정`
+        title: '아티스트도 안전하게 쓰는 AI 도구',
+        problem: '아티스트의 요청에 AI가 코드까지 고칠 수 있었다.',
+        solution: '역할에 따라 문서만 고치게 막고, 문제 신고 창구를 하나로 모았다.',
+        image: 'card-role-harness'
     },
     {
         id: 'handoff-system',
@@ -2002,23 +1825,10 @@ UserPromptSubmit   중단 신호 → /handoff · 재개 신호 → 문서 → fe
         id: 'canonical-db-cutover',
         domains: ['pipeline'],
         tag: 'Pipeline',
-        title: '운영을 멈추지 않고 정본을 옮기다 — 협업 DB → MariaDB 단계 이행',
-        problem: '제작 데이터의 정본이 협업 툴 DB였다. API가 초당 3회로 제한돼 작업목록을 직접 읽는 데 5.4초가 걸렸고, 쓰기 경로는 웹·자동화 폼·정기 동기화로 흩어져 있었다. 매일 쓰는 시스템이라 하루 멈추고 통째로 옮기는 방법은 쓸 수 없었다.',
-        solution: '복제 → 읽기 전환 → 쓰기 전환 → 원본 동기화 중단 순서로 쪼개고, 단계마다 환경변수 스위치와 되돌리는 방법을 뒀다. 켜기 전에는 두 저장소의 행 수·상태 분포를 대조해 일치할 때만 넘어갔다. 쓰기는 DB 트랜잭션에 먼저 남기고 대기열이 협업 툴로 복사하게 했고, 자동화 폼은 DB에 직접 붙지 않고 제작관리 웹의 내부 API만 부르게 모았다. 작업목록에서 시작해 라이브·시네마틱·에셋 카탈로그까지 같은 순서를 반복했다. 스키마는 적용한 이행 파일을 해시로 잠그고, 코드 안의 SQL을 스키마와 대조하는 검사를 CI에 넣었다. 작업목록 읽기는 5.4초에서 0.7초가 됐다.',
-        insight: '이행에서 어려운 건 복사가 아니라 "같다"를 증명하는 일이다. 대조를 돌리자 원본에서 지운 행이 새 DB에 살아 있는 문제와, 연결 1,225건이 예상과 다른 대상을 가리키던 문제가 드러났다. 삭제 반영에도 상한을 둬서, 조회가 잘못 비었을 때 목록을 통째로 지우지 않고 알림만 보내게 했다.',
-        arch: `이행 단계 (도메인마다 반복)
-1 복제        원본 → DB upsert (멱등) + 대조
-2 읽기 전환   스위치 ON · 실패 시 원본으로 폴백
-3 쓰기 전환   DB 트랜잭션 → 대기열 → 원본 복사
-4 정본 확정   원본 동기화 · 복사 중단
-
-웹 화면 ─┐
-자동화 폼 ─ 내부 API ─→ MariaDB (행 + 상태 이력 + 이벤트)
-정기 작업 ─┘
-
-안전망  적용한 이행 파일 해시 잠금 · 코드 SQL ↔ 스키마 검사
-        야간 덤프 + 바이너리 로그 · 복구 리허설
-        사라진 행이 한 번에 10건 초과 → 삭제하지 않고 알림`
+        title: '운영을 멈추지 않고 데이터베이스 이전',
+        problem: '매일 쓰는 데이터라 멈출 수 없었고, 목록을 읽는 데 5.4초가 걸렸다.',
+        solution: '복제, 읽기, 쓰기 순서로 나눠 옮겼다. 읽기는 0.7초가 됐다.',
+        image: 'card-db-cutover'
     },
     {
         id: 'blueprint-to-cpp-translator',

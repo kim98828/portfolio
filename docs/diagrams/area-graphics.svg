@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1408" height="768" viewBox="0 0 1408 768">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d0d14"/><stop offset="1" stop-color="#101020"/></linearGradient>
+<linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.035"/></pattern>
+<clipPath id="ball"><circle cx="0" cy="0" r="38"/></clipPath>
+<marker id="ar-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22d3ee"/></marker><marker id="ar-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker><marker id="ar-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#34d399"/></marker><marker id="ar-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f87171"/></marker><marker id="ar-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#818cf8"/></marker><marker id="ar-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a78bfa"/></marker><marker id="ar-pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f472b6"/></marker><marker id="ar-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#71717a"/></marker>
+<style>
+text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #e4e4e7; }
+.h1 { font-size: 40px; font-weight: 800; letter-spacing: -0.5px; }
+.sub { font-size: 20px; fill: #a1a1aa; }
+.cap { font-size: 13px; font-weight: 700; letter-spacing: 2px; }
+.b { font-size: 17px; fill: #c4c4cc; }
+.s { font-size: 14px; fill: #8b8b96; }
+.mono { font-family: 'Consolas', 'Fira Code', monospace; }
+</style>
+</defs>
+<rect width="1408" height="768" fill="url(#bg)"/>
+<rect width="1408" height="768" fill="url(#grid)"/>
+<rect width="1408" height="4" fill="url(#brand)"/>
+<text x="64" y="86" class="h1">그래픽스 · 엔진</text>
+
+<rect x="64" y="140" width="290" height="240" rx="14" fill="#17122a" stroke="#a78bfa" stroke-opacity="0.75" stroke-width="2"/><text x="209" y="230" style="font-size:34px;font-weight:800;fill:#fff;text-anchor:middle">엔진 이식</text><text x="209" y="304" style="font-size:25px;font-weight:500;fill:#d4d4d8;text-anchor:middle">UE 5.8</text><path d="M359 260L387 260" fill="none" stroke="#a78bfa" stroke-width="2.5" marker-end="url(#ar-violet)"/><rect x="394" y="140" width="290" height="240" rx="14" fill="#17122a" stroke="#a78bfa" stroke-opacity="0.75" stroke-width="2"/><text x="539" y="230" style="font-size:34px;font-weight:800;fill:#fff;text-anchor:middle">툰 셰이딩</text><text x="539" y="304" style="font-size:25px;font-weight:500;fill:#d4d4d8;text-anchor:middle">조명 단계에서</text><path d="M689 260L717 260" fill="none" stroke="#a78bfa" stroke-width="2.5" marker-end="url(#ar-violet)"/><rect x="724" y="140" width="290" height="240" rx="14" fill="#17122a" stroke="#a78bfa" stroke-opacity="0.75" stroke-width="2"/><text x="869" y="230" style="font-size:34px;font-weight:800;fill:#fff;text-anchor:middle">룩 조절</text><text x="869" y="304" style="font-size:25px;font-weight:500;fill:#d4d4d8;text-anchor:middle">아티스트가 직접</text><path d="M1019 260L1047 260" fill="none" stroke="#a78bfa" stroke-width="2.5" marker-end="url(#ar-violet)"/><rect x="1054" y="140" width="290" height="240" rx="14" fill="#17122a" stroke="#a78bfa" stroke-opacity="0.75" stroke-width="2"/><text x="1199" y="230" style="font-size:34px;font-weight:800;fill:#fff;text-anchor:middle">방송 · 영상</text><text x="1199" y="304" style="font-size:25px;font-weight:500;fill:#d4d4d8;text-anchor:middle">같은 그림</text><text x="64" y="440" style="font-size:26px;font-weight:800;fill:#a78bfa;text-anchor:start">일하는 기준</text><rect x="64" y="464" width="1280" height="74" rx="14" fill="#1a1a25" stroke="#27273a"/><circle cx="104" cy="501" r="9" fill="#a78bfa"/><text x="134" y="512" style="font-size:31px;font-weight:600;fill:#e4e4e7;text-anchor:start">원본 엔진은 따라갈 수 있는 형태로 유지한다</text><rect x="64" y="552" width="1280" height="74" rx="14" fill="#1a1a25" stroke="#27273a"/><circle cx="104" cy="589" r="9" fill="#a78bfa"/><text x="134" y="600" style="font-size:31px;font-weight:600;fill:#e4e4e7;text-anchor:start">화면 효과가 아니라 조명 계산에서 그림을 만든다</text><rect x="64" y="640" width="1280" height="74" rx="14" fill="#1a1a25" stroke="#27273a"/><circle cx="104" cy="677" r="9" fill="#a78bfa"/><text x="134" y="688" style="font-size:31px;font-weight:600;fill:#e4e4e7;text-anchor:start">조절은 프로그래머 없이 아티스트가 한다</text>
+
+</svg>
