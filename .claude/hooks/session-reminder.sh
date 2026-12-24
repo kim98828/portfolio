@@ -24,6 +24,7 @@ cat <<'STATIC'
    - 발생 즉시 제안. 대화 끝에 몰아서 확인 금지.
 9. 작업 중단·인계: "다음에 이어서/시간상 못 끝냄" → /handoff (저장소 문서가 정본, 메모리 아님). 재개·할 일 → /todo.
 10. 콘텐츠 표면은 4곳(메인 · 이력서 2종 · 블로그)이 함께 움직인다. 수치는 src/data/facts.json 한 곳만 고치고 node scripts/facts.mjs apply. 개발내용 최신화 때는 surface-report · collect-facts 로 전 표면 점검.
+11. 커밋 전 검증: npm run verify 를 커밋과 다른 명령으로 먼저 실행해 통과시킨다 (통과 기록이 없거나 그 뒤 파일이 바뀌면 훅이 커밋을 막음). 화면이 바뀌면 캡처해 눈으로도 본다. 절차: /verify
 STATIC
 
 # feedback/*.md 의 confidence 점수를 파싱해 고신뢰/승격대기/최근 엔트리를 주입

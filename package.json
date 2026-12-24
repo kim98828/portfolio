@@ -9,10 +9,14 @@
     "build": "node scripts/sync-resume-css.mjs && vite build",
     "preview": "vite preview --port 4173",
     "lint:css": "stylelint \"src/**/*.css\"",
+    "verify": "node scripts/verify.mjs",
+    "test:hooks": "python .claude/tests/test_commit_hooks.py && bash .claude/tests/harness-smoke.sh",
     "resume:css": "node scripts/sync-resume-css.mjs"
   },
   "devDependencies": {
     "sharp": "^0.35.1",
+    "stylelint": "^16.26.1",
+    "stylelint-config-standard": "^39.0.1",
     "vite": "^5.4.10"
   },
   "engines": {

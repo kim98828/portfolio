@@ -42,6 +42,10 @@ robots.txt      — 크롤러 차단
 - Canvas 기반 파티클 애니메이션
 - `no-cors` 모드로 Google Apps Script 통신
 
+### 커밋 전 검증 (필수)
+- `npm run verify` 를 통과해야 커밋된다 (빌드 · 화면 · 린트 · 수치 · 콘텐츠 · 도식 · 익명화 · 훅). 절차는 `/verify`
+- 훅을 고치면 `.claude/tests/test_commit_hooks.py` 에 차단 · 통과 예시를 함께 넣는다
+
 ### Git Commit Convention
 ```
 [기능]  새 기능 추가
@@ -53,14 +57,14 @@ robots.txt      — 크롤러 차단
 ```
 
 ## Sections (index.html)
-1. **Lock Screen** — SHA-256 패스워드 잠금
-2. **Hero** — 타이핑 효과 + 파티클 캔버스
-3. **About** (01) — 자기소개 + 정보 카드
-4. **Projects** (02) — DNABLE, XROOM 프로젝트 카드
-5. **Technical Insights** (03) — 기술 선택 이유
-6. **Career** (04) — 경력 타임라인
-7. **Skills** (05) — 기술 스택 + 코드 팝업
-8. **Contact** (06) — 메시지 폼 + 연락처
+1. **Hero** — 타이핑 효과 + 파티클 캔버스
+2. **Leadership** (01) — 팀장으로 일하는 방식: 도식 4장 (`lead-*`)
+3. **About** (02) — 자기소개 + 정보 카드
+4. **Career** (03) — 경력 타임라인
+5. **Projects** (04) — XROOM, DNABLE 프로젝트 카드
+6. **Technical** (05) — 기술 선택 이유 + 아홉 영역별 도식(`area-*`)과 문제·결정 카드
+7. **Skills** (06) — 기술 스택 + 코드 팝업
+8. **Contact** (07) — 메시지 폼 + 연락처
 
 ## Important Notes
 - `backend.gs`에 Telegram Bot Token이 포함됨 — 민감 정보 주의

@@ -10,10 +10,11 @@
 #
 # 동작:
 #   1) git commit 명령일 때만 작동 (그 외 SKIP).
-#   2) `git diff --cached` 추가라인 + secrets-blocklist.txt + sync/anonymize-map.tsv(왼쪽) 를
+#   2) 커밋할 파일의 추가라인(commit_lib.py) + secrets-blocklist.txt + sync/anonymize-map.tsv(왼쪽) 를
 #      Python 으로 스캔. 적중 시 exit 2.
 
 INPUT=$(cat)
+case "$INPUT" in *commit*) ;; *) exit 0 ;; esac
 
 if python3 -c '' >/dev/null 2>&1; then
     PYBIN=python3
@@ -24,31 +25,25 @@ else
     exit 0
 fi
 
-# 커밋 명령 판별
-IS_COMMIT=$(CLAUDE_HOOK_INPUT="$INPUT" PYTHONIOENCODING=utf-8 "$PYBIN" -c '
-import os, json
-try:
-    d = json.loads(os.environ.get("CLAUDE_HOOK_INPUT", "{}"))
-    cmd = d.get("tool_input", {}).get("command", "")
-except Exception:
-    print("NO"); raise SystemExit
-print("YES" if "git commit" in cmd else "NO")
-')
-[ "$IS_COMMIT" != "YES" ] && exit 0
-
 PROJ="${CLAUDE_PROJECT_DIR:-.}"
 
-# 스테이징된 '추가 라인'만 추출 (grep -F, no -i → 한글 안전)
-ADDED=$(git -C "$PROJ" diff --cached --no-color 2>/dev/null | grep -E '^\+' | grep -vE '^\+\+\+')
-[ -z "$ADDED" ] && exit 0
+# 이 명령이 커밋할 파일의 추가된 줄. 같은 명령 안의 git add 까지 본다 — 훅은 명령 실행 전에 돌아
+# `git diff --cached` 만 보면 비어 있다 (2026-12-25 수정). 해석 실패는 통과가 아니라 차단.
+HOOKS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ADDED_FILE=$(mktemp); trap 'rm -f "${ADDED_FILE:?}"' EXIT
+if ! CLAUDE_HOOK_INPUT="$INPUT" PYTHONIOENCODING=utf-8 "$PYBIN" "$HOOKS/commit_lib.py" added > "$ADDED_FILE"; then
+  echo "[Harness — 차단] 커밋할 내용을 읽지 못해 비밀키 검사를 못 했습니다. git add 와 git commit 을 간단한 형태로 나눠 실행하세요." >&2
+  exit 2
+fi
+[ -s "$ADDED_FILE" ] || exit 0
 
 # 스캔은 heredoc 으로 전달한다 — 정규식에 따옴표(' ")가 있어 bash -c 래퍼가 깨지므로.
-# 데이터는 환경변수로 전달(stdin 불필요).
-REPORT=$(ADDED_TEXT="$ADDED" BLOCK_FILE="$PROJ/.claude/secrets-blocklist.txt" MAP_FILE="$PROJ/.claude/sync/anonymize-map.tsv" \
+# 데이터는 임시 파일로 전달 (환경변수는 길이 제한이 있다).
+REPORT=$(ADDED_FILE="$(cygpath -m "$ADDED_FILE" 2>/dev/null || echo "$ADDED_FILE")" BLOCK_FILE="$PROJ/.claude/secrets-blocklist.txt" MAP_FILE="$PROJ/.claude/sync/anonymize-map.tsv" \
   PYTHONIOENCODING=utf-8 "$PYBIN" <<'PYEOF'
 import os, re, sys
 sys.stdout.reconfigure(encoding="utf-8")
-added = os.environ.get("ADDED_TEXT", "")
+added = open(os.environ["ADDED_FILE"], encoding="utf-8", errors="replace").read()
 
 # 비밀키 정규식 (토큰은 케이스 고정 — IGNORECASE 불필요)
 patterns = [
@@ -103,7 +98,7 @@ for t, src in terms:
 if hits:
     print("\n".join(hits))
 PYEOF
-)
+) || { echo "[Harness — 차단] 비밀키 검사가 실행되지 않았습니다." >&2; exit 2; }
 
 if [ -n "$REPORT" ]; then
   {

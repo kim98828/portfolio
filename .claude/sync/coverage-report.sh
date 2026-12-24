@@ -21,15 +21,15 @@ echo "── ② 카테고리별 카드 수 ──"
 node --input-type=module -e "
 import { blogData, blogCategories } from './src/data/blogData.js';
 const map = new Map();
-blogCategories.forEach(c => c.tags.forEach(t => map.set(t, c.id)));
+blogCategories.forEach(c => c.cards.forEach(id => map.set(id, c.id)));
 const cnt = new Map(blogCategories.map(c => [c.id, 0]));
 let misc = 0;
 for (const card of blogData) {
-  const id = map.get(card.tag);
+  const id = map.get(card.id);
   if (id) cnt.set(id, cnt.get(id) + 1); else misc++;
 }
 for (const c of blogCategories) console.log('  ' + c.name + ': ' + cnt.get(c.id));
-if (misc) console.log('  ⚠ 기타(미분류 태그): ' + misc);
+if (misc) console.log('  ⚠ 기타(미분류 카드): ' + misc);
 console.log('  ─────────────');
 console.log('  총 카드: ' + blogData.length);
 " 2>/dev/null || echo "  (node 집계 실패 — Node 18+ 필요)"

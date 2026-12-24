@@ -27,7 +27,7 @@ export function sendVisitNotification() {
                 screen: `${screen.width}x${screen.height}`,
                 referrer: document.referrer || 'Direct',
             }),
-        });
+        }).catch(() => {}); // 네트워크 실패는 try/catch 로 잡히지 않는다
     } catch {
         // Visit tracking is non-critical — silent failure is acceptable
     }
