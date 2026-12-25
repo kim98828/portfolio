@@ -14,12 +14,14 @@ SRC=$(grep -v '^\s*#' "$PROJ/.claude/sync/source.txt" 2>/dev/null | head -1 | tr
 AUTHOR="${FACTS_AUTHOR:-kim98828}"
 BLAME=0; [ "$1" = "--blame" ] && BLAME=1
 
-# 소스 루트와 그 바로 아래 git 저장소들
-REPOS=$(for r in "$SRC" "$SRC"/*/; do [ -e "$r/.git" ] && echo "${r%/}"; done)
+# 소스 루트와 그 아래 두 단계까지의 git 저장소들 (도구 폴더 안의 하위 저장소 포함)
+REPOS=$(for r in "$SRC" "$SRC"/*/ "$SRC"/*/*/; do [ -e "$r/.git" ] && echo "${r%/}"; done)
 
 commits=0; first=""
 for r in $REPOS; do
-  n=$(git -C "$r" log --all --author="$AUTHOR" --no-merges --format=%h | sort -u | wc -l)
+  # 이름만 같고 메일이 다른 커밋(다른 PC 추정) · 임시 저장(stash) · 같은 시각과 제목의 중복은 세지 않는다
+  n=$(git -C "$r" log --all --no-merges --format='%an|%ae|%at %s' | awk -F'|' -v A="$AUTHOR" '$1==A && index($2,A){sub(/^[^|]*\|[^|]*\|/,""); print}' |
+      grep -vE '^[0-9]+ (index on|WIP on|untracked files on) ' | sort -u | wc -l)
   commits=$((commits + n))
   f=$(git -C "$r" log --all --author="$AUTHOR" --no-merges --format=%ad --date=short | tail -1)
   [ -n "$f" ] && { [ -z "$first" ] || [[ "$f" < "$first" ]]; } && first="$f"

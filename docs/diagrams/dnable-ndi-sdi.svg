@@ -96,7 +96,7 @@
     <text x="24" y="74" class="t">DeckLink SDI</text>
     <text x="196" y="74" class="b">캡처/출력 카드</text>
     <g transform="translate(24 98)">
-      <circle cx="6" cy="0" r="4" fill="#fbbf24"/><text x="20" y="6" class="b">Genlock — 하우스 싱크에 프레임 동기화</text>
+      <circle cx="6" cy="0" r="4" fill="#fbbf24"/><text x="20" y="6" class="b">네트워크 타임코드로 시간 기준 통일</text>
       <circle cx="6" cy="30" r="4" fill="#fbbf24"/><text x="20" y="36" class="b">12G-SDI · SMPTE 방송 규격</text>
     </g>
   </g>

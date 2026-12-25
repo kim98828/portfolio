@@ -202,7 +202,7 @@ section:last-child{margin-bottom:0}
     <div><div class="n" data-fact="engine_blocks">926</div><div class="l">Engine Patches</div></div>
     <div><div class="n" data-fact="engine_files">222</div><div class="l">Engine Files</div></div>
     <div><div class="n" data-fact="render_phases">43</div><div class="l">Render Phases</div></div>
-    <div><div class="n" data-fact="dnable_commits">1,735</div><div class="l">Commits · <span data-fact="dnable_months" data-fmt="{}개월">11개월</span></div></div>
+    <div><div class="n" data-fact="dnable_commits">1,785</div><div class="l">Commits · <span data-fact="dnable_months" data-fmt="{}개월">11개월</span></div></div>
     <div><div class="n" data-fact="studio_size" data-fmt="{}인">30인</div><div class="l">Studio Ops</div></div>
   </div>
 
@@ -216,32 +216,26 @@ section:last-child{margin-bottom:0}
           <div class="grp-t">커스텀 엔진<small>UE5 포크 구축 · 메이저 업그레이드</small></div>
           <ul>
             <li>플러그인이 아닌 <b>엔진 소스 인트리 개조</b> — <span data-fact="engine_files">222</span>개 파일에 <span data-fact="engine_blocks">926</span>개 수정 블록,
-                레지스트리로 vanilla 대비 분기 전량 추적</li>
-            <li>날짜 마커 규약을 <b>머지 충돌 해결 규칙</b>("마커 내부=커스텀 유지, 외부=upstream")으로
-                삼는 vanilla 동기화 워크플로 정립</li>
-            <li><b>메이저 버전 업그레이드 2회</b> — 1차 "clean base + 패치 459건 재적용"(자동 97%),
-                2차는 포크를 upstream에 graft로 접붙인 <b>3-way 머지</b>(자동 89,777파일 · 충돌 44 · 재구현 0)
-                — 셰이딩 이관 포함 <b>2주</b></li>
-            <li><b>상용 하늘·날씨 플러그인 BP → C++ 이전</b> — 그래프 번역기 제작 · 값 기록 대조</li>
-            <li>프리빌트 엔진 배포 채널 — git·컴파일러 없이 18GB 포크 사용, 변경분만 델타 전송</li>
+                날짜 마커와 파일 대장으로 추적(팀 작업 포함)</li>
+            <li>엔진 업그레이드 절차를 <b>영향 분석 → 병합</b> 명령 문서 2종으로 정립</li>
+            <li><b>메이저 버전 업그레이드 2회</b> — 1차 패치 재적용의 한계를 보고, 2차는 끊긴 이력을 원본에
+                접붙인 <b>3-way 머지</b>로 전환(충돌 44파일 직접 결정) — 통합까지 <b>약 2주</b></li>
+            <li><b>상용 하늘·날씨 플러그인 BP → C++ 이전</b> — 노드 2만 개, 그래프 번역기와 값 대조 도구 제작</li>
+            <li>프리빌트 엔진 배포 채널 — git·컴파일러 없이 18GB 포크 사용, 셰이더만 바뀌면 셰이더만 전송</li>
           </ul>
         </article>
 
         <article class="grp">
-          <div class="grp-t">렌더링 · TA<small>NPR 셰이딩 · 룩뎁</small></div>
+          <div class="grp-t">렌더링 · TA<small>NPR 셰이딩 · 애니메이션</small></div>
           <ul>
-            <li><b>디퍼드 셰이딩 모델 신규 등록</b> — 셰이딩 모델 열거형·머티리얼 HLSL 이미터·BxDF
-                디스패치까지 C++/셰이더 15개 파일 개조, <b>전용 9번째 MRT</b> 신규 할당</li>
-            <li>표준 PBR 라이팅 4개 패스를 분기로 억제하고 셀 양자화 디퓨즈 + 에너지 보존 Toon
-                스펙큘러로 커스텀 BxDF 구현. 광원별 파라미터 25종 + BP 세터 17종(시퀀서 연출)</li>
-            <li>레이트레이싱 <b>파트별 그림자 제어</b>(G-Buffer 채널 비교로 캐스터/리시버 매칭),
-                Toon Lumen GI 평탄화(디퓨즈 노멀만, 스펙큘러 보존)</li>
-            <li><b>Toon 셰이딩 Substrate 이관</b> — 엔진 기본 Toon은 vanilla 보존, 커스텀 BSDF를 별도 타입으로
-                병렬 등록(하드코딩 셰이딩 ID 전량 심볼화 · 전용 GBuffer 1장 제거)</li>
-            <li>LUT 아틀라스 셀 포스트프로세스 · 역헐 아웃라인(SM/SkM/ISM/HISM) ·
-                per-pixel 톤매퍼 3종 · 셀 엣지 소프트 섀도우 블러</li>
-            <li>Coordinator 패턴 <b>LookDev 액터</b> — undo/redo 히스토리, 프리셋 명시 Save,
-                팬텀 GI(숨긴 emissive로 indirect만 구동), 캐릭터 팔로우 라이트</li>
+            <li><b>툰 셰이딩 1세대 구축 후 인계</b> — 셰이딩 모델 등록부터 라이트 패스까지
+                엔진에 구축, 그 위에서 팀이 룩을 이어서 개발</li>
+            <li><b>이식 뒤 화면 결함 추적</b> — 간접광 깜빡임(셰이더 파라미터 중복 선언),
+                셀 셰이딩 꺼짐(열거형 순번이 셰이더 ID로 나감)의 원인을 찾아 수정</li>
+            <li><b>커스텀 Substrate BSDF</b> — 엔진 기본 툰을 그대로 두고 별도 타입으로 추가, 재질 번역기·조명·데칼·
+                패스트레이싱까지 연결. 픽셀당 20바이트로 저장하고 옛 에셋은 자동 이전</li>
+            <li>역헐 아웃라인(SM/SkM/ISM/HISM) · LUT 단계 톤매퍼 3종 선택 · 툰 캐릭터를 비추는 파티클 라이트</li>
+            <li><b>양손 소품 쥐기 애니메이션 노드</b> — 손가락에만 자세를 얹고 손마다 다른 소품을 관리</li>
             <li>설계 근거를 <b>렌더링 문서 6종 / 43 Phase</b>로 문서화</li>
           </ul>
         </article>
@@ -252,17 +246,17 @@ section:last-child{margin-bottom:0}
             <li><b>역할별 10단계 라우팅 + 재개형 빌드 오케스트레이션</b> — 아티스트는 빌드 시스템 무접촉,
                 Git 3 + SVN 4 = 7개 저장소 통합</li>
             <li><b>3소스(커밋·NAS·엔진) 무인 에셋 검증</b> — SOP 위반 자동 검출·방치 추적,
-                요청→작업→컨펌→리테이크 라이프사이클을 폼과 게이트로 자동화(워크플로 8종)</li>
+                요청→작업→컨펌→리테이크 라이프사이클을 폼과 게이트로 자동화(워크플로 10종)</li>
             <li>Python 8 서브시스템 / 72 파일, 파이프라인 스텝 35 모듈로 bat·ps1 스크립트 전량 대체</li>
             <li>관제 대시보드 + 팀 서버 API 9모듈(인증·감사·릴리즈·SVN·검증) — 역할 기반 접근제어</li>
-            <li><b>협업 DB → MariaDB 정본 이행</b> — 무중단 단계 전환, 작업목록 읽기 5.4초 → 0.7초</li>
+            <li><b>협업 DB → MariaDB 정본 이행</b> — 복제·읽기·쓰기 단계 전환, 변경 순서 보장과 덮어쓰기 방지</li>
             <li><b>자체 MCP 툴셋</b> — 조직 규칙(마스터 파생·네이밍 SOP·금지 조합)을 아는 상위 툴 6종 + 검사 룰 7종.
-                구두 지시로 머티리얼·Fur·VFX 생성과 규칙 검사를 한 흐름에</li>
+                값을 넣은 뒤 다시 읽어 성공을 판정</li>
             <li><b>렌더 전송·검증</b> — 작업자 PC↔렌더 PC 직통 허브(이어 올리기·서명 입장권·감사 로그) +
-                검증 상태 단계(인프라 사정은 실패로 찍지 않고, 사람이 정한 상태는 되돌리지 않음)</li>
+                렌더 검증 규칙과 무인 갱신(팀 공동 개발)</li>
             <li><b>AI 하네스</b> — 슬래시 커맨드 <span data-fact="harness_commands">30</span>종 + 훅 <span data-fact="harness_hooks">19</span>종으로 3개 저장소를 지휘 —
-                비개발자 역할 권한·트러블슈팅 단일 창구, 저장소가 정본인 작업 인계 체계까지.
-                직접 작성 코드 41,000줄+ · 기술 문서 169편/46,000줄+ (<span data-fact="dnable_months" data-fmt="{}개월">11개월</span> <span data-fact="dnable_commits">1,735</span>커밋)</li>
+                역할별 AI 권한, 훅을 실제로 돌려 보는 테스트, 작업 인계 체계까지.
+                직접 작성 코드 41,000줄+ · 기술 문서 169편/46,000줄+ (<span data-fact="dnable_months" data-fmt="{}개월">11개월</span> <span data-fact="dnable_commits">1,785</span>커밋)</li>
           </ul>
         </article>
 
@@ -270,11 +264,11 @@ section:last-child{margin-bottom:0}
           <div class="grp-t">스튜디오 운영<small>방송 · 모캡 · SOP</small></div>
           <ul>
             <li><b>버추얼 남자 아이돌 <a href="https://www.youtube.com/channel/UCrzghjaLT0BTRICYQl7EI0Q" style="color:inherit;text-decoration:underline">BEGRITZ</a> 유튜브 라이브의 방송 기술 직접 설계·개발</b> — 4K 송출, 카메라 전환,
-                30대 모자이크, 버튼 원격 제어, 방송 전 점검, 폰 자막 오버레이, 모캡 미니게임</li>
+                32칸 멀티뷰, 두 PC 카메라 동기, 버튼 원격 제어, 방송 전 점검, 폰 자막 오버레이, 모캡 미니게임</li>
             <li><b>5인 동시 모캡</b> — LiveLink 10개 동시 운용, 캐릭터별 ARKit 리매핑, 리타겟 세션 자동화</li>
             <li>SOP 10개 파트 수립 + 스튜디오 물리 인프라 구축, <b><span data-fact="studio_size" data-fmt="{}인">30인</span> 조직</b> 파이프라인 운영</li>
-            <li><b>인계</b> — 툰 셰이딩·카메라·캐릭터 파트를 개발자 3인이 이어받아 확장. 혼자 만든 방송 플러그인은
-                분리 두 달 뒤 <b>팀원 커밋이 본인보다 많아짐</b></li>
+            <li><b>인계</b> — 혼자 만들던 툰 셰이딩과 라이브를 담당자에게 넘기고, <b>팀이 이어서 발전</b>시키게 함.
+                방송 코드는 넘기기 전에 의존을 끊어 독립 플러그인으로 분리</li>
             <li><b>업무 방식</b> — 기존 문서 검색 → 심층 분석 → 구현 → AI가 읽을 기술 문서 → 비개발자용 도식 공유</li>
           </ul>
         </article>
@@ -294,9 +288,9 @@ section:last-child{margin-bottom:0}
           <div class="sk-v">LiveLink, VICON, ARKit, MotionBuilder, 리타겟 자동화, Custom AnimGraph Node</div></div>
         <div class="sk"><div class="sk-l">Pipeline / DevOps</div>
           <div class="sk-v"><b>Python</b>, Git, SVN, Docker, GitHub Actions, FastAPI, n8n, Notion API,
-            델타 프리빌트 배포</div></div>
+            프리빌트 엔진 배포</div></div>
         <div class="sk"><div class="sk-l">AI Engineering</div>
-          <div class="sk-v">LLM 하네스 설계(커맨드·훅·가드레일), <b>MCP 툴셋 직접 구현</b>(엔진 플러그인),
+          <div class="sk-v">LLM 하네스 설계(역할 권한·훅 테스트), <b>MCP 툴셋 직접 구현</b>(엔진 플러그인),
             ComfyUI, Stable Diffusion, 워크플로 자동화</div></div>
       </section>
 
@@ -305,11 +299,11 @@ section:last-child{margin-bottom:0}
         <ul class="hl">
           <li><b>BEGRITZ 방송 기술 개발</b> — 파일럿 <em data-fact="pilot_runs" data-fmt="{}회">20회</em>, 라이브 <em data-fact="live_runs" data-fmt="{}회">11회</em> 진행 후 시스템화해 팀에 위임</li>
           <li><b>AI 하네스 운영</b> — 커맨드 <em data-fact="harness_commands">30</em>종·훅 <em data-fact="harness_hooks">19</em>종으로 3개 저장소를 지휘,
-              엔진 패치 재적용 자동화율 <em>97%</em></li>
-          <li><b>엔진 개조 <em data-fact="engine_blocks">926</em>블록 / <em data-fact="engine_files">222</em>파일</b> — 마커 규약을 머지 충돌 해결 규칙으로 정립</li>
-          <li><b>NPR 도메인 신규 흡수</b> — 셰이딩 모델·MRT·GI·아웃라인·톤매퍼를 소스 레벨에서 직접 구현</li>
+              규칙 위반을 저장과 커밋 전에 차단</li>
+          <li><b>엔진 개조 <em data-fact="engine_blocks">926</em>블록 / <em data-fact="engine_files">222</em>파일(팀 작업 포함)</b> — 끊긴 엔진 이력을 이어 붙이는 병합 절차로 정립</li>
+          <li><b>NPR 렌더링 기반 구축</b> — 커스텀 BSDF·간접광·아웃라인·톤매퍼를 엔진 소스에 구현</li>
           <li><b>무인 운영 레이어</b> — 위반·마감·리포트 자동 배포, 알림 정의를 상태 기반으로 재설계</li>
-          <li><b>범위</b> — 통상 여러 기술 직군이 나눠 맡는 영역을 단독 설계·구축·운영</li>
+          <li><b>성장</b> — 1인 개발로 시작해 툰 셰이딩과 라이브를 인계하고, 시스템화와 보고까지 담당</li>
         </ul>
       </section>
 

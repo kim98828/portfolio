@@ -1,15 +1,6 @@
 {
   "_doc": "포트폴리오·이력서에 노출되는 사실 수치의 단일 정본. 바꾸면 node scripts/facts.mjs apply 로 모든 표면에 반영. 측정 가능한 값은 bash .claude/sync/collect-facts.sh 가 원본 소스에서 다시 재서 차이를 알려준다.",
   "as_of": "2026-12-25",
-  "series": {
-    "live_plugin_commits": {
-      "label": "방송 플러그인 월별 커밋 — 본인 / 팀원 (병합 제외, 12월은 25일까지)",
-      "measure": "git log --no-merges -- <방송 플러그인 폴더> 를 월 · 작성자별로 집계",
-      "months": ["9월", "10월", "11월", "12월"],
-      "me": [18, 12, 13, 8],
-      "team": [0, 6, 22, 11]
-    }
-  },
   "facts": {
     "years": {
       "value": 6,
@@ -17,7 +8,7 @@
       "measure": "manual"
     },
     "total_commits": {
-      "value": 2695,
+      "value": 2745,
       "label": "전체 커밋(XROOM + 현직)",
       "measure": "xroom_commits + dnable_commits"
     },
@@ -27,9 +18,9 @@
       "measure": "manual (전 직장 저장소, 재측정 불가)"
     },
     "dnable_commits": {
-      "value": 1735,
-      "label": "현직 본인 커밋 (3개 저장소)",
-      "measure": "git log --all --author=kim98828 --no-merges"
+      "value": 1785,
+      "label": "현직 본인 커밋 (5개 저장소)",
+      "measure": "git log --all --no-merges, 본인 이름과 본인 메일 기준. 임시 저장과 같은 시각 · 제목의 중복은 뺀다 (collect-facts.sh)"
     },
     "dnable_months": {
       "value": 11,
@@ -38,8 +29,8 @@
     },
     "engine_blocks": {
       "value": 926,
-      "label": "엔진 수정 블록",
-      "measure": "엔진 저장소 수정 마커 시작 줄 수 (collect-facts --blame 이면 본인 작성분만) — 2026-12-25 배포 브랜치 기준 926 (미배포 작업 브랜치는 963 · blame 전부 본인)"
+      "label": "엔진 수정 블록 (팀 작업 포함)",
+      "measure": "배포 브랜치 전체 수정 마커 시작 줄 수 (팀 작업 포함). 이식 때 여러 사람의 변경을 한 커밋으로 합쳐 blame 은 본인 몫의 근거가 되지 않는다. 본인 몫은 이전 버전 이력으로 확인한다"
     },
     "engine_files": {
       "value": 222,

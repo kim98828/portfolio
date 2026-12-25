@@ -11,12 +11,12 @@
 // 카드를 새로 쓰면 여기에도 id 를 넣는다 (npm run verify 가 빠진 카드를 잡는다). 영역 도식 = images/area-<id>.webp
 export const blogCategories = [
     { id: 'graphics', name: '그래픽스 · 엔진', accent: '#8b5cf6', cards: [
-        'featured-toon-buffer', 'engine-58-port', 'substrate-toon-bsdf',
-        'featured-viewport-compositing', 'toon-shading', 'custom-gbuffer', 'fov-outline', 'face-sdf',
+        'substrate-toon-bsdf', 'engine-58-port', 'blueprint-to-cpp-translator',
+        'featured-toon-buffer', 'featured-viewport-compositing', 'toon-shading', 'custom-gbuffer', 'fov-outline', 'face-sdf',
         'smooth-normal', 'engine-outline', 'phantom-gi', 'character-exposure', 'optimization',
         'notion-cvm', 'notion-rt-shadow', 'notion-mrt-limit', 'engine-57-port', 'toon-light-params',
         'toon-shadow-blur', 'toonactor-pivot', 'lookdev', 'xroom-composure', 'engine-fork',
-        'blueprint-to-cpp-translator', 'character-parts', 'buoyancy', 'arm-collision', 'material-chain',
+        'character-parts', 'buoyancy', 'arm-collision', 'material-chain',
         'prop-variation-csv', 'bp-architecture',
     ] },
     { id: 'live', name: '라이브 방송', accent: '#6366f1', cards: [
@@ -27,19 +27,19 @@ export const blogCategories = [
         'watchdog-crash-loop', 'button-action-library', 'paraguay-delivery', 'gamemode', 'xroom-mediaplane',
     ] },
     { id: 'cinematic', name: '시네마틱', accent: '#f59e0b', cards: [
-        'render-hub-direct', 'render-verify-states', 'vcam-arkit',
-        'camera-system', 'task-state-machine',
+        'render-hub-direct', 'render-verify-states', 'cut-first-frame',
+        'vcam-arkit', 'camera-system', 'task-state-machine',
     ] },
     { id: 'mocap', name: '모션캡처', accent: '#ec4899', cards: [
-        'tracking-guard', 'multi-livelink', 'dcc-retarget-sop',
-        'arkit-remap', 'tiptoe-fix', 'axis-remap', 'notion-foot-fix', 'dcc-plugins',
+        'tracking-guard', 'multi-livelink', 'prop-grip-node',
+        'dcc-retarget-sop', 'arkit-remap', 'tiptoe-fix', 'axis-remap', 'notion-foot-fix', 'dcc-plugins',
         'bci-unreal', 'azure-kinect-lidar',
     ] },
     { id: 'pipeline', name: '제작 파이프라인', accent: '#06b6d4', cards: [
         'asset-lifecycle', 'asset-validation-gate', 'asset-identity-split',
         'role-pipeline', 'sop-resolve-tracking', 'engine-reconcile', 'automation-notify-ops', 'tasks-board-sync',
         'asset-validation', 'notify-fatigue-redesign', 'pipeline-orchestration', 'notion-python-pipeline', 'ai-authoring-pipeline',
-        'mcp-toolset', 'ai-workflow', 'appsscript-actionlist', 'svn-git-overlay', 'chat-calendar-bot',
+        'ai-workflow', 'appsscript-actionlist', 'svn-git-overlay', 'chat-calendar-bot',
     ] },
     { id: 'frontend', name: '프론트엔드 · 프로덕트', accent: '#10b981', cards: [
         'notion-dashboard', 'electron-launcher', 'studio-xam-webrtc',
@@ -51,8 +51,8 @@ export const blogCategories = [
         'filesystem-db', 'xroom-saveload', 'xroom-multiplayer',
     ] },
     { id: 'devops', name: '데브옵스 · AI 운영', accent: '#fbbf24', cards: [
-        'release-artifact-parity', 'delta-prebuilt', 'automation-dry-deploy',
-        'claude-harness', 'knowledge-harness', 'handoff-system', 'docs-link-graph', 'notion-prebuilt-100gb',
+        'release-artifact-parity', 'mcp-toolset', 'claude-harness',
+        'delta-prebuilt', 'automation-dry-deploy', 'knowledge-harness', 'handoff-system', 'docs-link-graph', 'notion-prebuilt-100gb',
         'xroom-event-branch', 'xroom-launcher', 'xroom-patch', 'xroom-3ch-deploy', 'steam-gs-launch',
     ] },
     { id: 'security', name: '보안', accent: '#f87171', cards: [
@@ -63,7 +63,7 @@ export const blogCategories = [
 
 // 그래프에서 대표 카드 27장에 붙는 짧은 이름
 export const blogShortNames = {
-    'featured-toon-buffer': '부위별 그림자',
+    'blueprint-to-cpp-translator': 'BP를 C++로',
     'engine-58-port': 'UE 5.8 이식',
     'substrate-toon-bsdf': '툰 셰이딩 공존',
     'live-system-handover': '라이브 시스템 인계',
@@ -71,22 +71,22 @@ export const blogShortNames = {
     'live-overlay': '스마트폰 자막',
     'render-hub-direct': '렌더 직통 전송',
     'render-verify-states': '렌더 자동 검증',
-    'vcam-arkit': '아이폰 가상 카메라',
+    'cut-first-frame': '컷 첫 프레임',
     'tracking-guard': '트래킹 유실 감시',
     'multi-livelink': '5인 몸·얼굴 동기화',
-    'dcc-retarget-sop': '리타겟 자동화',
+    'prop-grip-node': '소품 쥐기',
     'asset-lifecycle': '요청부터 컨펌까지',
     'asset-validation-gate': '규칙 위반 검사',
     'asset-identity-split': '이름과 코드 분리',
     'notion-dashboard': '웹 대시보드',
     'electron-launcher': '자동 업데이트 런처',
     'studio-xam-webrtc': '3D 화상 회의',
-    'canonical-db-cutover': 'DB 무중단 이전',
+    'canonical-db-cutover': 'DB 단계 이전',
     'render-share-asymmetric-route': '연결 경로 복구',
     'notion-docker-nas': '사내 팀 서버',
     'release-artifact-parity': '동일 배포 묶음',
-    'delta-prebuilt': '변경분만 전송',
-    'automation-dry-deploy': '규칙 원본 하나',
+    'mcp-toolset': '규칙을 아는 AI 툴',
+    'claude-harness': 'AI 가드레일',
     'conf-safe-write': '안전한 계정 등록',
     'role-aware-harness': '역할별 AI 권한',
     'rbac-dashboard': '역할별 실행 권한',
@@ -98,6 +98,7 @@ export const blogLinks = [
     ['render-verify-states', 'handoff-system', '렌더 리뷰 화면을 인계 문서로 이어받음'],
     ['vcam-arkit', 'multi-livelink', '아이폰 신호를 같은 방식으로 받음'],
     ['camera-system', 'broadcast-role-split', '추적 카메라를 두 PC에서 맞춤'],
+    ['cut-first-frame', 'broadcast-role-split', '송출 화면의 컷 순서를 맞춤'],
     ['camera-system', 'broadcast-4ch', '같은 카메라들이 방송 채널로 나감'],
     ['camera-system', 'gamemode', '공연 진행이 카메라를 함께 관리'],
     ['multi-livelink', 'notion-timecode', '모캡과 영상의 시간을 맞춤'],
@@ -140,7 +141,7 @@ export const blogData = [
         tag: 'Rendering',
         title: '그림자를 부위별로 켜고 끄는 툰 버퍼 설계',
         problem: '머리카락 그림자가 얼굴에 떨어져도 아티스트가 조절할 방법이 없었다.',
-        solution: '그림자 채널을 얼굴·몸·머리로 나눈 전용 버퍼를 만들어 조절 권한을 아티스트에게 넘겼다.',
+        solution: '그림자 채널을 얼굴·몸·머리로 나눈 전용 버퍼를 만들어 조절 권한을 아티스트에게 넘겼다. 이후 보조광 기능이 역할을 대신해 5.8에서 걷어냈다.',
         image: 'card-toon-buffer'
     },
     {
@@ -166,12 +167,30 @@ export const blogData = [
 └── vs 3D Plane: 리샘플링 없음 → 화질 100% 보존`
     },
     {
+        id: 'cut-first-frame',
+        domains: ['engine', 'ta'],
+        tag: 'Camera',
+        title: '컷 순간 튀던 첫 프레임 잡기',
+        problem: '카메라를 바꾼 직후 한 프레임이 이전 위치로 찍혔다.',
+        solution: '캐릭터와 카메라 계산이 모두 끝난 뒤 화면을 뽑도록 순서를 고정했다. 대신 전환이 한 프레임 늦는 쪽을 택했다.',
+        image: 'card-cut-frame'
+    },
+    {
+        id: 'prop-grip-node',
+        domains: ['engine', 'ta'],
+        tag: 'Animation',
+        title: '버튼 하나로 소품을 쥐는 캐릭터',
+        problem: '모캡으로 움직이는 캐릭터가 소품을 쥐고 놓아야 했다.',
+        solution: '손가락에만 쥐는 자세를 얹는 애니메이션 노드를 만들었다. 양손에 다른 소품을 들고 바꿔 쥘 수 있다.',
+        image: 'card-prop-grip'
+    },
+    {
         id: 'live-system-handover',
         domains: ['engine', 'pipeline'],
         tag: 'Broadcast',
         title: '혼자 만든 라이브 시스템을 팀의 것으로 — 방송 시스템 인수인계',
         problem: '라이브 시스템을 사실상 혼자 만들어, 내가 없으면 방송을 고칠 수 없었다.',
-        solution: '방송 코드를 독립 플러그인으로 떼고, 문서를 설계와 현황으로 나누고, 점검을 자동화했다. 파일럿 20회와 라이브 11회를 직접 진행한 뒤 팀에 맡겼다.',
+        solution: '방송 코드를 플러그인으로 떼고, 게임 코드를 직접 부르던 103곳을 인터페이스로 바꿨다. 파일럿 20회와 라이브 11회를 진행한 뒤 팀에 맡겼다.',
         image: 'live-handover'
     },
     {
@@ -180,7 +199,7 @@ export const blogData = [
         tag: 'Broadcast',
         title: '채널을 늘리는 대신 PC 역할을 나누다 — 4K 단일 송출 전환',
         problem: 'PC를 둘로 나누자, 상태가 어긋나면 컷 순간 검은 화면이 나갈 수 있었다.',
-        solution: '송출 PC는 4K 출력만, 프리뷰 PC는 조작만 맡는다. 버튼 명령은 두 PC에 동시에, 카메라 위치는 60Hz로 한 방향으로만 보낸다.',
+        solution: '송출 PC는 4K 출력, 프리뷰 PC는 조작을 맡는다. 카메라는 위치뿐 아니라 계산에 쓰는 값까지 보내 두 PC의 구도를 맞춘다.',
         image: 'live-role-split'
     },
     {
@@ -234,13 +253,12 @@ export const blogData = [
         tag: 'Rendering',
         title: '40단계에 걸쳐 구축한 네이티브 톤 셰이딩 모델',
         problem: 'UE5의 Deferred Shading은 PBR 전용. Post-Process로는 GBuffer에 커스텀 데이터를 기록할 수 없어 조명 모델 자체를 NPR로 전환하는 것이 불가능했다.',
-        solution: '엔진 소스에 MSM_Toon(ID 13) 등록, 9번째 MRT인 GBufferT(SV_Target8)를 할당하여 Toon 전용 파라미터를 독립 저장. PBR 라이트 누적을 완전히 제거하고 커스텀 ToonLightPass로 대체.',
-        insight: 'GBufferT를 CustomData와 완전 분리함으로써 Toon 픽셀과 PBR 픽셀이 인접해도 서로의 라이팅 데이터를 오염시키지 않는다.',
+        solution: '엔진 소스에 MSM_Toon(ID 13) 등록, 9번째 MRT인 GBufferT(SV_Target8)를 할당하여 Toon 전용 파라미터를 독립 저장. 당시에는 PBR 라이트 누적을 제거하고 커스텀 ToonLightPass로 대체했다. 이후 팀에서 이 패스를 걷어내고 표준 라이팅 경로 안의 툰 분기로 합쳤으며, 전용 버퍼도 UE 5.8 이식 때 없애고 모델 번호를 14로 옮겼다.',
+        insight: '당시 GBufferT를 CustomData와 분리해 Toon 픽셀과 PBR 픽셀이 인접해도 서로의 라이팅 데이터를 오염시키지 않게 했다.',
         arch: `MSM_Toon (ID 13) Registration
 ├── GBufferT (SV_Target8) — 9th MRT, Toon-only parameters
-├── ToonBxDF — 3-Band Cel Shading (Dark/Mid/Highlight)
-├── ToonLightPass — Replaces PBR light accumulation
-├── Anisotropy Blend — NPR(-1) ↔ PBR(+1) on same material
+├── ToonBxDF — 명암 2단계 + 스페큘러 하이라이트
+├── ToonLightPass — PBR 라이트 누적을 대체 (이후 제거)
 └── GT7 CVM Tonemapper — ICtCp chroma-preserving`
     },
     {
@@ -249,26 +267,26 @@ export const blogData = [
         tag: 'Rendering',
         title: 'GBufferT — 9번째 MRT로 톤 전용 채널 완전 분리',
         problem: 'PBR 채널의 시멘틱으로는 톤 아트디렉션에 필요한 파라미터를 전달할 수 없었다. 초기에는 Clear Coat 채널 하이재킹으로 우회했으나, 그림자 분리·하이라이트 제어 등 요구가 늘며 채널이 부족해졌다.',
-        solution: '엔진 소스에 9번째 MRT인 GBufferT(SV_Target8)를 할당하여 Toon 전용 파라미터를 독립 저장. CustomData와 완전 분리하여 NPR/PBR 픽셀 간 데이터 오염 방지. 그림자 채널을 개별 분리하여 아티스트가 각각 독립 제어 가능.',
-        insight: 'Clear Coat 하이재킹은 빠른 프로토타이핑에 유효하지만, 프로덕션에서는 전용 버퍼를 할당하는 편이 채널 충돌 없이 확장 가능하다 — MRT 1개 추가의 GPU 비용은 미미하지만 설계 자유도는 비약적으로 늘어난다.',
+        solution: '엔진 소스에 9번째 MRT인 GBufferT(SV_Target8)를 할당하여 Toon 전용 파라미터를 독립 저장. CustomData와 완전 분리하여 NPR/PBR 픽셀 간 데이터 오염 방지. 그림자 채널을 개별 분리하여 아티스트가 각각 독립 제어할 수 있게 했다. 이 버퍼는 UE 5.8 이식 과정에서 없앴고, 지금은 툰 데이터를 엔진의 Substrate 버퍼에 담는다.',
+        insight: 'Clear Coat 하이재킹은 빠른 프로토타이핑에 유효하지만, 요구가 늘던 당시에는 전용 버퍼를 할당하는 편이 채널 충돌 없이 확장하기 좋았다. 이후 엔진이 재질별로 데이터를 담는 구조를 갖추면서 추가 버퍼 없이 같은 분리를 유지하게 됐다.',
         arch: `GBufferT (SV_Target8) — 9th MRT
-├── Shadow Tint (R)     — 그림자 색상
-├── Cel Range (G)       — 셀 셰이딩 범위
-├── Highlight Mask (B)  — 하이라이트 영역
-└── NPR/PBR Blend (A)  — Anisotropy(-1~+1)`
+├── R — 그림자를 드리우는 채널 · 받는 채널
+├── G — 툰 모델 종류 · 그림자 플래그
+├── B — 얼굴 SDF 값
+└── A — 머리카락 그림자 오프셋`
     },
     {
         id: 'fov-outline',
         domains: ['engine', 'ta'],
         tag: 'Rendering',
-        title: 'FOV 24°~120° 어디서든 동일한 아웃라인 두께',
+        title: '렌즈가 바뀌어도 같은 구도면 같은 아웃라인 두께',
         problem: 'Inverted Hull 아웃라인이 카메라 FOV 변경 시 두께가 급격히 변하여, 클로즈업과 와이드 샷에서 일관된 아트 퀄리티를 유지할 수 없었다.',
-        solution: 'HLSL에서 FOV 보정 계수 fovCompensation = 1.0 / tanHalfFOV 를 적용. UE5.5 내장 View.TanAndInvTanHalfFOV.x 사용으로 MPC 의존 완전 제거.',
-        insight: 'FOV 24°(tan≈0.21)에서 같은 메시가 ~4.7배 적은 픽셀을 차지하므로, 보정 계수가 아웃라인을 비례 확대하여 어떤 줌에서든 동일한 픽셀 두께를 보장한다.',
-        arch: `FOV 24°  → tan=0.21 → compensation=4.7× → same pixel width
-FOV 45°  → tan=0.41 → compensation=2.4×
-FOV 90°  → tan=1.00 → compensation=1.0× (reference)
-FOV 120° → tan=1.73 → compensation=0.58×`
+        solution: '처음에는 HLSL에서 보정 계수 1.0 / tanHalfFOV 를 곱했는데, 픽셀 환산식의 tanHalfFOV 와 상쇄되어 망원일수록 선이 두꺼워졌다. 그래서 카메라 깊이를 기준 렌즈(35mm)로 환산하는 방식으로 다시 고쳤다. 카메라 값은 엔진 내장 변수로 읽어 MPC 의존을 없앴다.',
+        insight: '픽셀을 월드 길이로 바꾸는 식에 이미 tanHalfFOV 가 들어 있어, 보정 계수를 한 번 더 곱하면 오히려 렌즈에 따라 두께가 달라진다. 거리가 아니라 구도를 기준으로 삼아야 줌이 바뀌어도 선이 일정하다.',
+        arch: `처음: 두께 × (1 / tanHalfFOV) → 망원일수록 두꺼워짐
+수정: 카메라 깊이를 기준 렌즈(35mm)로 환산
+    → 같은 구도면 같은 픽셀 두께
+    → 최대 두께는 순수 픽셀 값으로 제한`
     },
     {
         id: 'face-sdf',
@@ -281,7 +299,7 @@ FOV 120° → tan=1.73 → compensation=0.58×`
         arch: `SP 마스크 추출 (8~12 angles)
     → 아티스트 보정 (Photoshop)
     → SDF 생성 (Python FaceShadowSDFGenerator)
-    → 셰이더 적용 (Anisotropy=-1 → SDF mode)`
+    → 셰이더 적용 (초기: Anisotropy=-1 → SDF mode, 현재: 그림자 조절 전용 입력에 연결)`
     },
     {
         id: 'smooth-normal',
@@ -289,7 +307,7 @@ FOV 120° → tan=1.73 → compensation=0.58×`
         tag: 'Rendering',
         title: '아웃라인이 찢어지지 않는 Smooth Normal UV 베이킹',
         problem: 'UV 분할, 스무딩 그룹 경계에서 버텍스 노멀이 갈라지며 Inverted Hull 아웃라인 셸이 틈이 벌어지는 현상.',
-        solution: '에디터 도구가 동일 위치의 모든 버텍스 노멀을 평균하여 UV2/UV3 채널에 탄젠트 공간 스무스 노멀 저장. 아웃라인 머티리얼이 기하학적 노멀 대신 이 UV를 읽어 WPO 방향 결정.',
+        solution: '에디터 도구가 같은 위치에 모인 면 노멀을 각도 가중 평균하여 UV2/UV3 채널에 탄젠트 공간 스무스 노멀 저장. 아웃라인 머티리얼은 옵션을 켜면 기본 노멀 대신 이 UV를 읽어 WPO 방향을 정한다. 공개 툰 엔진의 방식을 C++로 옮기고, 소스가 있는 모든 LOD와 모프 보존까지 처리했다.',
         insight: '아웃라인에 필요한 노멀은 라이팅용 노멀과 다르다 — UV 분할과 무관하게 기하학적으로 일치하는 모든 노멀의 평균이 필요하며, UV 채널 저장으로 런타임 비용 제로.',
         arch: null
     },
@@ -300,7 +318,7 @@ FOV 120° → tan=1.73 → compensation=0.58×`
         title: '엔진 20개 파일 수정 — 모든 메시에 네이티브 아웃라인',
         problem: '플러그인 레벨 아웃라인은 SkeletalMesh에만 작동하고 StaticMesh, InstancedMesh, HISM을 지원하지 않으며, LOD 거리 컬링과 Sequencer 연동도 불가능했다.',
         solution: 'UMeshComponent에 CustomOutlineMaterial을 1급 UPROPERTY로 추가. OverlayMaterial 인프라를 미러링하되 ReverseCulling만 반전하여, 모든 메시 타입이 아웃라인을 자동으로 얻도록 엔진 소스 20개 파일 수정.',
-        insight: 'OverlayMaterial 인프라를 정확히 복제하면 오클루전 컬링, LOD, 거리 스케일 등 기존 최적화를 공짜로 상속받는다 — 변경점은 컬링 방향 하나뿐.',
+        insight: 'OverlayMaterial 인프라를 따라가면 메시 타입별 렌더 경로를 새로 만들지 않아도 된다 — 핵심 변경점은 컬링 방향 하나뿐. 거리 컬링은 처음에는 있었지만 엔진 버전을 올리며 빠졌고, 현재는 동작하지 않는다.',
         arch: null
     },
     {
@@ -367,14 +385,14 @@ FOV 120° → tan=1.73 → compensation=0.58×`
         tag: 'Camera',
         title: '설정 파일 없는 카메라 아키텍처 — 레벨에 놓으면 끝',
         problem: '라이브 공연에서 자유 카메라와 최대 9개 고정 앵글 + 캐릭터 추적 카메라를 빠르게 전환해야 하지만, 설정 파일 기반 프리셋 관리가 복잡했다.',
-        solution: 'CameraActorManager가 FreeCameraPawn(NumPad 0)과 레벨 배치 CameraActorBase(NumPad 1-9)를 통합 관리. CameraID 문자열 정렬로 NumPad 자동 매핑. ShotType 프리셋으로 원클릭 배치.',
+        solution: 'CameraActorManager가 레벨에 놓인 카메라를 자동으로 찾아 CameraID 번호 순서로 관리한다. ShotType 프리셋으로 원클릭 배치. 처음에는 자유 카메라(NumPad 0)와 NumPad 1-9 직접 전환을 썼지만, 오조작을 막기 위해 자유 카메라를 없애고 프리뷰에 올린 뒤 CUT으로 내보내는 방식으로 바꿨다.',
         insight: '레벨에 배치된 카메라 액터의 위치가 곧 설정이므로, 앵글 변경 시 설정 파일이 아닌 액터를 움직이면 된다.',
-        arch: `NumPad 0 ──→ FreeCameraPawn (자유 카메라)
-NumPad 1-9 ─→ CameraActorBase (레벨 배치)
+        arch: `레벨 배치 ──→ CameraActorBase (자동 등록 · 번호 정렬)
                 ├─ AngleCameraActor (고정 앵글)
-                └─ FollowCameraActor (캐릭터 추적)
-Arrow Keys ──→ 카메라 순환
-1-5 키 ──────→ 타겟 캐릭터 설정`
+                ├─ FollowCameraActor (캐릭터 추적)
+                └─ VCamCameraActor (가상 카메라)
+물리 버튼 · 패드 · 좌우 화살표 ──→ 프리뷰에 올리기
+CUT ──────────────────────────→ 송출`
     },
     // ── MoCap ──
     {
@@ -392,8 +410,8 @@ Arrow Keys ──→ 카메라 순환
         tag: 'MoCap',
         title: 'LiveLink 단계에서 캐릭터별 ARKit 리매핑',
         problem: '5명의 캐릭터가 서로 다른 얼굴 비율을 가지므로 동일한 ARKit 블렌드셰이프 값이 캐릭터마다 다르게 보임. AnimBP에서 리매핑하면 캐릭터별 로직이 중복.',
-        solution: 'UARKitFacialPreProcessor(ULiveLinkFramePreProcessor 상속)를 각 캐릭터의 LiveLink Subject에 추가. FacialRemapDataAsset에 52개 블렌드셰이프별 Multiplier/Offset/Min/Max/Curve 정의.',
-        insight: 'AnimBP가 아닌 LiveLink PreProcessor에서 리매핑하면 5개 캐릭터 AnimBP가 동일한 베이스 클래스를 공유하고, 캐릭터 개성은 Data Asset에만 존재한다.',
+        solution: 'UARKitFacialPreProcessor(ULiveLinkFramePreProcessor 상속)를 각 캐릭터의 LiveLink Subject에 추가. 처음에는 데이터 에셋에 52개 블렌드셰이프별 Multiplier/Offset/Min/Max/Curve를 정의했고, 이후 블렌드셰이프마다 커브 한 줄을 두는 커브 테이블로 바꿨다.',
+        insight: 'AnimBP가 아닌 LiveLink PreProcessor에서 리매핑하면 5개 캐릭터 AnimBP가 동일한 베이스 클래스를 공유하고, 캐릭터 개성은 캐릭터별 커브 테이블에만 존재한다.',
         arch: null
     },
     {
@@ -412,7 +430,7 @@ Arrow Keys ──→ 카메라 순환
         tag: 'MoCap',
         title: 'Y-Up 소품을 원컴포넌트로 수정하는 LiveLink 축 리매핑',
         problem: 'MotionBuilder/Maya의 Y-Up 좌표계에서 트래킹된 소품/카메라 리그가 UE5의 Z-Up에서 회전/미러 상태로 나타남.',
-        solution: 'LiveLinkAxisRemapComponent(ActorComponent)가 DCC→UE 축 변환 프리셋을 제공. LiveLink Source 설정을 건드리지 않고 어떤 Prop Actor에든 추가 가능.',
+        solution: '처음에는 소품에 붙이는 컴포넌트가 DCC→UE 축 변환 프리셋을 제공했다. 이후 프리셋을 없애고, 신호 종류를 자동으로 구분해 위치·회전만 오는 소품 신호에는 보정값을 적용하는 방식으로 단순화했다. LiveLink Source 설정을 건드리지 않고 어떤 Prop Actor에든 추가 가능.',
         insight: '축 리매핑을 LiveLink Source나 PreProcessor가 아닌 ActorComponent로 만들면, 새 소품이 무대에 합류할 때 기존 설정을 건드리지 않고 빠르게 적용할 수 있다.',
         arch: null
     },
@@ -423,8 +441,8 @@ Arrow Keys ──→ 카메라 순환
         tag: 'Animation',
         title: 'Physics Asset으로 팔 관통 방지 — 래그돌 볼륨 재활용',
         problem: '마른 모캡 퍼포머의 "팔 내린 자세"가 리타겟 후 캐릭터 몸통을 관통. 물리 시뮬레이션은 비용이 너무 높음.',
-        solution: 'AnimNode_ArmCollisionLimit가 Physics Asset의 Capsule/Sphere 볼륨을 읽어 6개 팔 본(양쪽 upperarm/lowerarm/hand)이 3개 몸통 볼륨 안에 진입하면 밀어냄. 프레임당 18회 거리 계산.',
-        insight: '래그돌/물리용으로 이미 제작된 Physics Asset의 충돌 볼륨을 팔 관통 경계로 재활용하면 리거의 추가 작업 없이 다른 목적에 활용 가능하다.',
+        solution: 'AnimNode_ArmCollisionLimit가 Physics Asset의 Capsule/Sphere 볼륨을 읽어 위팔이 몸통 볼륨 안에 들어가면 쇄골을 돌려 팔 전체를 바깥으로 밀어냄. 아래팔과 손은 본 계층을 따라 함께 움직인다. 시험해 본 뒤 원하는 만큼 동작하지 않아 지금은 제거했다.',
+        insight: '래그돌/물리용으로 이미 제작된 Physics Asset의 충돌 볼륨을 팔 관통 경계로 재활용하면 리거의 추가 작업을 줄일 수 있다고 봤다. 다만 실제로는 동작이 만족스럽지 않아 이 방식은 접었다.',
         arch: null
     },
     {
@@ -444,7 +462,7 @@ Arrow Keys ──→ 카메라 순환
         tag: 'Character',
         title: '자동 아웃라인과 캐스케이딩 오버라이드를 가진 모듈러 캐릭터 파츠',
         problem: '런타임 파츠 교체 시 아웃라인 자동 생성, 물리 애니메이션 동기화, 교차 파츠 머티리얼 오버라이드(짧은 소매가 Body 메시의 팔을 가림)가 수동 설정 없이 필요했다.',
-        solution: 'CharacterPartManagerComponent가 FName 키 슬롯(무제한) 관리. OutlineMaterial 지정 시 Outline_[SlotName] 자동 생성. FPartMaterialOverride로 파츠 장착 시 다른 슬롯의 머티리얼 선언적 교체.',
+        solution: 'CharacterPartManagerComponent가 FName 키 슬롯(무제한) 관리. 처음에는 OutlineMaterial 을 지정하면 아웃라인용 메시를 자동으로 만들었고, 지금은 별도 메시 없이 커스텀 엔진의 슬롯별 아웃라인 머티리얼로 그린다. FPartMaterialOverride로 파츠 장착 시 다른 슬롯의 머티리얼 선언적 교체.',
         insight: '짧은 소매 파츠가 "장착 시 Body.Material[0]을 MI_Body_ArmHidden으로 교체하라"고 선언하면 매니저가 저장/복원을 자동 처리 — 모프 타겟이나 숨겨진 지오메트리 없이 팔 클리핑 해결.',
         arch: null
     },
@@ -455,7 +473,7 @@ Arrow Keys ──→ 카메라 순환
         tag: 'Tool',
         title: 'LookDev 액터 — 모든 라이팅 변수를 하나의 제어판에서',
         problem: '톤 라이팅, 컬러 그레이딩, 블룸, GI 파라미터를 실시간으로 조정해야 하지만, 여러 PostProcess 컴포넌트가 동일 필드에 겹쳐 써서 "마지막에 쓴 놈이 이김" 버그 발생.',
-        solution: 'Coordinator 패턴의 LookDevActor — 6개 독립 컴포넌트(Lighting/PP/Tonemapper/SplitCG/Character/GI)가 각각 소유한 PP 필드만 조작. DataAsset 프리셋으로 세이브/로드, 언두/리두 지원.',
+        solution: 'Coordinator 패턴의 LookDevActor — 6개 독립 컴포넌트(Lighting/PP/Tonemapper/SplitCG/Character/GI)가 각각 소유한 PP 필드만 조작. DataAsset 프리셋으로 세이브/로드, 언두/리두를 지원했다. 이후 이 액터가 레벨의 포스트 프로세스 볼륨 값을 덮어쓰는 문제가 있어 액터를 없애고, 지금은 팀이 만든 패널에서 볼륨과 라이트를 직접 편집한다.',
         insight: '소유권을 감사하여 각 PP 필드를 정확히 하나의 컴포넌트에 할당하니, 15개의 죽은 CVar과 6개의 죽은 struct 필드가 발견되었다 — 이들은 한 번도 적용된 적이 없었다.',
         arch: `ALookDevActor (Coordinator)
 ├── LightingComp    → DirectionalLight, SkyLight
@@ -515,9 +533,9 @@ Viewer     : 00A→10→05→06s (read-only)`
         id: 'gamemode',
         domains: ['engine'],
         tag: 'Pipeline',
-        title: 'GameMode 자동 캐릭터 디스커버리와 공연 오케스트레이션',
-        problem: '5명의 버추얼 아이돌 캐릭터, 카메라 시스템, 공연 상태(Active/Paused/Stopped)를 하나의 GameMode에서 조율해야 하지만, 기본 UE GameMode는 이 워크플로우를 지원하지 않음.',
-        solution: 'AStudioGameModeBase가 BeginPlay에서 GetAllActorsOfClass로 모든 VirtualIdolCharacter를 자동 등록. 첫 번째가 Primary Idol. BlueprintImplementableEvent로 공연 시작/종료 시 음악/조명/UI 반응.',
+        title: 'GameMode 자동 캐릭터 디스커버리와 방송 레벨 초기화',
+        problem: '5명의 버추얼 아이돌 캐릭터와 카메라, 조작 화면을 레벨마다 같은 순서로 준비해야 하지만, 기본 UE GameMode는 이 워크플로우를 지원하지 않음.',
+        solution: 'AStudioGameModeBase가 BeginPlay에서 GetAllActorsOfClass로 모든 VirtualIdolCharacter를 자동 등록. 첫 번째가 Primary Idol. 등록 목록은 GameState 한 곳에서 관리하고, 카메라와 화면 표시는 그 목록을 받아 쓴다.',
         insight: 'BeginPlay에서 GetAllActorsOfClass로 자동 탐색하면, 새 캐릭터를 레벨에 놓기만 해도 시스템이 자동으로 인식한다 — 설정 제로.',
         arch: null
     },
@@ -537,10 +555,10 @@ Viewer     : 00A→10→05→06s (read-only)`
         tag: 'DevOps',
         title: 'SOP 위반의 "해결"까지 자동 판정 — 룰이 바뀌면 과거 위반을 다시 심판한다',
         problem: '위반을 검출해 알리는 것까지는 자동이었지만, 고쳐진 것은 사람이 말해줘야 닫혔다. 게다가 룰 자체가 개정되면(새 폴더 타입 허용, 카테고리 구조 변경 등) 이미 위반으로 꽂혀 있던 항목이 영원히 열린 채 남는다. 오탐이 쌓인 알림 목록은 결국 아무도 보지 않게 된다.',
-        solution: '해결 판정을 두 경로로 자동화했다. ① 수정 커밋이 들어오면 추적 중인 경로를 다시 검사해 통과 시 해결 알림을 보낸다. ② 룰이 개정되면 추적 중인 경로 전체를 현재 룰로 재판정해 "룰 개정으로 해소"를 이유와 함께 알린다. 검사 룰 정본은 감사 모듈 한 곳에 두고 커밋 훅 노드가 이를 포팅해 쓰므로 룰이 갈라지지 않는다. 위반 0건이면 파트별 방에 "모두 정상"을 보내 침묵과 정상을 구분했다. 퍼블리시 쪽도 같은 원리로 닫았다 — 마지막 공정이 확정되면 제작팀 방과 관리자 방에 완료를 알리고, 공정 나열 순서는 실제 파이프라인 순으로 고정했다.',
+        solution: '해결 판정을 두 경로로 자동화했다. ① 수정 커밋이 들어오면 추적 중인 경로를 다시 검사해 통과 시 해결 알림을 보낸다. ② 룰이 개정되면 추적 중인 경로 전체를 현재 룰로 재판정해 "룰 개정으로 해소"를 이유와 함께 알린다. 검사 룰 정본은 감사 모듈 한 곳에 두고 커밋 훅 노드에는 같은 룰을 옮겨 두었다. 자동으로 맞춰지지는 않아, 한쪽을 고치면 다른 쪽도 확인하라고 알려 주는 장치를 붙였다. 위반 0건이면 파트별 방에 "모두 정상"을 보내 침묵과 정상을 구분했다. 퍼블리시 쪽도 같은 원리로 닫았다 — 마지막 공정이 확정되면 제작팀 방과 관리자 방에 완료를 알리고, 공정 나열 순서는 실제 파이프라인 순으로 고정했다.',
         insight: '검출만 자동화하면 목록은 반드시 썩는다. 상태 기계의 종료 전이(해결)를 자동으로 밟지 못하면 오탐이 쌓이고, 사람들이 알림을 무시하기 시작하는 순간 검출 자체가 무력해진다. 룰 개정은 "앞으로"에만 적용되는 게 아니라 "지금 열려 있는 것들"에 소급 적용돼야 한다.',
         arch: `위반 상태 기계 — 종료 전이까지 자동
-검출  커밋 훅 / NAS 스캔 / 엔진 감사  (룰 정본 1곳)
+검출  커밋 훅 / 엔진 감사  (같은 룰) · NAS 스캔  (별도 룰)
    ▼
 추적  신규 · 재발 · 방치(7일/14일 에스컬레이션)
    ▼
@@ -584,7 +602,7 @@ Catalog "엔진 반영" 컬럼 자동 채움
         tag: 'DevOps',
         title: '위반·마감·리포트를 파트별 채팅방으로 자동 배포하는 무인 운영 레이어',
         problem: '검출 로직이 있어도 "누가 언제 무엇을 봐야 하는가"가 사람 손에 남으면 결국 방치된다. 위반 알림·마감 임박·주간 결산이 채팅과 구두로만 흘러 담당자마다 놓치는 것이 달랐고, 알림이 한꺼번에 쏟아지면 피로해져 아무도 안 보게 된다.',
-        solution: '알림 대상을 파트(캐릭터/배경·소품/개발/시네마틱/관리자) 단위로 라우팅하고, 위반은 발생 즉시·정기 리포트·주간 결산으로 층을 나눠 보낸다. 마감 요청일 기준 D-3 임박/초과 에셋을 매일 아침 카테고리별 방으로 자동 발송하고, 주간 회의용 개발 리포트를 담당자·상태·기간 필터로 생성해 추적 DB에 자동 업로드한다. 방 라우팅 정본은 설정 파일 한 곳에 두고, 웹훅 같은 시크릿은 코드가 아닌 각 런타임 시크릿 스토어에서만 로드한다 — 시크릿 미설정 시 조회는 되고 발송만 조용히 skip(무해).',
+        solution: '알림 대상을 파트(캐릭터/배경·소품/개발/시네마틱/관리자) 단위로 라우팅하고, 위반은 발생 즉시·정기 리포트·주간 결산으로 층을 나눠 보낸다. 마감 요청일 기준 D-3 임박/초과 에셋을 매일 아침 카테고리별 방으로 자동 발송하고, 주간 회의용 개발 리포트를 담당자·상태·기간 필터로 생성해 추적 DB에 자동 업로드한다. 방 라우팅 정본은 설정 파일 한 곳에 두고, 웹훅 같은 시크릿은 코드가 아닌 각 런타임 시크릿 스토어에서만 로드한다 — 시크릿 미설정 시 조회는 되고 발송만 건너뛴다. 실제로 이 때문에 알림이 빠진 적이 있어, 이후 작업 관리 웹에서 보내는 알림은 발송 실패를 오류 방에 알리도록 보완했다.',
         insight: '자동화의 마지막 1미터는 "검출"이 아니라 "적시에 올바른 사람 앞에 놓는 것"이다. 라우팅 정본을 코드에서 분리해 설정 한 곳에 두면 조직 개편이 있어도 코드를 안 건드리고, 시크릿 부재를 에러가 아닌 무해한 skip으로 설계하면 부분 배포 환경에서도 파이프라인이 멈추지 않는다.',
         arch: `무인 알림/리포트 운영 레이어
 ├── 위반 → 파트별 방 (즉시 / 정기 리포트 / 주간 결산)
@@ -598,7 +616,7 @@ Catalog "엔진 반영" 컬럼 자동 채움
         id: 'automation-dry-deploy',
         domains: ['backend', 'pipeline'],
         tag: 'DevOps',
-        title: '규칙은 한 곳, 실행은 여러 곳',
+        title: '자동화를 저장소에서 배포',
         problem: '같은 규칙을 여러 곳에 복사해 두니 한쪽만 고쳐지는 사고가 반복됐다.',
         solution: '규칙 원본을 한 곳에 두고 나머지는 전달만 맡겼다. 올리면 자동으로 배포된다.',
         image: 'card-dry-deploy'
@@ -609,7 +627,7 @@ Catalog "엔진 반영" 컬럼 자동 채움
         tag: 'Pipeline',
         title: '사람이 부르는 이름과 시스템 이름을 나누다',
         problem: '이름 칸 하나를 함께 쓰다 한글이 폴더 경로에 섞여 경로가 깨졌다.',
-        solution: '사람에게는 한글 이름, 시스템에는 자동으로 만든 영문 코드를 쓴다.',
+        solution: '사람에게는 한글 이름, 시스템에는 규칙을 검사한 영문 코드를 쓰고 폴더는 그 코드로 자동으로 만든다.',
         image: 'card-asset-identity'
     },
     {
@@ -814,16 +832,16 @@ v2: UE5 ←pipe→ FFmpeg.exe  (crash = respawn)
         tag: 'Broadcast',
         title: '5대 장비의 타임코드를 1ms 이내로 맞추는 동기화 아키텍처',
         problem: 'Vicon 모캡 PC, MotionBuilder PC, UE5 PC, iPhone(ARKit), ATEM 스위처 — 5종 장비가 각자의 시계를 사용. 방송 중 립싱크가 3~4프레임(~130ms) 어긋나고, 모캡-영상 간 동기화도 불안정.',
-        solution: 'NAS를 NTP 서버로 지정하여 전체 장비의 시계를 중앙 동기화. ATEM REF OUT으로 DeckLink/HyperDeck에 Genlock 공급. iPhone은 NTP 수동 설정 + LiveLink Time Offset 보정. ATEM Fairlight Audio Delay ~100ms로 립싱크 보정. 방송 전 박수 테스트로 캘리브레이션.',
-        insight: 'NTP(소프트웨어 동기화)와 Genlock(하드웨어 동기화)은 역할이 다르다. NTP는 ms 단위 시계 통일, Genlock은 프레임 정확(frame-accurate) 동기화. 두 계층을 조합해야 모캡-영상-오디오가 완전히 일치한다.',
+        solution: 'NAS를 NTP 서버로 지정하여 전체 장비의 시계를 중앙 동기화. Genlock(하드웨어 프레임 동기)은 적용하지 않고 네트워크 시계 동기를 기준으로 운영했다. iPhone은 NTP 수동 설정 + LiveLink Time Offset 보정. ATEM Fairlight Audio Delay ~100ms로 립싱크 보정. 방송 전 박수 테스트로 캘리브레이션.',
+        insight: 'NTP(소프트웨어 동기화)와 Genlock(하드웨어 동기화)은 역할이 다르다. NTP는 ms 단위 시계 통일, Genlock은 프레임 정확(frame-accurate) 동기화. 지금은 NTP로 시계를 맞추고 오디오 지연을 보정하는 데까지 적용했고, 프레임 단위로 정확히 맞추려면 Genlock이 더 필요하다.',
         arch: `NAS (NTP Server) ─── 로컬 네트워크 타임 마스터
 ├── NTP → Vicon Tracker PC
 ├── NTP → MotionBuilder PC
 ├── NTP → UE5 PC (DeckLink)
 ├── NTP → iPhone (LiveLink Face)
 └── 수동시계 → ATEM Constellation
-                  ├── REF OUT → DeckLink (Genlock)
-                  ├── REF OUT → HyperDeck (Genlock)
+                  ├── REF OUT → DeckLink (Genlock, 미적용)
+                  ├── REF OUT → HyperDeck (Genlock, 미적용)
                   └── Fairlight Delay ~100ms (립싱크)`
     },
     {
@@ -832,9 +850,9 @@ v2: UE5 ←pipe→ FFmpeg.exe  (crash = respawn)
         tag: 'Broadcast',
         title: 'Stream Deck 하나로 멀티 PC 동시 제어 — OSC 원격 방송 시스템',
         problem: '라이브 방송 중 카메라 전환과 캐릭터 의상 변경을 여러 대의 PC(메인/백업)에서 동시에 실행해야 한다. 각 PC에 직접 접근하면 지연이 발생하고, 한 대만 명령이 빠지면 화면이 불일치.',
-        solution: 'UE5에 OSC 서버(포트 8000)를 구현하고 Stream Deck에서 버튼 하나로 여러 PC에 동시 명령 전송. 채널별 카메라 소스 전환(/studio/channel/{1-4}/source)과 캐릭터별 의상 세트 변경(/studio/costume/{name}/set)을 OSC 경로로 매핑.',
-        insight: '방송 현장에서는 "1개 버튼 = 1개 동작"이 철칙이다. OSC의 멀티캐스트 특성을 이용하면 메인/백업 서버를 동시에 제어할 수 있어 화면 불일치 사고를 원천 차단한다.',
-        arch: `Stream Deck → OSC Multicast
+        solution: 'UE5에 OSC 서버(포트 8000)를 구현하고 Stream Deck에서 버튼 하나로 여러 PC에 동시 명령 전송. 캐릭터별 의상 세트 변경(/studio/costume/{name}/set)과 채널별 카메라 소스 전환을 OSC 경로로 매핑. 카메라는 초기에 네 채널(/studio/channel/{1-4}/source)을 버튼으로 바로 바꿨고, 이후 채널을 3개로 줄이면서 카메라 버튼은 다음 화면만 예약하고 컷 버튼을 눌러야 송출되게 바꿨다.',
+        insight: '방송 현장에서는 "1개 버튼 = 1개 동작"이 철칙이다. 버튼 하나가 같은 명령을 각 PC에 따로 보내 두 대를 함께 제어한다. 패킷이 빠질 수 있어, 이후 컷 명령에는 올릴 카메라 이름도 함께 실어 두 PC가 같은 화면으로 맞춰지게 했다.',
+        arch: `Stream Deck → OSC (PC마다 같은 명령 전송)
 ├── UE5 Main Server (port 8000)
 │     ├── /studio/channel/1/source 2  → Camera Switch
 │     └── /studio/costume/all/set 3   → Costume Change
@@ -848,7 +866,7 @@ v2: UE5 ←pipe→ FFmpeg.exe  (crash = respawn)
         tag: 'Rendering',
         title: 'GT7 CVM 톤매퍼 — 밝은 빨강이 노란색으로 변하는 문제 해결',
         problem: 'UE5 기본 Film 톤매퍼는 밝은 빨강 하이라이트에서 Hue Shift가 발생하여 노란색으로 변한다. 버추얼 아이돌의 빨간 의상이나 조명에서 의도하지 않은 색상 변화가 나타남.',
-        solution: 'Gran Turismo 7의 Color Volume Mapping(CVM) 톤매퍼를 엔진에 구현. ICtCp 색공간에서 Chroma를 보존하는 톤매핑으로 Hue Shift 방지. LUT 생성 시에만 연산하여 per-pixel 추가 비용 제로. BlendRatio CVar로 Film↔CVM 블렌딩 가능.',
+        solution: 'Gran Turismo 7의 Color Volume Mapping(CVM) 톤매퍼를 엔진에 구현. ICtCp 색공간에서 Chroma를 보존하는 톤매핑으로 Hue Shift 방지. LUT 생성 시에만 연산하여 per-pixel 추가 비용 제로. BlendRatio 값으로 채널별 톤매핑과 색 보존 톤매핑의 비율을 조절할 수 있다.',
         insight: 'Film 톤매퍼의 Hue Shift는 RGB 공간에서 채도를 보존하려다 발생한다. 지각적 색공간(ICtCp)에서 처리하면 밝기가 올라가도 색상이 유지된다 — 연산 위치를 LUT로 한정하면 런타임 비용은 0이다.',
         arch: `Film Tonemapper (기본)
   RGB → Filmic Curve → Hue Shift 발생
@@ -864,7 +882,7 @@ GT7 CVM Tonemapper (구현)
         tag: 'Rendering',
         title: 'RT Shadow 채널 분리 — 얼굴에 머리카락 그림자가 지지 않게',
         problem: '캐릭터 얼굴에 머리카락 그림자가 레이트레이싱으로 드리워지면 셀 셰이딩 미감이 깨진다. Raster Shadow뿐 아니라 RT Shadow 경로에서도 선택적으로 그림자를 필터링해야 했다.',
-        solution: 'ShadowReceiveChannel 기반 채널 필터링을 Raster와 RT Shadow 양쪽에 구현. RT 경로에서는 AnyHitShader에 ShadowCastChannel/ReceiveChannel 비트 AND 비교 로직 추가. 얼굴(Channel=0)은 모든 그림자 무시, 바디(Channel=1)는 머리카락 그림자 정상 수신.',
+        solution: '처음에는 Raster와 RT Shadow 양쪽에 채널 필터링을 넣었다가 되돌리고, RT 경로에만 다시 구현했다. AnyHitShader에 ShadowCastChannel/ReceiveChannel 비트 AND 비교 로직을 추가해 얼굴(Channel=0)은 RT 그림자를 무시하고 바디(Channel=1)는 머리카락 그림자를 받게 했다. 이 채널 기능은 UE 5.8 이식 뒤 라이트 쪽 조절 기능으로 역할이 옮겨 가면서 제거했다.',
         insight: 'NPR에서 그림자는 "물리적 정확성"이 아니라 "미적 제어"가 목적이다. 채널 기반 필터링으로 아티스트가 어떤 오브젝트가 어디에 그림자를 드리울지 완전히 제어할 수 있어야 한다.',
         arch: `Shadow Channel Filtering
 Face  (Receive=0): Shadow = 1.0 (항상 밝음)
@@ -872,7 +890,7 @@ Body  (Receive=1): Hair Shadow 정상 수신
 Hair  (Cast=1):    Face에는 그림자 안 드리움
 
 RT Path: AnyHitShader → CastChannel & ReceiveChannel 비트 비교
-Raster:  DeferredLight → SurfaceShadow/TransmissionShadow = 1.0`
+Raster:  채널 필터를 시험 적용한 뒤 되돌림`
     },
     {
         id: 'notion-mrt-limit',
@@ -880,7 +898,7 @@ Raster:  DeferredLight → SurfaceShadow/TransmissionShadow = 1.0`
         tag: 'Rendering',
         title: 'D3D12 MRT 8장 제한 vs Toon 전용 버퍼 3개 — 아키텍처 선택',
         problem: 'D3D12에서 MRT(Multiple Render Targets)는 최대 8개. Toon 전용 데이터를 위해 MRT8(ToonDataA) + MRT9(ToonDataC)를 추가하면 UE5의 Substrate 머티리얼 시스템과 렌더타겟이 충돌.',
-        solution: 'Substrate와 Toon은 동시 사용 불가함을 확인하고, Substrate 미사용 조건에서만 MRT8/9를 활성화하도록 분기. 별도 ToonBufferPass를 시도했으나 풀 머티리얼 재평가 비용이 너무 높아 롤백 → 베이스패스 MRT 출력에 ToonDataA/C를 통합.',
+        solution: '렌더 타깃이 8개를 넘으면 크래시가 나는 문제를 겪고, Substrate를 쓰는 경로와 쓰지 않는 경로의 타깃 구성을 함께 정리했다. 별도 ToonBufferPass를 시도했으나 풀 머티리얼 재평가 비용이 너무 높아 롤백 → 베이스패스 MRT 출력에 ToonDataA/C를 통합했다. 확장용으로 넣은 ToonDataC는 쓰는 곳이 없어 곧 빼고, 타깃 한 장을 아꼈다.',
         insight: 'MRT를 추가하는 것보다 "기존 패스에서 데이터를 함께 출력"하는 것이 거의 항상 효율적이다. 별도 패스 = 머티리얼 재평가 비용. 같은 패스에 MRT 추가 = 대역폭 비용만. 후자가 압도적으로 싸다. (후속 — 이 양자택일은 엔진 5.8 업그레이드에서 Toon을 Substrate BSDF 타입으로 직접 이관해 해소했다. [툰 셰이딩을 Substrate로 이관] 참조)',
         arch: `시도 1: ToonBufferPass (별도 패스)
   → 머티리얼 전체 재평가 필요 → 비용 과다 → 롤백
@@ -888,7 +906,7 @@ Raster:  DeferredLight → SurfaceShadow/TransmissionShadow = 1.0`
 시도 2: BasePass MRT 확장 (채택)
   MRT0-7: 기존 GBuffer (Substrate 미사용 시)
   MRT8:   ToonDataA (Cast/Receive/ToonModel/SCF/HairOffset)
-  MRT9:   ToonDataC (RGBA 4채널 자유 사용)
+  MRT9:   ToonDataC (확장용, 쓰지 않아 곧 제거)
   CustomData: ToonDataB (Specular Smooth/Offset + Outline)`
     },
     // ── Pipeline ──
@@ -907,7 +925,7 @@ Raster:  DeferredLight → SurfaceShadow/TransmissionShadow = 1.0`
         tag: 'Pipeline',
         title: 'bat/ps1 스크립트 전량 삭제 — Python 패키지로 파이프라인 일원화',
         problem: 'bat와 PowerShell 스크립트가 혼재하면서 인코딩 충돌(LF/CRLF, UTF-8/CP949), 환경변수 미전파, em-dash 파싱 에러 등 셸 간 호환성 문제가 반복 발생.',
-        solution: 'bat/ps1 스크립트를 전량 삭제하고 studio-pipeline Python 패키지로 일원화. setup-developer/character/level/viewer 4개 원클릭 명령으로 역할별 셋업 분리. pip install로 설치, Cross-platform 호환.',
+        solution: 'bat/ps1 스크립트를 전량 삭제하고 studio-pipeline Python 패키지로 일원화. setup-developer/character/level/viewer 4개 원클릭 명령으로 역할별 셋업 분리. pip install로 설치하고, Windows 작업자 PC마다 같은 명령으로 동작한다.',
         insight: '셸 스크립트는 빠르게 만들 수 있지만 조직에 배포하면 OS/인코딩/버전 차이가 모든 장점을 상쇄한다. Python 패키지는 초기 투자가 크지만 "한 번 만들면 어디서나 동일하게 동작"한다.',
         arch: null
     },
@@ -917,7 +935,7 @@ Raster:  DeferredLight → SurfaceShadow/TransmissionShadow = 1.0`
         tag: 'Pipeline',
         title: '프리컴파일 엔진 50GB → 100GB — 누락된 것들의 발견',
         problem: '프리컴파일 엔진을 5개 핵심 폴더만 패키징(~50GB)해서 아티스트에게 보냈더니, Generated 파일(자동생성 헤더), 서드파티 라이브러리(.lib/.dll), 플러그인 헤더(.hpp/.h) 누락으로 빌드/실행 실패.',
-        solution: 'Generated 폴더, 서드파티 라이브러리, 플러그인 헤더/라이브러리를 모두 포함하도록 패키징 범위 확대. ElectronicNodes 플러그인이 .cpp를 #include하는 비표준 패턴 → 화이트리스트 예외 처리. 최종 ~100GB이지만 아티스트 PC에서 정상 동작.',
+        solution: 'Generated 폴더, 서드파티 라이브러리, 플러그인 헤더/라이브러리를 모두 포함하도록 패키징 범위 확대. ElectronicNodes 플러그인이 .cpp를 #include하는 비표준 패턴 → 화이트리스트 예외 처리. ~100GB로 늘려 아티스트 PC에서 동작하게 했다. 이후 다른 PC에서 프로젝트를 빌드할 때 오류가 나와, 파일을 손으로 고르는 대신 엔진이 제공하는 공식 설치용 빌드 방식으로 바꿨다.',
         insight: '프리컴파일 배포에서 "컴파일된 바이너리만 주면 된다"는 착각이 가장 위험하다. Generated 헤더, 서드파티 링크 라이브러리, 플러그인 퍼블릭 헤더까지 포함해야 실제로 동작한다.',
         arch: `v1 패키징 (~50GB) — 실패
 ├── Binaries/   ✓
@@ -1293,9 +1311,9 @@ FootTiptoeFixComponent
         id: 'delta-prebuilt',
         domains: ['backend', 'pipeline'],
         tag: 'DevOps',
-        title: '100GB 엔진을 바뀐 만큼만 전송',
+        title: '100GB 엔진, 셰이더만 바뀌면 셰이더만 전송',
         problem: '업데이트할 때마다 100GB를 모두가 다시 받아야 하는 구조였다.',
-        solution: '내용을 비교해 바뀐 파일만 보낸다. 대개 수 GB로 줄었다.',
+        solution: '셰이더만 바뀌면 셰이더만 보내고, 나머지는 설치본을 나눠 보낸다.',
         image: 'card-delta'
     },
     // ── AI ──
@@ -1303,9 +1321,9 @@ FootTiptoeFixComponent
         id: 'mcp-toolset',
         domains: ['engine', 'pipeline'],
         tag: 'Tool',
-        title: '엔진에 MCP를 물리고, 우리 규칙을 아는 AI 툴셋을 직접 만들다',
-        problem: '최신 엔진이 제공하는 MCP(Model Context Protocol) 기본 툴셋은 범용이다. AI에게 머티리얼을 맡기면 노드를 하나씩 조립하는 식으로 동작한다 — 실제로 Fur 마스터 하나를 만드는 데 노드 156개를 생성했다. 동작은 하지만 스튜디오의 마스터 머티리얼 체계, 네이밍 SOP, 섞으면 안 되는 조합 같은 규칙은 전혀 모른다.',
-        solution: '엔진을 건드리지 않는 프로젝트 플러그인으로 자체 MCP 툴셋을 만들어 툴셋 레지스트리에 등록했다. 툴의 단위를 범용 노드 조작이 아니라 "우리 규칙을 아는 상위 동작"으로 잡았다 — 툰 마스터 목록 조회, 규칙 검사(단일/폴더), 파라미터 조회, 마스터에서 MI 파생, 파라미터 일괄 설정 6종. 검사 룰은 에러 3종(엔진 기본 Toon BSDF 사용 · 커스텀과 혼용 · 머티리얼 파라미터 컬렉션 하드리밋 초과)과 경고 4종(네이밍 프리픽스 · 마스터 위치 이탈 · 빈 텍스처 오버라이드 등)으로 코드화했다. 함수 doc 주석이 그대로 AI에게 툴 설명으로 전달되는 구조라 규칙과 예시 경로를 주석에 명시했고, 쓰기 툴에는 "사용자의 명시적 지시 이후에만" 조건을 박았다. 구현 중 엔진 머티리얼 편집 라이브러리가 값을 정상 적용하고도 항상 false를 반환하는 버그를 발견해, 직접 세터 호출 + 재조회 검증으로 우회했다. 구 버전 에디터에는 레지스트리 자체가 없으므로 플러그인을 기본 비활성으로 두고 프로젝트에서만 명시적으로 켠다.',
+        title: '우리 규칙을 아는 AI 툴셋',
+        problem: '엔진 기본 AI 툴은 재질을 만들 수 있어도 우리 규칙은 몰랐다.',
+        solution: '규칙에 맞게 만들고 검사하는 툴 6종을 엔진 플러그인으로 만들었다. 값은 넣은 뒤 다시 읽어 확인한다.',
         insight: 'AI에게 도구를 주는 일의 핵심은 "더 많은 기능"이 아니라 "조직의 규칙이 박힌 더 높은 단위"다. 노드 156개를 조립할 수 있는 범용 툴보다, 마스터에서 파생하고 규칙을 검사하는 툴 6개가 실제 작업을 끝낸다. 그리고 엔진 수정 대신 프로젝트 플러그인에 두면 포크 마커·업그레이드 부담이 0이다.',
         arch: `자체 MCP 툴셋 (프로젝트 플러그인 · 엔진 수정 0)
 에디터 ─ 툴셋 레지스트리 ─ MCP 서버 ─ AI 클라이언트
@@ -1316,7 +1334,8 @@ FootTiptoeFixComponent
   Error   엔진 기본 Toon 사용 / 커스텀과 혼용 / MPC 하드리밋
   Warning 네이밍 프리픽스 / 마스터 위치 이탈 / 빈 텍스처
   Info    툰 BSDF 없음 (실사 배경은 정상)
-호환: 구 버전 에디터엔 레지스트리 없음 → 기본 비활성 + 명시 활성화`
+호환: 구 버전 에디터엔 레지스트리 없음 → 기본 비활성 + 명시 활성화`,
+        image: 'card-ai-toolset'
     },
     {
         id: 'ai-authoring-pipeline',
@@ -1324,17 +1343,17 @@ FootTiptoeFixComponent
         tag: 'Pipeline',
         title: '말로 설명하면 만들어지는 제작 파이프라인 — 머티리얼 · Fur · 이펙트',
         problem: '머티리얼 하나, 이펙트 하나를 만들려면 에디터에서 노드와 모듈 값을 손으로 쌓아야 한다. 룩 하나를 시험하는 비용이 커서 "일단 만들어 보고 판단"이 안 되고, 만든 결과가 SOP를 지켰는지는 또 사람이 확인해야 한다.',
-        solution: '자체 MCP 툴셋 위에 "구두 지시 → 생성 → 규칙 검사"를 한 호흡으로 묶었다. 원하는 룩을 말로 설명하면 마스터에서 MI를 파생하고 파라미터를 일괄 설정한 뒤 규칙 검사까지 돌아간다. 이 흐름으로 실제 산출물을 냈다 — 의상용 장모 Fur 마스터(셸·카드 겸용, 노멀 방향 밀어내기 WPO + 중력 처짐 + 빗질 탄젠트 + 바람, 커스텀 Toon BSDF 핀 연결)를 노드 156개로 생성·컴파일 검증하고, 셸 메시 자동 베이크(겹 수 · 털 슬롯 · 버텍스 마스크 부분 베이크)를 우클릭 메뉴와 콘솔 래퍼로 붙였다. 툰 VFX 7종과 상자 터짐 이펙트를 같은 방식으로 제작했고, 모캡 클린업(손 떨림 스무딩 · 눈동자 시선 보정)도 도구화했다. 신규 엔진에서 저장한 에셋은 아티스트용 구 버전 에디터가 열지 못하므로, 재생성 스크립트(텍스처·MI·시스템 복제 + 렌더러 프로퍼티 지정)와 손으로 넣을 값의 체크리스트를 분리해 이식 경로까지 만들었다. 이식된 결과가 자기 폴더 밖을 참조하지 않도록 의존 복제·참조 교체·재검사를 하는 정리 스크립트도 함께 돈다.',
+        solution: '자체 MCP 툴셋 위에 "구두 지시 → 생성 → 규칙 검사"를 한 호흡으로 묶었다. 원하는 룩을 말로 설명하면 마스터에서 MI를 파생하고 파라미터를 일괄 설정한 뒤 규칙 검사까지 돌아간다. 실제 산출물도 냈다. 처음 만들 때는 엔진 기본 MCP 툴을 썼고, 자체 툴셋은 그 뒤 털 재질을 다듬고 캐릭터별 값을 넣는 데 썼다 — 의상용 장모 Fur 마스터(셸·카드 겸용, 노멀 방향 밀어내기 WPO + 중력 처짐 + 빗질 탄젠트 + 바람, 커스텀 Toon BSDF 핀 연결)를 노드 156개로 생성·컴파일 검증하고, 셸 메시 자동 베이크(겹 수 · 털 슬롯 · 버텍스 마스크 부분 베이크)를 우클릭 메뉴와 콘솔 래퍼로 붙였다. 툰 VFX 7종과 상자 터짐 이펙트를 같은 방식으로 제작했고, 모캡 클린업(손 떨림 스무딩 · 눈동자 시선 보정)도 도구화했다. 당시에는 신규 엔진에서 저장한 에셋을 아티스트용 구 버전 에디터가 열지 못해, 재생성 스크립트(텍스처·MI·시스템 복제 + 렌더러 프로퍼티 지정)와 손으로 넣을 값의 체크리스트를 분리해 이식 경로까지 만들었다. 이식된 결과가 자기 폴더 밖을 참조하지 않도록 의존 복제·참조 교체·재검사를 하는 정리 스크립트도 함께 썼다. 이후 모두 신규 엔진으로 옮겨 이 이식 절차는 더 쓰지 않는다.',
         insight: '"AI가 만들어 준다"의 실제 병목은 생성이 아니라 검증과 이식이다. 생성 직후 규칙 검사를 같은 흐름에 넣고, 버전이 다른 배포 환경으로 옮기는 절차까지 스크립트로 못박아야 비로소 프로덕션 파이프라인이 된다. 만드는 속도가 빨라질수록 "틀린 것도 빨리 쌓인다"는 리스크가 같이 커지기 때문이다.',
         arch: `구두 지시 기반 제작 루프
 말로 설명 ─► MCP 툴셋 ─► 생성 ─► 규칙 검사 ─► 저장
-                              └ 실패 시 이유와 함께 되돌림
+                              └ 컴파일 확인 · 화면 캡처로 다시 확인
 산출물
 ├── Fur 마스터 (노드 156) — 셸/카드 겸용 · WPO 길이 · 중력/빗질/바람
 │     └ 셸 메시 자동 베이크 (겹 수 · 털 슬롯 · 버텍스 마스크 부분 베이크)
 ├── 툰 VFX 7종 + 상자 터짐 이펙트
 └── 모캡 클린업 — 손 떨림 스무딩 · 눈동자 시선 보정
-구 버전 이식 경로
+구 버전 이식 경로 (엔진 통일 전까지 사용)
   재생성 스크립트(자동) + 모듈 값 체크리스트(수작업) + 참조 정리(폴더 밖 의존 0)
 다음 단계: 모캡 클린업 · 룩뎁 프리셋 · 에셋 QA 툴셋으로 확장`
     },
@@ -1342,9 +1361,9 @@ FootTiptoeFixComponent
         id: 'claude-harness',
         domains: ['pipeline', 'ai'],
         tag: 'Pipeline',
-        title: '3개 레포를 지휘하는 Claude Code 프로덕션 하네스',
-        problem: '커스텀 엔진 + 프로젝트 + 셋업 3개 저장소를 AI로 개발하면, 파일마다 규칙(엔진=C++ Epic 표준+수정 마커, 프로젝트=UE 규칙, 파이프라인=Python)이 달라 컨텍스트가 섞이는 순간 잘못된 규칙이 적용된다.',
-        solution: '파일 경로 패턴으로 규칙을 자동 분기하는 Context Router. 엔진 소스 수정 시 날짜 마커가 없으면 저장을 차단하는 훅. 커밋 한국어 태그 강제. 커스텀 서브에이전트 3종(엔진 리뷰어 / 셰이더 디버거 / SVN 충돌 분석). 사용자 교정·확인을 신뢰도로 축적해 5/5 도달 시 규칙으로 자동 승격하는 피드백 루프까지 구축.',
+        title: 'AI를 막는 장치도 테스트한다',
+        problem: '저장소 세 곳의 규칙이 서로 달라, AI가 엉뚱한 규칙을 적용할 수 있었다.',
+        solution: '수정한 파일에 맞는 규칙을 골라 주고, 어긴 수정은 훅이 막는다. 조용히 꺼져 있던 훅을 찾은 뒤, 막아야 할 입력과 통과할 입력을 자동으로 확인한다.',
         insight: 'AI 페어 프로그래밍의 확장성은 "모델 성능"이 아니라 "규칙을 코드로 강제하는 하네스"에서 나온다. 훅이 마커 없는 수정을 물리적으로 막으면, 실수가 리뷰가 아니라 저장 시점에 걸린다.',
         arch: `Context Router (파일 경로 → 규칙 분기)
 CustomEngine/  → C++ Epic 표준 + 수정 마커 훅
@@ -1356,7 +1375,8 @@ Custom Sub-Agents
 ├── Shader Debugger  — 톤 셰이더 채널 격리
 └── SVN Resolver     — Git 오버레이 충돌 진단
        │
-Feedback Loop → 신뢰도 5/5 → 규칙 자동 승격`
+Feedback Loop → 신뢰도 5/5 → 사람 확인 → 규칙 승격`,
+        image: 'card-ai-guardrail'
     },
     // ── Engine ──
     {
@@ -1365,7 +1385,7 @@ Feedback Loop → 신뢰도 5/5 → 규칙 자동 승격`
         tag: 'Rendering',
         title: 'UE 5.8 엔진 이식을 약 2주에',
         problem: '지난 이식은 패치를 다시 붙이는 방식이라 파일이 옮겨지면 손으로 메워야 했다.',
-        solution: '커스텀 엔진의 역사를 원본에 이어 붙여 병합했다. 충돌 44개 파일, 재구현 0건.',
+        solution: '끊긴 엔진 역사를 원본에 이어 붙여 정식 병합으로 바꿨다. 충돌 44개 파일은 하나씩 이유를 적고 정했다.',
         image: 'card-engine-port'
     },
     {
@@ -1373,8 +1393,8 @@ Feedback Loop → 신뢰도 5/5 → 규칙 자동 승격`
         domains: ['engine', 'ta'],
         tag: 'Rendering',
         title: '엔진 기본 툰과 우리 툰을 함께 쓰는 구조',
-        problem: '새 엔진이 우리 툰의 번호를 먼저 차지해 셀 셰이딩이 꺼졌다.',
-        solution: '기본 툰은 그대로 두고, 우리 툰을 별도 번호로 나란히 등록했다.',
+        problem: '새 엔진이 우리 툰의 번호를 먼저 써서 첫 기동에 셀 셰이딩이 꺼졌다.',
+        solution: '우리 툰을 별도 BSDF로 등록하고 재질 번역부터 조명, 패스트레이싱까지 이었다. 툰 데이터는 픽셀당 20바이트에 담는다.',
         image: 'card-substrate'
     },
     {
@@ -1382,15 +1402,15 @@ Feedback Loop → 신뢰도 5/5 → 규칙 자동 승격`
         domains: ['engine', 'pipeline'],
         tag: 'Rendering',
         title: 'AI로 일주일 만에 끝낸 UE 5.5→5.7 엔진 포팅 — 762개 수정 마커 자동 재적용',
-        problem: '2년간 5.5.4 커스텀 엔진에 누적된 762개의 // Custom Engine 마커(158개 파일). 엔진 메이저 업그레이드 때 이걸 수작업으로 재적용하면 수 주~수개월이 걸리고 누락 위험이 크다.',
-        solution: '직접 구축한 Claude Code 프로덕션 하네스(엔진 마커 검증 훅 + 컨텍스트 라우터 + 3개 레포 지휘)로 마커 추출 파서와 3-way 머지 재적용 파이프라인을 구동 — 762개 마커를 459개 패치(387 marked block + 72 orphan hunk)로 분해해 클린 5.7 베이스라인에 98.5% 자동 재적용. 충돌 50개 파일만 수작업, IR 시스템 마이그레이션 등 3개 파일만 재구현. AI 시스템과 이 하네스의 합작으로 포팅부터 충돌 디버깅·빌드 안정화까지 약 일주일에 마무리했다.',
+        problem: '5.5.4 커스텀 엔진에 누적된 762개의 // Custom Engine 마커(158개 파일). 엔진 메이저 업그레이드 때 이걸 수작업으로 재적용하면 수 주~수개월이 걸리고 누락 위험이 크다.',
+        solution: '직접 구축한 Claude Code 프로덕션 하네스(엔진 마커 검증 훅 + 컨텍스트 라우터 + 3개 레포 지휘)로 마커 추출 파서와 3-way 머지 재적용 파이프라인을 구동 — 762개 마커를 459개 패치(387 marked block + 72 orphan hunk)로 분해해 클린 5.7 베이스라인에 재적용. 사전 점검에서는 195개 파일 중 192개(98.5%)가 자동 적용 가능으로 나왔고, 실제로는 142개가 그대로 들어갔다. 충돌이 난 50개는 손으로 풀었고, 자동 적용이 안 된 3개는 따로 처리했다. AI 시스템과 이 하네스의 합작으로 포팅부터 충돌 디버깅·빌드 안정화까지 약 일주일에 마무리했다.',
         insight: '엔진 포크의 진짜 자산은 코드가 아니라 "무엇을 왜 바꿨는지"의 메타데이터다. 이것을 마커·레지스트리·검증 훅으로 규율화한 하네스가 있었기에 AI가 메이저 업그레이드를 고고학이 아니라 "패치 재적용 + 디버깅" 문제로 압축할 수 있었다 — 일주일이라는 속도는 AI 시스템과 그 위에 내가 설계한 하네스의 합작이다.',
         arch: `762 마커 블록 (158 파일, 5.5.4 base)
     → 파서 추출 → 459 패치
         ├── 387 marked_blocks
         └── 72 orphan_hunks
     → 클린 5.7 베이스라인 3-way 머지
-        ├── 98.5% 자동 재적용
+        ├── 142 파일 자동 재적용 (사전 점검 98.5%)
         ├── 50 파일 수작업 충돌 해결
         └── 3 파일 재구현 (IR 마이그레이션 등)`
     },
@@ -1401,7 +1421,7 @@ Feedback Loop → 신뢰도 5/5 → 규칙 자동 승격`
         tag: 'Broadcast',
         title: '생방송 중에 작동하는 인터랙션 — 모캡으로 조작하는 미니게임과 OSC 연출',
         problem: '생방송에는 되감기가 없다. 출연자가 화면 안에서 무언가를 집고, 색을 바꾸고, 게임을 하는 연출은 전부 런타임에 한 번에 성공해야 한다. 그런데 연출이 늘어날수록 오퍼레이터가 외워야 할 버튼과 순서도 같이 늘어나, 사고 확률이 기능 수에 비례해 올라간다.',
-        solution: '연출을 "기능"이 아니라 "컴포넌트 + OSC 경로 한 줄"로 정의했다. 캐릭터 머티리얼 0~1 페이드, 나이아가라 버스트 등장·퇴장, 원격 카운트다운, 양손 독립 프랍 그랩과 손 VFX, 손 안에서 커지며 등장하는 스케일 팝, 바닥에 그리는 척하는 데칼·이펙트 2버튼, 라디오 튜너 사운드, TV 화면 채널 전환, 손뼉·스냅 감지, 마이크 주파수 대역 비주얼라이저, 레벨 시퀀스 트리거까지 전부 같은 규칙으로 붙였다. 압권은 모션캡처 팔 포즈로 조작하는 벽돌깨기 미니게임 — 3x6 벽돌, 60초 타이머, 깊이 분리와 사망선, 서브 랜덤화, 속도 3단계를 플러그인으로 구현하고 라운드·플레이어·속도를 OSC와 물리 버튼에서 제어하며, 실제 방송에 투입했다. 물리 버튼 배치는 레벨 덱으로 자동 생성되고, 상태 피드백은 "지금 값"이 아니라 "목표값" 기준으로 돌아온다.',
+        solution: '연출을 "기능"이 아니라 "컴포넌트 + OSC 경로 한 줄"로 정의했다. 캐릭터 머티리얼 0~1 페이드, 나이아가라 버스트 등장·퇴장, 원격 카운트다운, 양손 독립 프랍 그랩과 손 VFX, 손 안에서 커지며 등장하는 스케일 팝, 바닥에 그리는 척하는 데칼·이펙트 2버튼, 라디오 튜너 사운드, TV 화면 채널 전환, 레벨 시퀀스 트리거까지 같은 규칙으로 붙였다. 마이크 소리에 반응하는 주파수 대역 비주얼라이저는 따로 만들었고, 손뼉·스냅 감지는 만들어 본 뒤 정리했다. 압권은 모션캡처 팔 포즈로 조작하는 벽돌깨기 미니게임 — 3x6 벽돌, 60초 타이머, 깊이 분리와 사망선, 서브 랜덤화, 속도 3단계를 플러그인으로 구현하고 라운드·플레이어·속도를 OSC와 물리 버튼에서 제어하며, 실제 방송에 투입했다. 물리 버튼 배치는 레벨 덱으로 자동 생성되고, 상태 피드백은 "지금 값"이 아니라 "목표값" 기준으로 돌아온다.',
         insight: '라이브 인터랙션의 난이도는 기능 구현이 아니라 "한 번에 성공해야 한다"는 제약에 있다. 그래서 늘려야 할 것은 기능이 아니라 규칙의 일관성이다 — 모든 연출을 같은 컴포넌트 형태로 쪼개 같은 OSC 규칙으로 노출하고, 버튼 배치를 자동 생성하고, 상태를 목표값으로 돌려받게 만들면, 오퍼레이터가 기억할 것이 없어진다. 사람이 외우지 않아도 되는 만큼만 안전하다.',
         arch: `라이브 인터랙션 아키텍처
 출연자 (모캡) ──► 팔 포즈 판정 ──► 미니게임 플러그인
@@ -1414,7 +1434,7 @@ Feedback Loop → 신뢰도 5/5 → 규칙 자동 승격`
    ├ 프랍 그랩 (양손 독립 · 손 VFX · 스케일 팝)
    ├ 데칼/이펙트 (바닥 스프레이 "그리는 척")
    ├ 카운트다운 · 시퀀스 재생
-   └ 오디오 (손뼉·스냅 감지 · 대역별 비주얼라이저)
+   └ 오디오 (라디오 튜너) · 대역별 비주얼라이저는 마이크 입력으로 별도 동작
           │
    레벨 덱 자동 생성 + 목표값 기준 상태 피드백
           └ 오퍼레이터가 외울 것 = 0`
@@ -1423,19 +1443,19 @@ Feedback Loop → 신뢰도 5/5 → 규칙 자동 승격`
         id: 'broadcast-ready',
         domains: ['engine', 'pipeline'],
         tag: 'Broadcast',
-        title: '방송 준비 검사 — 생방송 직전 5개 카테고리 프리플라이트 + 원클릭 수정',
+        title: '방송 준비 검사 — 생방송 직전 5개 카테고리 프리플라이트',
         problem: '라이브 방송 직전 카메라 커버리지·조명·캐릭터 상태·오디오 싱크·오버레이 중 하나만 빠져도 사고로 이어진다. 사람이 체크리스트로 확인하면 반드시 놓친다.',
-        solution: 'BroadcastReadyConfig 구조체 기반 5개 카테고리 자동 프리플라이트. 실패 항목을 원클릭 "Fix All"로 자동 보정. 이전 방송에서 실패했던 항목의 리그레션 감지. 방송용 GameMode Override를 필수 전제로 강제해 잘못된 초기화 자체를 차단.',
-        insight: '생방송은 되돌릴 수 없으므로 "검사"보다 "자동 교정"이 답이다. 체크만 하면 여전히 사람이 고쳐야 하지만, 검사가 곧 수정을 트리거하면 실수 표면이 사라진다.',
+        solution: '레벨 배치, 캐릭터, 마이크 잡기, 원격 조작 이름, 방송 설정의 5개 카테고리를 에디터에서 자동으로 검사한다. 직전 검사보다 상태가 나빠지면 경고한다. 방송용 GameMode Override가 빠져 있으면 오류로 표시한다. 처음에는 서버 시작 같은 일부 항목에 원클릭 수정 버튼도 있었지만, 방송 전 배치와 설정만 보는 화면으로 바꾸면서 뺐다.',
+        insight: '생방송은 되돌릴 수 없으므로 문제는 방송 전에 드러나야 한다. 처음에는 자동 수정까지 넣었지만, 방송 전 검사는 배치와 설정만 보고 방송 중 상태는 따로 감시하도록 나누는 편이 맞았다.',
         arch: null
     },
     {
         id: 'cuesheet-notion',
         domains: ['pipeline', 'engine'],
         tag: 'Broadcast',
-        title: 'Notion 큐시트 ↔ 언리얼 양방향 — 기획 문서가 곧 방송 씬 세팅',
+        title: 'Notion 큐시트를 가져와 방송 씬 세팅까지 — 기획 문서에서 시작하는 준비',
         problem: '방송 큐시트(씬 순서·캐릭터·소품·타이밍)를 기획자는 Notion에서 관리하지만, 엔진에서는 매번 수작업으로 씬을 다시 세팅한다. 큐가 바뀌면 동기화 누락이 잦다.',
-        solution: 'Notion 큐시트/런다운 테이블을 파싱(씬명·배경·캐릭터·소품·큐 순서·타이밍)해 대시보드→엔진 페이로드로 전달. 씬·카메라 바인딩이 자동 적용되고 대시보드에 라이브 큐 상태가 표시된다.',
+        solution: 'Notion 큐시트/런다운 테이블을 읽어(배경·캐릭터·소품·큐 순서·타이밍) 대시보드 큐시트로 가져온다. 엔진에서는 큐시트 파일을 불러와 캐릭터와 의상, 소품을 배치하고 배경이 맞는지 확인하게 했다. 엔진 쪽 불러오기는 이후 방송 점검 화면을 정리하면서 없앴고, 지금은 대시보드 큐시트로 쓴다.',
         insight: '기획 도구를 SSOT(단일 진실 원천)로 삼으면 "문서와 실제 세팅의 불일치"가 구조적으로 사라진다. 사람이 두 번 입력하지 않는 파이프라인이 현장 사고를 가장 많이 줄인다.',
         arch: null
     },
@@ -1446,7 +1466,7 @@ Feedback Loop → 신뢰도 5/5 → 규칙 자동 승격`
         tag: 'MoCap',
         title: '모캡 옮기기 자동화와 소품 규칙',
         problem: '모캡을 캐릭터에 옮기는 일이 매번 수작업이었고 소품 규칙도 제각각이었다.',
-        solution: '가져오기부터 세션 저장까지 자동화하고, 소품을 두 종류로 나눠 규칙을 정했다.',
+        solution: '캐릭터 인식부터 가져오기, 리타겟까지 버튼 하나로 자동화하고, 소품을 두 종류로 나눠 규칙을 정했다.',
         image: 'card-retarget'
     },
     // ── Tool ──
@@ -1456,12 +1476,12 @@ Feedback Loop → 신뢰도 5/5 → 규칙 자동 승격`
         tag: 'Pipeline',
         title: '에셋 검증 시스템 — 3소스 자동 감사와 리더보드 거버넌스',
         problem: '30인 팀의 에셋 규칙 위반(네이밍·경로·포맷)을 사람이 리뷰하면 놓치고, 지적하면 감정 소모가 생긴다. 위반이 방치되면 빌드가 깨진다.',
-        solution: 'SVN 커밋 훅 + NAS 30분 스캔 + 엔진 에셋 감사 3개 소스가 위반을 탐지. 카테고리별(캐릭터·소품·배경·시네마틱) Google Chat 방으로 라우팅. 즉시/일일/주간 알림 + 7일 경고·14일 위험 에스컬레이션. 주간 해결 리더보드로 수정을 독려하고 위반 0 도달 시 축하. Google Sheets 백엔드 + Apps Script 웹앱을 clasp로 자동 배포.',
+        solution: 'SVN 커밋 훅 + NAS 30분 스캔 + 엔진 에셋 감사 3개 소스가 위반을 탐지. 카테고리별(캐릭터·소품·배경·시네마틱) Google Chat 방으로 라우팅. 즉시/일일/주간 알림 + 7일 경고·14일 위험 에스컬레이션. 주간 해결 리더보드로 수정을 독려하고 위반 0 도달 시 축하. 처음에는 스프레드시트 웹앱으로 현황판을 만들었고, 이후 폐기하고 채팅 알림과 작업 데이터베이스로 합쳤다.',
         insight: '팀 거버넌스에서 "지적"은 감정을 만들지만 "리더보드"는 동기를 만든다. 자동 탐지가 사람을 대신하고 게임화가 규칙 준수를 자발적으로 만든다.',
         arch: `3 Validation Sources
 ├── SVN post-commit hook → 경로/네이밍 규칙 검사
 ├── NAS 스캔 (30분, 평일 09-18) → 신규/해결 비교
-└── 엔진 에셋 감사 → 리더보드
+└── 엔진 에셋 감사 → 방별 결과 알림 (초기에는 리더보드 화면)
         │
 Category Routing → Google Chat 방
 ├── 캐릭터 / 소품·배경 / 개발 / 시네마틱
@@ -1473,9 +1493,9 @@ Escalation: 🆕 즉시 · 09시 일일 · 금 17시 주간
         id: 'streamdeck-plugin',
         domains: ['frontend', 'engine'],
         tag: 'Broadcast',
-        title: 'Stream Deck 커스텀 플러그인 — 물리 버튼으로 4채널 방송 지휘',
+        title: 'Stream Deck 커스텀 플러그인 — 물리 버튼으로 생방송 지휘',
         problem: '라이브 방송 디렉터가 카메라 전환·캐릭터별 팔로우캠·가시성 토글을 키보드로 조작하면 느리고 실수한다. 어떤 버튼이 어떤 채널인지 시각 피드백이 없다.',
-        solution: 'TypeScript/Node 기반 Stream Deck 커스텀 플러그인 제작. FreeCam 채널 라우팅 + Property Inspector로 버튼별 파라미터 설정. 팔로우캠은 타겟 캐릭터별 색상으로 구분해 시인성 확보. 명시적 ON/OFF 가시성 토글 + 초기 상태 설정. OSC로 UE 엔진에 직접 전송.',
+        solution: 'TypeScript/Node 기반 Stream Deck 커스텀 플러그인 제작. Property Inspector로 버튼별 파라미터 설정. 처음에는 카메라 버튼이 채널에 바로 연결됐지만, 지금은 프리뷰에 올린 뒤 CUT 버튼으로만 송출한다. 팔로우캠은 타겟 캐릭터별 색상으로 구분해 시인성 확보. 명시적 ON/OFF 가시성 토글 + 초기 상태 설정. OSC로 UE 엔진에 직접 전송.',
         insight: '방송 현장 UI의 핵심은 "버튼을 보면 무슨 일이 일어날지 안다"이다. 캐릭터별 색상과 명시적 상태 표시가 생방송 중 오조작을 막는다.',
         arch: null
     },
@@ -1488,7 +1508,7 @@ Escalation: 🆕 즉시 · 09시 일일 · 금 17시 주간
         tag: 'Rendering',
         title: 'DNABLE — 광원마다 25개 파라미터를 갖는 톤 라이팅',
         problem: 'PBR 광원은 세기·색만 있으면 되지만, 셀 셰이딩은 광원별로 셰이딩 경계의 부드러움·오프셋·림라이트·반음영 색을 아티스트가 개별 제어해야 한다. 엔진 기본 라이트 구조로는 이 데이터를 픽셀까지 전달할 방법이 없었다.',
-        solution: 'Directional/Point/Spot/Rect 모든 광원에 25개 톤 파라미터(5개 그룹: 기본 라이팅·셰이딩 형태·FlatNormal 거리·림라이트·페넘브라 틴트)를 추가. LightComponent → ShaderParameters → DeferredLightData → BxDF로 전파. smoothstep 기반 셰이딩 경계, 백페이스 반전 방지(NoL<0 클램프), 17개 Blueprint 세터로 시퀀서 키프레임까지 지원.',
+        solution: 'Directional/Point/Spot/Rect 모든 광원에 25개 톤 파라미터(5개 그룹: 기본 라이팅·셰이딩 형태·FlatNormal 거리·림라이트·페넘브라 틴트)를 추가. LightComponent → ShaderParameters → DeferredLightData → BxDF로 전파. smoothstep 기반 셰이딩 경계, 백페이스 반전 방지(NoL<0 클램프), 17개 Blueprint 세터로 시퀀서 키프레임까지 지원했다. 이후 팀에서 툰 셰이딩을 LUT 방식으로 바꾸면서 광원별 파라미터는 대부분 정리했고, 지금은 광원마다 툰 적용과 보조광 여부만 켜고 끈다.',
         insight: '조명을 "물리량"이 아니라 "아트 파라미터"로 재정의하면, 라이팅 아티스트가 프로그래머 없이 광원 하나하나의 셀 룩을 조각할 수 있다. 핵심은 그 25개 값을 렌더 스레드 끝(BxDF)까지 손실 없이 흘려보내는 데이터 배관이다.',
         arch: `Per-Light Toon Parameters (25)
 ├── 기본 라이팅 (4)   — Default/Base Lighting on·intensity
@@ -1507,8 +1527,8 @@ LightComponent → ShaderParameters → DeferredLightData
         tag: 'Rendering',
         title: 'DNABLE — 셀 경계를 부드럽게, sqrt로 대비를 되살린 섀도우 블러',
         problem: '셀 셰이딩의 딱딱한 그림자 경계(step 함수)를 부드럽게 하려고 가우시안 블러를 걸면, 평균화 때문에 값이 0.5 근처로 뭉쳐 대비가 죽고 흐리멍덩해진다.',
-        solution: '전용 ToonShadow 타깃(R16F 단일 채널)에 다단계 가우시안 블러(Q1~Q5, 3~6 mip 다운샘플)를 적용한 뒤 sqrt()로 중간값 대비를 복원(sqrt(0.5)≈0.71). BO_Min 블렌드로 합성하고, 하드 마스크(ForceShadow/ForceLit)는 블러 이후에 적용해 우선순위를 보장. PPV 게이팅으로 끄면 GPU 비용 0.',
-        insight: '가우시안은 값을 0.5로 수렴시키므로 그대로 쓰면 대비가 사라진다. sqrt 한 번이 평균화된 분포를 다시 밝은 쪽으로 밀어 셀 셰이딩 특유의 대비를 되살린다 — 1080p Q5에서 0.5~1.5ms로 블룸보다 가볍다.',
+        solution: '전용 ToonShadow 타깃(R16F 단일 채널)에 다단계 가우시안 블러(Q1~Q5, 3~6 mip 다운샘플)를 적용한 뒤 sqrt()로 중간값 대비를 복원(sqrt(0.5)≈0.71). BO_Min 블렌드로 합성하고, 하드 마스크(ForceShadow/ForceLit)는 블러 이후에 적용해 우선순위를 보장. PPV 게이팅으로 끄면 GPU 비용 0. 이후 팀이 셀 경계를 LUT 방식으로 바꾸면서 이 블러 패스는 제거됐고, 지금은 LUT 결과를 블러하는 다른 패스가 그 역할을 한다.',
+        insight: '가우시안은 값을 0.5로 수렴시키므로 그대로 쓰면 대비가 사라진다. sqrt 한 번이 평균화된 분포를 다시 밝은 쪽으로 밀어 셀 셰이딩 특유의 대비를 되살린다.',
         arch: `ToonShadow (R16F) 파이프라인
 1. Clear → (0,0,0,1)  alpha seed (BO_Min용)
 2. Setup → ToonShadow.r 단일 채널
@@ -1523,7 +1543,7 @@ LightComponent → ShaderParameters → DeferredLightData
         tag: 'Rendering',
         title: 'DNABLE — 16×16 GPU 텍스처로 광원별 얼굴 평탄화 피벗 전파',
         problem: '캐릭터 얼굴을 평평하게(FlatNormal) 셰이딩하려면 "어느 지점을 기준으로 노멀을 평탄화할지" 피벗이 필요한데, 이 피벗이 캐릭터마다·광원마다 다르다. Directional 광원은 픽셀별 피벗까지 알아야 한다.',
-        solution: 'ToonActorComponent가 씬에 피벗을 등록하면 16×16 RGBA32F 텍스처(픽셀당 피벗 8개)에 컴퓨트 셰이더로 기록. 라이트 패스가 이 텍스처를 샘플해 광원-피벗 거리를 계산하고, RangeMode(Relative/Absolute)로 거리 기반 평탄화 강도를 조절. Directional은 픽셀별 피벗을 RT에 출력해 재사용.',
+        solution: 'ToonActorComponent가 씬에 피벗을 등록하면 16×16 RGBA32F 텍스처(픽셀 하나에 캐릭터 하나의 피벗)에 컴퓨트 셰이더로 기록. 라이트 패스가 이 텍스처를 샘플해 광원-피벗 거리를 계산하고, RangeMode(Relative/Absolute)로 거리 기반 평탄화 강도를 조절. Directional은 픽셀별 피벗을 RT에 출력해 재사용했다. 이후 툰 셰이딩 구조를 바꾸면서 이 피벗 방식은 제거됐다.',
         insight: '"어느 캐릭터의 어느 부위를 어느 광원 기준으로 평탄화하나"는 CPU에서 풀면 프레임마다 순회 비용이 든다. 피벗을 GPU 텍스처로 올려 셰이더가 직접 룩업하면, 광원 수·캐릭터 수와 무관하게 상수 비용이 된다.',
         arch: null
     },
@@ -1536,7 +1556,7 @@ LightComponent → ShaderParameters → DeferredLightData
         tag: 'Camera',
         title: '아이폰 6대를 가상 카메라로',
         problem: '감독이 실제 카메라처럼 손으로 들고, 6대를 동시에 쓰고 싶어 했다.',
-        solution: '아이폰의 움직임을 가상 카메라에 연결하고 조준 방식 3가지를 만들었다.',
+        solution: '아이폰의 움직임을 가상 카메라에 연결하고 조준 방식 3가지를 만들었다. 영상 전송 부하로 접고, 모캡 신호를 받는 2세대로 바꿨다.',
         image: 'card-vcam'
     },
     {
@@ -1545,14 +1565,14 @@ LightComponent → ShaderParameters → DeferredLightData
         tag: 'Broadcast',
         title: 'DNABLE — 카메라 30대를 단일 NDI로: Mosaic 라운드로빈 컴포지터',
         problem: '방송 감독이 30대 카메라를 한 화면으로 모니터링하려면, 30개를 개별 캡처·인코딩하는 순간 GPU와 네트워크가 무너진다.',
-        solution: 'Mosaic 컴포지터가 30대를 6×5 그리드(셀당 320×180 = 1920×1080)로 합성해 단일 NDI 스트림으로 송출. 매 프레임 5개 소스만 라운드로빈 갱신(소스당 6fps)해 캡처 부하를 분산. 채널별 색상 오버레이(CH1~4)로 식별, 30대 초과 시 페이지 네비게이션. 개별 스트림 대비 인코딩 부하 1/30, GPU 약 0.7배.',
+        solution: '처음에는 Mosaic 컴포지터가 30대를 6×5 그리드(셀당 320×216 = 1920×1080)로 합성해 단일 NDI 스트림으로 송출했다. 매 프레임 5개 소스만 라운드로빈으로 갱신(소스마다 6프레임에 한 번)해 캡처 부하를 분산했다. 채널별 색상 오버레이로 식별하고, 칸을 넘는 카메라는 페이지로 넘긴다. 지금은 송출 화면과 다음 화면을 크게 두고 나머지를 작은 칸으로 보여 주는 멀티뷰로 바꿨고, 큰 두 칸은 매 프레임 갱신한다.',
         insight: '모니터링은 매 프레임 모든 소스가 최신일 필요가 없다. 라운드로빈으로 프레임당 일부만 갱신하면, 사람 눈에는 충분히 실시간이면서 인코딩 비용은 소스 수에 비례하지 않게 된다.',
         arch: `30 Cameras → Mosaic Compositor
 ├── 6×5 Grid (320×180 cell = 1920×1080)
-├── Round-Robin: 5 sources/frame (소스당 6fps)
-├── Channel Overlay: CH1~4 색상 식별
+├── Round-Robin: 5 sources/frame (소스마다 6프레임에 한 번)
+├── Channel Overlay: 채널별 색상 식별
 ├── Paging: 30대 초과 시 페이지 전환
-└── 단일 NDI 출력 (인코딩 부하 1/30, GPU ~0.7×)`
+└── 단일 NDI 출력 (초기 구성)`
     },
     {
         id: 'prop-variation-csv',
@@ -1560,8 +1580,8 @@ LightComponent → ShaderParameters → DeferredLightData
         tag: 'Tool',
         title: 'DNABLE — CSV로 굴리는 프롭 배리에이션 2계층 DataTable',
         problem: '소품 하나에 색·재질·형태 배리에이션이 수십 개씩 붙는다. 이걸 전부 개별 에셋으로 만들면 관리 불가능하고, 아티스트가 언리얼 에디터에서 매번 손으로 세팅하는 것도 비현실적.',
-        solution: '2계층 DataTable 설계 — 마스터(프롭 카탈로그: 기본 메시·배리에이션 테이블 참조·PCG 가중치)와 개별(배리에이션별: 메시·머티리얼·아웃라인·스케일·오프셋·가중치). 아티스트는 CSV만 편집하면 임포트 툴이 DataTable을 생성/갱신(경로·중복·누락 검증). BeginPlay 가중치 랜덤 선택, PCG 스캐터 연동, OSC `/studio/prop/{id}/variation`로 실시간 교체.',
-        insight: '아티스트에게 언리얼 에디터를 열게 하지 말고 CSV를 주면, 데이터 입력 속도가 몇 배 빨라진다. 2계층(카탈로그+배리에이션)으로 나누면 프롭 종류와 배리에이션이 독립적으로 늘어난다.',
+        solution: '2계층 DataTable 설계 — 마스터(프롭 카탈로그: 기본 메시·배리에이션 테이블 참조·PCG 가중치)와 개별(배리에이션별: 메시·머티리얼·아웃라인·스케일·오프셋·가중치). 이 가운데 배리에이션별 DataTable과 메시·머티리얼·아웃라인 적용, BeginPlay 가중치 랜덤 선택까지 구현했다. 마스터 카탈로그, CSV 임포트 툴, PCG 스캐터, OSC 실시간 교체는 설계까지만 했다.',
+        insight: '아티스트가 언리얼 에디터를 열지 않고 CSV만 고치게 하면 입력 부담을 줄일 수 있다고 보고 설계했다. 2계층(카탈로그+배리에이션)으로 나누면 프롭 종류와 배리에이션이 독립적으로 늘어난다.',
         arch: `DT_Prop_Master (카탈로그)
 ├── DisplayName, Category, DefaultMesh
 ├── VariationTable ref, VariationCount
@@ -1571,8 +1591,8 @@ DT_Prop_<Item> (개별 배리에이션)
 ├── V00/V01/… : Mesh, Materials[], Outline[]
 ├── ScaleOverride, Offset, Weight
         │
-CSV 편집 → 임포트 툴(검증) → DataTable 생성
-BeginPlay 가중치 랜덤 · PCG 스캐터 · OSC 실시간 교체`
+구현: 배리에이션 적용 · BeginPlay 가중치 랜덤
+설계: 마스터 카탈로그 · CSV 임포트 툴 · PCG 스캐터 · OSC 실시간 교체`
     },
     {
         id: 'output-profile',
@@ -1581,7 +1601,7 @@ BeginPlay 가중치 랜덤 · PCG 스캐터 · OSC 실시간 교체`
         title: 'DNABLE — 채널마다 해상도·포맷·감마가 다른 Output Profile',
         problem: 'SDI는 Rec.709 YUV, 디스플레이는 RGB 패스스루, 유튜브 쇼츠는 9:16 세로 — 방송 출력 채널마다 요구 해상도·픽셀 포맷·감마가 전부 다른데, 하나의 렌더 설정으로는 대응할 수 없다.',
         solution: '채널별 독립 Output Profile — 해상도(HD/QHD/UHD/DCI4K) × 픽셀포맷(RGBA16f HDR / 10bit / 8bit) × 출력종류(SDI_YUV / Display_RGB / NDI_RGB) × 감마모드. SceneCapture가 카메라의 노출·컬러그레이딩·필름커브·비네트를 미러링하고, 프로파일 변경 시 렌더타깃을 자동 재생성(활성 채널 정지→재생성→재시작). 포탈 모드는 전 카메라 롤 +90°로 세로 쇼츠 출력.',
-        insight: '방송 출력은 "하나 만들어 여러 곳에 보내기"가 아니라 "채널마다 다른 규격으로 인코딩하기"다. 채널을 독립 프로파일로 분리하면 SDI·모니터·쇼츠를 동시에, 각자의 정확한 규격으로 뽑을 수 있다.',
+        insight: '방송 출력은 "하나 만들어 여러 곳에 보내기"가 아니라 "채널마다 다른 규격으로 인코딩하기"다. 채널을 독립 프로파일로 분리하면 SDI·모니터·NDI를 동시에, 각자의 정확한 규격으로 뽑을 수 있다. 세로 쇼츠는 모든 카메라를 함께 돌리는 방식이라 가로 방송과 동시에 내보내지는 않는다.',
         arch: null
     },
     // ══════════════════════════════════════
@@ -1593,7 +1613,7 @@ BeginPlay 가중치 랜덤 · PCG 스캐터 · OSC 실시간 교체`
         tag: 'Pipeline',
         title: '3-체인 에셋 아키텍처 — 재사용은 최대로, 얽힘은 제로로',
         problem: '텍스처→머티리얼→메시로 이어지는 에셋 체인을 자유롭게 공유하게 두면, 배경 에셋이 캐릭터 텍스처를 참조하는 식의 순환·교차 참조가 생겨 유지보수가 지옥이 된다.',
-        solution: '3가지 공유 패턴을 명시적으로 설계 — Independent(1:1:1 전용 소유), Share(하나의 MI를 여러 메시가 참조하는 1:N), Mixed(둘의 혼재). `Share##`를 에셋 타입별 네임스페이스로 스코핑(텍스처 Share01 ≠ 머티리얼 Share01)하고, 공유 범위를 에셋 경계(캐릭터/프롭/배경) 안으로 가둬 교차 참조를 원천 차단. drawio 다이어그램으로 각 패턴의 토폴로지를 시각화.',
+        solution: '3가지 공유 패턴을 명시적으로 설계 — Independent(1:1:1 전용 소유), Share(하나의 MI를 여러 메시가 참조하는 1:N), Mixed(둘의 혼재). `Share##`를 에셋 타입별 네임스페이스로 스코핑(텍스처 Share01 ≠ 머티리얼 Share01)하고, 공유 범위를 에셋 경계(캐릭터/프롭/배경) 안으로 가둬 교차 참조를 원천 차단. drawio 다이어그램으로 각 패턴의 토폴로지를 시각화. 이 체인 규칙과 다이어그램은 팀 동료가 작성한 에셋 제작 규약이고, 나는 이후 규약 문서를 실제 운영에 맞게 고치고 이름 검사 도구를 맞추는 일을 했다.',
         insight: '재사용과 결합도는 상충한다. 공유를 금지하면 중복이, 방치하면 스파게티가 생긴다. 답은 "공유하되 경계를 넘지 않는" 네임스페이스 규칙 — `Share##`가 관계를 선언하되 에셋 경계를 벗어나지 못하게 하는 것이다.',
         arch: `3-Chain Patterns (BG/CH/Prop)
 ├── Independent (1:1:1)
@@ -1610,8 +1630,8 @@ Share## = 에셋 타입별 네임스페이스 (경계 밖 참조 금지)`
         tag: 'DevOps',
         title: '파일시스템이 곧 데이터베이스 — DB가 죽어도 이력은 산다',
         problem: '에셋 버전·리테이크 이력을 메타데이터 DB에 의존하면, DB가 손상되거나 마이그레이션 실패 시 프로젝트 전체의 작업 이력이 날아간다.',
-        solution: '디렉토리 구조 자체를 권위 있는 진실로 삼는 설계 — `Revision/vXXX/`에 모든 제출 시도를, `Publish/vXXX/`에 승인 버전만(불변·가산). DCC 파일명에는 버전 토큰을 넣지 않고 디렉토리 카운터가 계보를 관리. 리깅만 예외로 UE `Rig/v00x/`가 퍼블리시 버전을 추종(스켈레탈 에셋은 버전 바인딩이 필요하므로).',
-        insight: '메타데이터는 유실되지만 파일시스템은 남는다. 버전·승인·리테이크를 디렉토리 구조로 인코딩하면, DB 없이도 이력이 복구되고 구조 자체가 "언제 무엇이 승인됐는지"를 스스로 설명한다.',
+        solution: '디렉토리 구조 자체를 권위 있는 진실로 삼는 설계 — `Revision/vXXX/`에 검사를 통과한 제출을 모두, `Publish/vXXX/`에 승인 버전만(불변·가산). DCC 파일명에는 버전 토큰을 넣지 않고 디렉토리 카운터가 계보를 관리. 리깅만 예외로 UE `Rig/v00x/`가 퍼블리시 버전을 추종(스켈레탈 에셋은 버전 바인딩이 필요하므로).',
+        insight: '메타데이터는 유실되지만 파일시스템은 남는다. 버전·승인·리테이크를 디렉토리 구조로 인코딩하면, DB 없이도 제출과 승인 버전의 이력이 남는다. 다만 폴더만 보고 완료로 올리면 컨펌을 건너뛰는 일이 생겨, 지금 진행 중인 작업의 완료는 사람의 컨펌 승인으로만 정한다.',
         arch: `Asset/Category/Name/Variation/Discipline/
 ├── Revision/
 │     ├── v001  (첫 제출)
@@ -1628,7 +1648,7 @@ DCC 파일명: 버전 토큰 없음 (디렉토리가 계보 관리)
         tag: 'Pipeline',
         title: '9-state 태스크 머신 — 퀄리티와 일정의 결재권을 분리하다',
         problem: '작업 승인 워크플로우에서 일정 압박이 퀄리티 게이팅을 무너뜨리는 일이 반복됐다. PM이 "일단 통과"를 강제하면 검수가 형식화된다.',
-        solution: '9개 상태(Assign→WIP→Pending→Confirm→Final, +Retake/OnHold/Postpone/Cancel) 머신을 설계하고, 퀄리티 컨펌(디렉터)과 일정 컨펌(PD)의 결재권을 구조적으로 분리 — PM은 Final을 강제할 수 없고 리뷰어 연결만 한다. 상류→하류 Lock/Unlock 게이팅으로 재작업 폭포를 방지, 리테이크 이력(횟수·주체·사유)을 정량 KPI로 축적. 승인/반려는 태스크별 자동생성 Confirm 공간에서만 유효.',
+        solution: '팀 작업 규정에 9개 상태(Assign→WIP→Pending→Confirm→Final, +Retake/OnHold/Postpone/Cancel)와 결재권 분리를 정했다. 퀄리티 컨펌은 디렉터, 일정 컨펌은 PD가 맡고 PM은 Final을 강제할 수 없다. 앞 공정이 다음 공정을 열어 주는 규칙과 리테이크 이력(횟수·주체·사유)을 남기는 규칙도 담았다. 나는 에셋 목록의 상태를 이 규정에 맞추고, 완료는 컨펌 승인으로만 되게 했다. 제작관리 웹의 상태 전이는 팀원이 만들었고, 지금은 상태 이름과 컨펌 단계를 현장에 맞게 바꿔 쓴다.',
         insight: '"공간에 없는 결정은 인정되지 않는다" — 문화가 아니라 시스템으로 권한을 강제해야 일정 압박이 퀄리티를 침범하지 못한다. 상태 머신과 결재권 분리가 그 강제 장치다.',
         arch: `Assign → WIP → Pending(검증) → Confirm → Final
                           ↑            │
@@ -1648,7 +1668,7 @@ Lock/Unlock: 상류가 하류를 열어줌 (재작업 폭포 차단)`
         tag: 'DevOps',
         title: 'StudioSetup — 10단계 역할 라우팅 + 재개형 빌드 오케스트레이션',
         problem: '엔진 개발자·캐릭터·레벨·뷰어 4개 역할이 각자 다른 도구·저장소·빌드 절차를 필요로 하는데, 신규 인원이 환경을 세팅하다 중간에 실패하면 처음부터 다시 해야 했다.',
-        solution: '00~10 단계 파이프라인을 역할별로 라우팅 — winget으로 사전 도구 자동 설치, 레지스트리 엔진 연결, 역할 전환 시 .svn↔.git 자동 정리. 엔진 빌드는 3-phase(Setup→GenerateProjectFiles→Build) 체크포인트로 중단 지점부터 재개(1~3시간 빌드를 처음부터 다시 안 함). 실패 시 `<FAILED step=01 idx=2 total=8>` 마커를 파싱해 "관리자 권한으로 재실행" 같은 다음 행동을 UI에 주입.',
+        solution: '00~10 단계 파이프라인을 역할별로 라우팅 — winget으로 사전 도구 자동 설치, 레지스트리 엔진 연결. 다른 역할로 받은 폴더가 남아 있으면 자동으로 지우지 않고 멈춘 뒤 무엇을 정리할지 안내. 엔진 빌드는 3-phase(Setup→GenerateProjectFiles→Build) 체크포인트로 중단 지점부터 재개(1~3시간 빌드를 처음부터 다시 안 함). 실패 시 `<FAILED step=01 idx=2 total=8>` 마커를 파싱해 "관리자 권한으로 재실행" 같은 다음 행동을 UI에 주입.',
         insight: '긴 셋업의 스트레스는 "어디서 실패했고 뭘 해야 하는지 모름"에서 온다. 체크포인트로 재개 가능하게 하고, 실패마다 다음 행동을 명시하면, 셋업이 도박이 아니라 절차가 된다.',
         arch: `Developer : 00→01→02→03→04→05→06→09 (Git+Build)
 Artist    : 00a→10→05→06s (SVN+Prebuilt)
@@ -1676,14 +1696,14 @@ Fail  : <FAILED step=… idx=…> 파싱 → 다음행동 주입`
         tag: 'Pipeline',
         title: '자가 유지되는 지식 하네스 — 피드백이 규칙이 되고 문서가 스스로 갱신되는',
         problem: 'AI로 대규모 코드베이스를 개발하면, 같은 교정을 반복해서 알려줘야 하고 185개 문서·수백 개 클래스의 인덱스는 금세 낡는다. 지식이 사람 머릿속에만 있으면 확장되지 않는다.',
-        solution: '피드백을 신뢰도로 축적하는 루프 — 사용자 교정/확인을 카테고리별(엔진/렌더링/파이프라인/워크플로) 엔트리로 쌓고, 1/5→5/5로 신뢰도가 오르면 CLAUDE.md 규칙으로 자동 승격. 동시에 185개 문서를 자동 인덱싱하고 소스 스캔으로 클래스 목록 문서를 자동 생성해, 지식 베이스가 코드와 함께 스스로 갱신되게 구성.',
-        insight: 'AI 개발의 진짜 자산은 생성된 코드가 아니라 "축적되는 규칙과 최신 상태의 지식 베이스"다. 피드백이 자동으로 규칙이 되고 문서가 스스로 갱신되면, 하네스가 쓸수록 똑똑해진다.',
+        solution: '피드백을 신뢰도로 축적하는 루프 — 사용자 교정/확인을 카테고리별(엔진/렌더링/파이프라인/워크플로) 엔트리로 쌓고, 1/5→5/5로 신뢰도가 오르면 사람이 확인한 뒤 CLAUDE.md 규칙으로 승격. 동시에 당시 185개 문서의 색인과 클래스 목록 문서를 스크립트로 만들었다. 색인은 작업 마무리 절차에서 다시 만들고, 클래스 목록은 클래스가 바뀌면 스크립트를 다시 돌려 갱신한다. 한 번 고쳐 준 내용은 기록으로 남아 다음 작업에 쓰이고, 규칙으로 올리는 것은 사람이 정한다.',
+        insight: 'AI 개발의 진짜 자산은 생성된 코드가 아니라 "축적되는 규칙과 최신 상태의 지식 베이스"다. 피드백이 확인을 거쳐 규칙이 되고 문서를 스크립트로 다시 만들 수 있으면, 하네스가 쓸수록 나아진다.',
         arch: `Feedback Loop
 사용자 교정/확인 → 카테고리 엔트리(신뢰도 1/5)
    → 반복 확인 → 3/5 (검증자 명단) → 5/5
-   → CLAUDE.md 규칙 자동 승격
+   → 사람 확인 → CLAUDE.md 규칙 승격
 Living Docs
-├── 185 문서 자동 인덱싱
+├── 문서 색인 자동 생성 (당시 185개)
 └── 소스 스캔 → 클래스 목록 문서 자동 생성
 결과: 코드와 함께 스스로 갱신되는 지식 베이스`
     },
@@ -1693,7 +1713,7 @@ Living Docs
         tag: 'Tool',
         title: '"액션 리스트" 시트 엔진 — 해결되면 스스로 사라지는 검증 현황',
         problem: '팀 에셋 검증 위반을 스프레드시트로 관리하면, 해결된 항목이 계속 쌓여 "지금 봐야 할 게 뭔지"가 묻힌다. 사람이 수동으로 지우면 또 실수한다.',
-        solution: 'Apps Script 멀티파일 웹앱(코어 웹훅·카탈로그·태스크·공통 헬퍼)을 clasp로 GitHub Actions 자동 배포. 검증 소스가 현재 위반 목록을 POST하면 방(카테고리)별 스프레드시트를 자동 생성/갱신하고, 해결된 항목은 다음 동기화 때 행에서 자동 소멸(액션 리스트 패러다임). 헤더 고정·방별 라우팅·익명 POST 지원.',
+        solution: 'Apps Script 멀티파일 웹앱(코어 웹훅·카탈로그·태스크·공통 헬퍼)을 clasp로 GitHub Actions 자동 배포했다. 검증 소스가 현재 위반 목록을 POST하면 방(카테고리)별 스프레드시트를 자동 생성/갱신하고, 해결된 항목은 다음 동기화 때 행에서 자동 소멸하게 했다(액션 리스트 패러다임). 헤더 고정·방별 라우팅·익명 POST도 지원했다. 이후 채팅 알림과 작업 데이터베이스가 같은 역할을 하게 되어 시트는 폐기했다.',
         insight: '현황판은 "쌓이는 로그"가 아니라 "지금 할 일 목록"이어야 한다. 해결된 항목이 스스로 사라지게 만들면, 시트를 여는 순간 남은 위반만 보인다 — 관리 비용이 0으로 수렴한다.',
         arch: null
     },
@@ -1704,17 +1724,17 @@ Living Docs
         tag: 'Tool',
         title: 'DCC 전 툴을 잇는 커스텀 플러그인 — MotionBuilder·Substance·Maya·Unreal',
         problem: '모캡·서페이싱·모델링·엔진이 각각 다른 DCC 툴을 쓰는데, 툴 사이 데이터가 수작업으로 오가면 실수와 병목이 생긴다. 상용 플러그인은 스튜디오 고유 SOP에 맞지 않는다.',
-        solution: '각 DCC 툴에 맞는 커스텀 플러그인을 직접 제작해 파이프라인을 관통시켰다 — MotionBuilder Python 플러그인(리타겟 세션 자동화: fbx import → characterize → retarget → plot → export), Substance Painter 플러그인(엔진 톤매퍼와 매칭되는 리니어 뷰포트 프리뷰 + 채널 자동 익스포트), Maya 툴(네이밍·유닛·피벗 SOP 검증 + 배치 익스포트), Unreal Python(캐릭터 배치 리임포트 + LiveLink 본 트랜스폼 진단 리스너). 각 플러그인이 스튜디오 SOP를 코드로 강제한다.',
+        solution: '각 DCC 툴에 맞는 커스텀 플러그인을 직접 제작해 파이프라인을 관통시켰다 — MotionBuilder Python 플러그인(리타겟 세션 자동화: 장치 연결 → characterize → fbx import → retarget → 발 각도 조정), Substance Painter 플러그인(엔진 톤매퍼와 매칭되는 리니어 뷰포트 프리뷰 + 얼굴 그림자 마스크 익스포트), Maya 툴(네이밍·유닛·피벗 SOP 검증 + 배치 익스포트), Unreal Python 캐릭터 배치 리임포트와 LiveLink 본 트랜스폼 진단 리스너(둘 다 한동안 쓰고 지금은 정리함). 각 플러그인이 스튜디오 SOP를 코드로 강제한다.',
         insight: '파이프라인 TD의 핵심은 "아티스트가 규칙을 외우지 않아도 되게" 만드는 것이다. 각 DCC 툴 안에 플러그인을 심어 SOP를 자동 검증·자동 변환하면, 툴 경계를 넘는 데이터가 사람 손을 거치지 않는다 — 그게 플러그인을 사서 쓰지 않고 직접 만드는 이유다.',
         arch: `Cross-Tool Plugin Layer (직접 제작)
 ├── MotionBuilder (Python)
-│     리타겟 세션: import → characterize → retarget → plot
+│     리타겟 세션: 장치 연결 → characterize → fbx import → retarget
 ├── Substance Painter (Plugin)
-│     엔진 톤매퍼 매칭 리니어 프리뷰 + 채널 자동 익스포트
+│     엔진 톤매퍼 매칭 리니어 프리뷰 + 얼굴 그림자 마스크 익스포트
 ├── Maya (Tool)
 │     네이밍·유닛·피벗 SOP 검증 + 배치 익스포트
 └── Unreal (Python)
-      캐릭터 배치 리임포트 + LiveLink 본 진단 리스너
+      캐릭터 배치 리임포트 + LiveLink 본 진단 리스너 (한동안 사용, 지금은 정리)
             │
       모든 플러그인이 SOP를 코드로 강제 → 툴 경계 무손실`
     },
@@ -1798,7 +1818,7 @@ preset.json (schemaVersion 3)
         tag: 'DevOps',
         title: '알림 피로도 재설계 — 제외목록 대신 상태를 축으로',
         problem: '무인 검증 알림이 매일 같은 목록을 재탕했다. 한쪽은 아직 시작조차 안 한 공정을 "디렉토리 없음" 위반으로 매일 울렸고(16건 + 리마인더 15행), 다른 한쪽은 이미 폐기·보류된 작업의 위반이 매일 미해결 목록에 다시 올라왔다. 알림이 많아지면 사람들은 전부를 무시하기 시작한다 — 진짜 위반까지 같이 묻힌다.',
-        solution: '알림 쪽에 제외목록을 두는 대신 두 축을 바로잡았다. ① 특정 공정은 애초에 제작 단계의 산출물이 아니라 후속 작업이 시작될 때 비로소 생기는 일이므로, 비어 있는 것이 정상 상태다 — 필수에서 선택으로 내리고 작업 자동 생성에서 제외해 "위반"이 아니라 "아직 배정되지 않은 일"로 다뤘다. 알림원이 스캐너와 리마인더 둘이라 양쪽 미러를 함께 껐고, 세 미러(파이썬·PHP·워크플로 JSON)를 한 테스트가 같이 검증해 한쪽만 바뀌면 실패하게 했다. ② 보류·폐기 작업의 위반은 작업 상태를 그대로 축으로 삼아 일일 알림·에스컬레이션에서 빼고 주 1회 결산에만 상세를 싣는다. 판정 단위가 에셋×변형이라 위반 메시지 머리의 변형 경로를 떼어 작업목록과 대조하고, 실재하는 변형일 때만 강등한다(오탐으로 알림이 꺼지지 않게). 조회가 실패하면 전건 활성으로 폴백해 알림이 조용히 죽지 않는다.',
+        solution: '알림 쪽에 제외목록을 두는 대신 두 축을 바로잡았다. ① 특정 공정은 애초에 제작 단계의 산출물이 아니라 후속 작업이 시작될 때 비로소 생기는 일이므로, 비어 있는 것이 정상 상태다 — 필수에서 선택으로 내리고 작업 자동 생성에서 제외해 "위반"이 아니라 "아직 배정되지 않은 일"로 다뤘다. 알림원이 스캐너와 리마인더 둘이라 양쪽 미러를 함께 껐고, 세 미러(파이썬·PHP·워크플로 JSON)를 한 테스트가 같이 검증해 한쪽만 바뀌면 실패하게 했다. ② 보류·폐기 작업의 위반은 작업 상태를 그대로 축으로 삼아 일일 알림·에스컬레이션에서 빼고 주 1회 결산에만 상세를 싣는다. 판정 단위가 에셋×변형이라 위반 메시지 머리의 변형 경로를 떼어 작업목록과 대조하고, 실재하는 변형일 때만 강등한다(오탐으로 알림이 꺼지지 않게). 조회가 실패하면 전건 활성으로 폴백해 알림이 조용히 죽지 않는다. 이후 작업목록을 새 데이터베이스로 옮겼는데 이 조회는 아직 옛 목록을 읽어, 새로 보류한 작업까지 반영하도록 조회 경로를 바꾸는 일이 남아 있다.',
         insight: '알림을 줄이려고 알림 쪽에 예외 목록을 만들면 진실이 두 개가 된다. 줄여야 할 것은 알림이 아니라 "위반의 정의"다 — 공정이 언제 생기는 일인지, 그 작업이 지금 살아 있는지를 원래 상태값으로 판정하면 예외 목록 없이도 조용해지고, 상태를 되돌리면 경과일이 끊기지 않고 그대로 이어진다.',
         arch: `Before — 알림 축이 없음
 NAS scan ─┐
@@ -1829,7 +1849,7 @@ After — 상태가 곧 축
         tag: 'DevOps',
         title: '가입 한 번이 전원을 잠그지 않게',
         problem: '계정 등록 중 파일을 잘못 읽으면 팀 전원의 접속이 끊길 수 있었다.',
-        solution: '이상하면 쓰지 않고, 백업과 검사를 거친 뒤 한 번에 교체한다.',
+        solution: '쓰기 전에 기존 계정과 권한이 모두 남았는지 비교하고, 하나라도 없으면 멈춘다.',
         image: 'card-safe-write'
     },
     // ══════════════════════════════════════
@@ -1850,7 +1870,7 @@ After — 상태가 곧 축
         tag: 'Pipeline',
         title: '검증을 통과한 렌더만 검토한다',
         problem: '반쯤 쓰이거나 프레임이 빠진 영상이 그대로 검토자에게 갔다.',
-        solution: '원본과 대조하는 검증 단계를 넣고, 장비 문제는 실패로 찍지 않게 했다.',
+        solution: '팀이 함께 만든 렌더 프로그램에서 검증 규칙과 자동 업데이트를 맡았다.',
         image: 'card-render-verify'
     },
     {
@@ -1868,7 +1888,7 @@ After — 상태가 곧 축
         tag: 'Pipeline',
         title: '아티스트도 안전하게 쓰는 AI 도구',
         problem: '아티스트의 요청에 AI가 코드까지 고칠 수 있었다.',
-        solution: '역할에 따라 문서만 고치게 막고, 문제 신고 창구를 하나로 모았다.',
+        solution: '아티스트의 AI는 문서만 고친다. 코드 문제는 근거를 붙여 개발자에게 넘긴다.',
         image: 'card-role-harness'
     },
     {
@@ -1877,11 +1897,11 @@ After — 상태가 곧 축
         tag: 'Pipeline',
         title: '못 끝낸 작업은 폐기 말고 인계 — 저장소가 정본인 Handoff 체계',
         problem: 'AI 세션 단위로 일하다 보니, 일정에 밀려 멈춘 작업의 맥락이 세션 메모리와 사람 머릿속에만 남았다. 다른 사람이 이어받으면 이미 버린 대안을 다시 시도하고 같은 버그를 다시 밟았다. 결국 반쯤 된 작업은 폐기되곤 했다.',
-        solution: '작업 폴더 README 첫 줄의 마커(작업명·상태·갱신일·담당·책임자)로 인계 문서를 규약화했다. 정본은 메모리가 아니라 저장소다. 인계 명령은 템플릿으로 문서를 만들어 "<폴더> 문서 보고 이어서" 한마디로 재개되게 하고, 템플릿의 최우선 칸은 "고민 기록"(시도·판단 근거·버린 대안·막힌 점 — 지우지 않고 쌓는다)이다. 할 일 명령은 스캐너로 열린 인계 문서의 다음 작업·미완 체크리스트를 모아 고르게 하고, 고민 기록이 없으면 경고한다. 세션 시작 훅은 진행 중 인계 목록을 주입하고, 프롬프트 훅은 중단 신호("시간상", "여기까지 하자")와 재개 신호를 감지해 절차로 잇는다. 상태값과 겹치는 단어는 작업 맥락과 묶일 때만 반응하게 해 오탐을 줄였다. 단계마다 문서와 커밋을 남기고, 최초 작성자·마지막 인수자는 git 이력에서 자동 표기한다. 첫 적용 대상이던 렌더 리뷰 작업은 실제로 화면 파트를 팀원이 이 문서로 이어받아 진행했다.',
+        solution: '작업 폴더 README 첫 줄의 마커(작업명·상태·갱신일·책임자)로 인계 문서를 규약화했다. 정본은 메모리가 아니라 저장소다. 인계 명령은 템플릿으로 문서를 만들어 "<폴더> 문서 보고 이어서" 한마디로 재개되게 하고, 템플릿의 최우선 칸은 "고민 기록"(시도·판단 근거·버린 대안·막힌 점 — 지우지 않고 쌓는다)이다. 할 일 명령은 스캐너로 열린 인계 문서의 다음 작업·미완 체크리스트를 모아 고르게 하고, 고민 기록이 없으면 경고한다. 세션 시작 훅은 진행 중 인계 목록을 주입하고, 프롬프트 훅은 중단 신호("시간상", "여기까지 하자")와 재개 신호를 감지해 절차로 잇는다. 상태값과 겹치는 단어는 작업 맥락과 묶일 때만 반응하게 해 오탐을 줄였다. 단계마다 문서와 커밋을 남기고, 최초 작성자·마지막 인수자는 git 이력에서 자동 표기한다. 첫 적용 대상이던 렌더 리뷰 작업은 실제로 화면 파트를 팀원이 이 문서로 이어받아 진행했다.',
         insight: '인계 문서에서 가장 값진 건 현황이 아니라 고민의 흔적이다. "무엇을 했다"는 코드가 말해주지만 "왜 저건 안 했는가"는 기록하지 않으면 사라지고, 다음 사람이 그 비용을 다시 낸다.',
         arch: `Handoff (정본 = 저장소)
 작업 폴더 README 1행 마커
-  <!-- HANDOFF: 작업 | status | updated | owner | lead -->
+  <!-- HANDOFF: 작업 | status | updated | lead -->
   ## 고민 기록  ← 최우선 · 지우지 않고 누적
 
 /handoff  템플릿 생성 · 갱신 → "<폴더> 문서 보고 이어서"
@@ -1896,18 +1916,18 @@ UserPromptSubmit   중단 신호 → /handoff · 재개 신호 → 문서 → fe
         id: 'canonical-db-cutover',
         domains: ['pipeline'],
         tag: 'Pipeline',
-        title: '운영을 멈추지 않고 데이터베이스 이전',
-        problem: '매일 쓰는 데이터라 멈출 수 없었고, 목록을 읽는 데 5.4초가 걸렸다.',
-        solution: '복제, 읽기, 쓰기 순서로 나눠 옮겼다. 읽기는 0.7초가 됐다.',
+        title: '쓰고 있는 데이터를 단계별로 이전',
+        problem: '화면, 폼, 정기 작업이 옮기는 중에도 계속 데이터를 썼다.',
+        solution: '복제, 읽기, 쓰기 순서로 스위치를 나눴다. 변경 순서를 지키고, 옛 값이 새 값을 덮지 못하게 막았다.',
         image: 'card-db-cutover'
     },
     {
         id: 'blueprint-to-cpp-translator',
         domains: ['engine', 'pipeline'],
         tag: 'Tool',
-        title: '노드 2만 개짜리 블루프린트를 C++로 — 번역기와 값 기록 대조',
-        problem: '상용 하늘·날씨 플러그인의 본체는 블루프린트 두 개였다. 함수·매크로·이벤트 그래프의 노드가 합쳐서 약 21,000개라 구조를 고치거나 C++에서 제어하기 어려웠다. 손으로 옮기면 실수가 나고, 화면만 봐서는 어디가 달라졌는지 알 수 없었다.',
-        solution: '그래프를 텍스트로 덤프해 C++ 초안을 만드는 번역기를 만들고, 변수 → 컴포넌트 → 함수 → 이벤트 순서로 묶음을 나눠 옮겼다. 묶음마다 이전 전후의 컴포넌트·머티리얼 값을 최대 28가지 조합으로 기록해 값 단위로 대조했다. 변수 1,514개와 두 본체의 함수를 C++ 부모 클래스로 내리고, 블루프린트는 에셋 참조와 기본값을 가진 얇은 자식으로 남겨 기존 레벨이 그대로 열리게 했다. 이름이 바뀐 변수 897개는 별칭으로 등록해 옛 시퀀스 트랙을 살렸다.',
+        title: '노드 2만 개를 C++로 옮긴 번역기',
+        problem: '손으로 옮기면 어디가 틀렸는지 알 수 없었다.',
+        solution: 'C++ 초안을 만드는 번역기와 이전 전후 값을 대조하는 도구를 함께 만들었다. 번역기가 빠뜨린 부분도 이 대조로 찾았다.',
         insight: '"차이 0"은 기록이 지나간 경로에서만 참이다. 틱이 꺼진 액터는 기록 구간에 틱으로 바뀌는 값이 없어 통과했고, 에디터에서만 빠진 날씨 갱신은 이전을 마친 뒤 아티스트의 제보를 따라가다 찾았다. 검증 도구를 만들 때는 무엇을 비교하는지만큼 무엇을 비교하지 못하는지를 적어 둬야 한다.',
         arch: `Blueprint 그래프 덤프 (텍스트)
    ↓ 번역기: 노드 → C++ 초안 · 못 옮기면 TODO 로 남김
@@ -1919,7 +1939,8 @@ C++ 부모 클래스   변수 · 함수 · 이벤트
   이전 전 기록 (최대 28종) → 이전 → 다시 기록 → 값 단위 대조
   구성 19종 · 틱 9종
 
-호환  이름 바뀐 변수 → 리다이렉트 + 시퀀스 별칭 897개`
+호환  이름 바뀐 변수 → 리다이렉트 + 시퀀스 별칭 897개`,
+        image: 'card-bp-translator'
     },
     {
         id: 'chat-calendar-bot',
@@ -1939,15 +1960,15 @@ C++ 부모 클래스   변수 · 함수 · 이벤트
         id: 'docs-link-graph',
         domains: ['pipeline'],
         tag: 'Pipeline',
-        title: '문서 281개를 하나의 그래프로 — 끊긴 참조 0 유지 장치',
+        title: '문서 281개를 하나의 그래프로 — 끊긴 참조를 찾아 알리는 장치',
         problem: '저장소 3개의 문서가 서로를 가리키는데, 폴더를 옮길 때마다 조용히 끊겼다. 링크 검사는 "이상 없음"이었지만 문서 대부분이 링크가 아닌 코드 표기 경로로 서로를 가리켜 검사에서 빠져 있었다.',
-        solution: '세 저장소를 한 그래프로 읽는 검사기를 만들어 끊긴 참조·모호한 경로·고아 문서를 약 1초에 찾는다. 문서를 편집한 직후 알려 주는 훅과 테스트를 붙여 끊김 37건과 고아 문서를 0으로 만들었다.',
+        solution: '세 저장소를 한 그래프로 읽는 검사기를 만들어 끊긴 참조·모호한 경로·고아 문서를 약 1초에 찾는다. 당시 끊김 37건과 고아 문서를 0으로 만들고, 문서를 편집한 직후 알려 주는 훅과 테스트를 붙였다. 이후 다시 생긴 끊김도 색인을 만들 때마다 숫자로 드러난다.',
         insight: '"검사 통과"는 검사한 범위만 말해 준다. AI가 문서를 읽고 일하는 환경에서 끊긴 경로는 불편이 아니라 잘못된 작업의 원인이 된다.',
         arch: `저장소 3개 문서 ──► 하나의 링크 그래프 (약 1초)
   마크다운 링크 + 코드 표기 경로 + 위키 링크
       ├ 끊긴 참조   37 → 0
       ├ 모호한 경로  1 → 0
       └ 고아 문서   → 0
-편집 직후 훅 알림 · 테스트로 유지`
+편집 직후 훅 알림 · 테스트로 점검 (숫자는 정리 당시 기준)`
     },
 ];

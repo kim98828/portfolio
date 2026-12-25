@@ -5,7 +5,7 @@ export const codeData = {
     ue5: {
         label: 'UE5 Project Architecture',
         lang: 'Workflow',
-        desc: 'UE5.3~5.5 기반 버추얼 프로덕션 + 실시간 방송 플랫폼 개발. 엔진 소스 수정 포함',
+        desc: 'UE5.3~5.8 기반 버추얼 프로덕션 + 실시간 방송 플랫폼 개발. 엔진 소스 수정 포함',
         code: `<span class="code-comment">// 버추얼 프로덕션 (UE 5.5)</span>
 Engine Source Mod → Custom Toon Shading Model
                  → SDF Face Shadow Pipeline
@@ -104,7 +104,7 @@ Texture Compression (ASTC / ETC2)`
     dx12: {
         label: 'DNABLE — Custom Render Pipeline',
         lang: 'Workflow',
-        desc: 'UE5 엔진 소스 수정을 통한 커스텀 렌더 파이프라인. Shading Model 추가 + Tonemapper 교체',
+        desc: '초기 구성 — UE5 엔진 소스 수정을 통한 커스텀 렌더 파이프라인. Shading Model 추가 + Tonemapper 교체. 이후 툰은 Substrate 방식으로, 톤매퍼는 GT7 방식으로 바꿨다',
         code: `<span class="code-comment">// Engine Source Modification Pipeline</span>
 
 ShadingCommon.ush  → SHADINGMODELID_TOON 추가
@@ -164,7 +164,7 @@ SceneCapture → RenderTarget (1920x1080)
     mobu: {
         label: 'DNABLE — MotionBuilder Retarget',
         lang: 'Workflow',
-        desc: 'MotionBuilder에서 VICON 모캡 데이터를 VRM 캐릭터에 리타겟팅하는 파이프라인',
+        desc: 'MotionBuilder에서 VICON 모캡 데이터를 캐릭터 리그에 실시간으로 리타겟하고 LiveLink로 언리얼에 보내는 파이프라인',
         code: `<span class="code-comment">// MotionBuilder Retarget Pipeline</span>
 
 [VICON Optical Markers]
@@ -275,6 +275,36 @@ UE5 C++ Boilerplate 생성
 Python Tool 자동화 스크립트
 Web Frontend/Backend 풀스택`
     },
+    mcp: {
+        label: 'DNABLE — MCP Toolset',
+        lang: 'Workflow',
+        desc: '회사 재질 규칙을 아는 AI 툴 6종. 만들고, 검사하고, 값을 다시 읽어 확인한다',
+        code: `<span class="code-comment">// 노드 조작이 아니라 규칙 단위의 툴</span>
+AI 클라이언트 → MCP 서버(엔진 기본) → 재질 툴셋(직접 제작)
+
+<span class="code-key">읽기</span>  마스터 목록 · 파라미터 조회 · 규칙 검사(단일 / 폴더)
+<span class="code-key">쓰기</span>  인스턴스 생성 · 파라미터 일괄 설정
+
+<span class="code-comment">// 검사 7종</span>
+에러 3 · 경고 3 · 정보 1
+
+<span class="code-comment">// 엔진 함수가 값을 넣고도 실패로 보고</span>
+값 설정 → 다시 읽기 → 같으면 성공`
+    },
+    aiguard: {
+        label: 'DNABLE — AI Guardrails',
+        lang: 'Workflow',
+        desc: 'AI의 실수를 줄이는 훅과, 그 훅이 정말 동작하는지 보는 테스트',
+        code: `<span class="code-comment">// AI 편집 → 훅 검사 → 차단 또는 통과</span>
+엔진 수정 표시 없음   → 차단
+커밋 형식 다름        → 차단
+아티스트의 코드 수정  → 차단 (문서만 허용)
+
+<span class="code-comment">// 훅은 고장 나도 조용히 통과한다</span>
+막아야 할 입력   → 막히는지 확인
+통과할 입력      → 통과하는지 확인
+등록 여부 · 시간 제한 · 문법도 함께 확인`
+    },
     comfyui: {
         label: 'DNABLE — AI Image Pipeline',
         lang: 'Workflow',
@@ -354,7 +384,7 @@ SVN post-commit → 경로 룰 검사
 요청 접수 → 즉시 씨딩+배정 알림 (&lt;1분, 크론 대기 제거)
 작업목록 → 팀 보드 자동 등록 · 상태 push
 팀 보드  → 작업일자 pull 회수 (양방향)
-미러 그룹 훅: 이중 구현(n8n ↔ Python) 한쪽만 수정 시 커밋 차단
+이중 구현(n8n ↔ Python)은 한쪽만 고치면 훅이 알려 주게 했고, 이후 Python 한 벌로 합쳤다
 전 연산 멱등 — 재실행 · 중복 등록 안전`
     },
     reconcile: {
@@ -476,7 +506,7 @@ UE5 Package Build
     git: {
         label: 'DNABLE — Git Branch Strategy',
         lang: 'Workflow',
-        desc: 'UE5 대규모 프로젝트 Git 브랜치 전략. Git LFS + 브랜치 정책',
+        desc: 'UE5 대규모 프로젝트 Git 브랜치 전략. 소스는 Git, 대용량 에셋은 SVN으로 분리 + 브랜치 정책',
         code: `<span class="code-comment">// Git Branch Strategy (UE5 Project)</span>
 
 main ──────────────────────────────→
@@ -501,7 +531,7 @@ main ─────────────────────────
     svn: {
         label: 'DNABLE — Perforce/SVN Asset Pipeline',
         lang: 'Workflow',
-        desc: 'UE5 바이너리 에셋 관리를 위한 SVN/Perforce 병행 운용',
+        desc: 'UE5 바이너리 에셋은 SVN, 소스 코드는 Git으로 나눠 관리하는 병행 운용',
         code: `<span class="code-comment">// Asset Version Control Strategy</span>
 
 [Git] ← Source Code (.cpp, .h, .cs)
@@ -550,7 +580,7 @@ steamcmd +login +run_app_build
     hlsl: {
         label: 'DNABLE — Custom Toon Shader',
         lang: 'HLSL',
-        desc: 'Anisotropy 값으로 NPR(셀 셰이딩)과 PBR(물리 기반 렌더링)을 실시간 블렌딩하는 커스텀 BxDF',
+        desc: '초기 프로토타입 — Anisotropy 값으로 NPR(셀 셰이딩)과 PBR(물리 기반 렌더링)을 블렌딩하던 커스텀 BxDF. 지금은 엔진 안의 전용 툰 셰이딩으로 대체했다',
         code: `<span class="code-type">FDirectLighting</span> <span class="code-fn">SelShaderBxDF</span>(<span class="code-type">FGBufferData</span> GBuffer, <span class="code-type">half3</span> N, V, L,
                               <span class="code-type">float</span> Falloff, <span class="code-type">half</span> NoL) {
     <span class="code-type">BxDFContext</span> Context;
@@ -573,7 +603,7 @@ steamcmd +login +run_app_build
     cpp: {
         label: 'DNABLE — DeckLink Multi-Channel Output',
         lang: 'C++',
-        desc: '초기 구성 — DeckLink SDK 직접 연동 4채널 SDI 동시 출력. 채널별 독립 RenderTarget + Genlock 프레임 동기화',
+        desc: '초기 구성 — 언리얼 미디어 출력 기능으로 DeckLink 4채널 SDI 동시 출력. 채널별 독립 RenderTarget. 지금은 4K 송출 화면 하나에 집중하는 구성으로 바꿨다',
         code: `<span class="code-type">void</span> <span class="code-type">UBroadcastOutputManager</span>::<span class="code-fn">InitializeChannels</span>(
     <span class="code-type">int32</span> NumChannels) {
     <span class="code-key">for</span> (<span class="code-type">int32</span> i = <span class="code-num">0</span>; i &lt; NumChannels; ++i) {
@@ -646,7 +676,7 @@ Value = <span class="code-fn">FMath::Clamp</span>(Value, MinLimit, MaxLimit);
     ndi: {
         label: 'DNABLE — NDI Double-Buffer',
         lang: 'C++',
-        desc: 'GPU→CPU 비동기 텍스처 리드백 이중 버퍼. 파이프라인 지연 최소화',
+        desc: '초기에 쓰던 NDI 공식 플러그인의 GPU→CPU 비동기 텍스처 리드백 이중 버퍼 구조. 지금은 언리얼 내장 NDI 출력으로 바꿨다',
         code: `<span class="code-key">class</span> <span class="code-type">MappedTextureASyncSender</span> {
     <span class="code-type">MappedTexture</span> MappedTextures[<span class="code-num">2</span>];  <span class="code-comment">// 이중 버퍼</span>
     <span class="code-type">int32</span> CurrentIndex = <span class="code-num">0</span>;
@@ -785,14 +815,14 @@ setup-viewer     = [00A, 10, 05, 06s]
 <span class="code-comment"># Step 09: Push to GitHub</span>
 <span class="code-comment"># Step 10: Sync Prebuilt from SVN NAS</span>
 
-<span class="code-comment"># release.yml — Tag-triggered Release</span>
+<span class="code-comment"># release.yml — Tag-triggered Release (초기 구성, 이후 테스트 · 버전 · 릴리스를 한 워크플로로 통합)</span>
 <span class="code-key">on:</span> push: tags: [<span class="code-str">'v*'</span>]
   → Create ZIP → GitHub Release → NAS deploy`
     },
     gitflow: {
         label: 'Studio Gitflow Strategy',
         lang: 'Git',
-        desc: '3개 레포에 걸친 Gitflow 브랜치 전략 및 엔진 업스트림 병합 워크플로우',
+        desc: '3개 레포에 걸친 Gitflow 브랜치 전략 및 엔진 업스트림 병합 워크플로우. 예시는 5.5 때의 초기 구성이며, 5.8부터는 원본 이력을 임시로 이어 붙여 3-way로 병합한다',
         code: `<span class="code-comment">// Engine Branch Model</span>
 studio-main ← 안정 빌드 (프리컴파일 배포 대상)
     ↑ merge
@@ -820,7 +850,7 @@ VanillaUnrealEngine (5.5) → vanilla-sync
     ghactions: {
         label: 'GitHub Actions CI/CD',
         lang: 'YAML',
-        desc: 'Tag 기반 릴리스 자동화 및 배포 파이프라인',
+        desc: '초기 구성 — Tag 기반 릴리스 자동화. 지금은 테스트 통과, 버전 올리기, 릴리스 발행을 한 워크플로로 묶었다',
         code: `<span class="code-comment"># StudioSetup release.yml</span>
 <span class="code-key">name:</span> Release
 <span class="code-key">on:</span>
@@ -947,7 +977,7 @@ svn-resolver     → Git 오버레이 충돌 분석 (비수정)
     <span class="code-fn">onKeyDown</span>(ev: <span class="code-type">KeyDownEvent</span>&lt;<span class="code-type">Settings</span>&gt;) {
         <span class="code-key">const</span> { channel, character } = ev.payload.settings;
 
-        <span class="code-comment">// FreeCam 채널 라우팅 → OSC 전송</span>
+        <span class="code-comment">// 초기 구성: 채널에 바로 전송 (지금은 프리뷰에만 걸고 CUT 키로 송출)</span>
         <span class="code-key">this</span>.osc.<span class="code-fn">send</span>(<span class="code-str">\`/studio/channel/\${channel}/source\`</span>, character);
 
         <span class="code-comment">// 팔로우캠: 타겟 캐릭터별 버튼 색상</span>
@@ -966,7 +996,7 @@ svn-resolver     → Git 오버레이 충돌 분석 (비수정)
     tonemap3: {
         label: 'DNABLE — 3-Tonemapper Selector',
         lang: 'HLSL',
-        desc: 'ToneCurveAmount 범위로 Film/GT7 CVM/Khronos PBR Neutral 톤매퍼를 선택. 캐릭터/배경 픽셀별 노출 분리',
+        desc: '초기 구성 — ToneCurveAmount 범위로 Film/GT7 CVM/Khronos PBR Neutral 톤매퍼를 선택. 지금은 전용 설정 항목으로 고르며, 캐릭터/배경 픽셀별 노출 분리는 정리했다',
         code: `<span class="code-comment">// ToneCurveAmount 범위로 톤매퍼 3종 분기</span>
 <span class="code-key">float3</span> <span class="code-fn">ApplyToneCurve</span>(<span class="code-key">float3</span> Color, <span class="code-key">float</span> Amount) {
     <span class="code-key">if</span> (Amount &lt; <span class="code-num">1.0</span>)
@@ -1017,7 +1047,7 @@ svn-resolver     → Git 오버레이 충돌 분석 (비수정)
     channelhijack: {
         label: 'DNABLE — Toon Texture Channel Hijacking',
         lang: 'Workflow / HLSL',
-        desc: '파이프라인 호환을 위해 접미사는 그대로 두고, 셰이더에서 Roughness→림라이트 / Specular→하이라이트로 재해석',
+        desc: '팀에서 쓰던 방식 — 접미사는 그대로 두고, 셰이더에서 Roughness→림라이트 / Specular→하이라이트로 재해석. 이후 엔진을 옮기면서 내가 전용 입력으로 분리해 원래 의미로 되돌렸다',
         code: `<span class="code-comment"># 텍스처 접미사는 표준 유지 (파이프라인 호환)</span>
 _DIF  → sRGB ON   (Diffuse, 색 데이터)
 _EMS  → sRGB ON   (Emissive)
@@ -1038,7 +1068,7 @@ _ORM 의 G채널          → Roughness 아님, Rim 데이터
     dccplugin: {
         label: 'DNABLE — MotionBuilder Retarget Plugin',
         lang: 'Python',
-        desc: 'MotionBuilder Python 플러그인 — 리타겟 세션 자동화. FBX 임포트부터 Control Rig plot·익스포트까지 원클릭',
+        desc: 'MotionBuilder Python 플러그인 — 실시간 리타겟 세션 자동화. 장치 연결, 캐릭터 인식, 캐릭터 리그 불러오기, 리타겟을 한 번에 실행하고 발 각도는 캐릭터별로 조절',
         code: `<span class="code-key">from</span> pyfbsdk <span class="code-key">import</span> *
 
 <span class="code-key">def</span> <span class="code-fn">auto_retarget</span>(source_fbx, target_char):
