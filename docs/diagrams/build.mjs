@@ -358,7 +358,7 @@ D['about-growth-map'] = () => {
   const steps = [
     { x: 64, y: 448, c: 'cyan', cap: '1 · FOUNDATION', title: 'Core Developer', who: 'XR 프로덕션 · 1인 개발', lines: ['연구개발 계획서부터 전 시스템 구축', '960+ 커밋 · CES 혁신상 · 에디슨 어워드', '해외 방송국 납품 · Steam 2년 운영'] },
     { x: 504, y: 300, c: 'indigo', cap: '2 · ARCHITECTURAL MATURITY', title: 'System Architect', who: 'XR 프로덕션 후반', lines: ['클래스 400줄 이내 · 컨텍스트 단위 모듈', '초기 ChatGPT를 프로덕션에 도입', 'AI 기여 비율을 점진적으로 확대'] },
-    { x: 944, y: 152, c: 'green', cap: '3 · ENGINEERING LEAD', title: 'Engineering Lead', who: '버추얼 남자 아이돌 BEGRITZ · 현재', lines: ['엔진 소스 수정 툰 셰이딩 파이프라인', '4K SDI + NDI + OSC 라이브 방송 개발 · 인계', '개발팀장 · AI·팀원·외부 리소스 조율'] },
+    { x: 944, y: 152, c: 'green', cap: '3 · ENGINEERING LEAD', title: 'Engineering Lead', who: '버추얼 남자 아이돌 BEGRITZ · 현재', lines: ['엔진 소스 수정 툰 셰이딩 파이프라인', '4K SDI + NDI + OSC 라이브 방송 개발 · 인계', '제작실 개발팀장 · AI·팀원·외부 리소스 조율'] },
   ];
   let body = '';
   steps.forEach((st, i) => {

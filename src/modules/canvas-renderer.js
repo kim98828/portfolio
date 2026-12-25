@@ -25,6 +25,7 @@ export class CanvasRenderer {
         this.time = 0;
         this.animId = null;
         this.running = false;
+        this.inView = true;
 
         /** @type {Function} Called after resize with (w, h) — use for particle init */
         this.onInit = () => {};
@@ -46,13 +47,10 @@ export class CanvasRenderer {
         this.h = this.canvas.height = container.offsetHeight || window.innerHeight;
     }
 
-    /** Pause when tab is hidden, resume when visible — saves GPU cycles */
+    /** 탭이 숨었거나 캔버스가 화면 밖이면 멈추고, 다시 보이면 이어서 그린다 */
     _handleVisibility() {
-        if (document.hidden) {
-            this._cancelFrame();
-        } else if (this.running) {
-            this._frame();
-        }
+        if (document.hidden || !this.inView) this._cancelFrame();
+        else if (this.running && !this.animId) this._frame();
     }
 
     _cancelFrame() {
@@ -80,6 +78,11 @@ export class CanvasRenderer {
         this.onInit(this.w, this.h);
         window.addEventListener('resize', this._onResize);
         document.addEventListener('visibilitychange', this._onVisibility);
+        this._observer = new IntersectionObserver(([entry]) => {
+            this.inView = entry.isIntersecting;
+            this._handleVisibility();
+        });
+        this._observer.observe(this.canvas);
     }
 
     /** Start the animation loop */
@@ -94,5 +97,6 @@ export class CanvasRenderer {
         this._cancelFrame();
         window.removeEventListener('resize', this._onResize);
         document.removeEventListener('visibilitychange', this._onVisibility);
+        this._observer?.disconnect();
     }
 }

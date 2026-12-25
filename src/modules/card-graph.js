@@ -68,7 +68,7 @@ export function initCardGraph({ root, cats, cards, links, shortNames, detailHTML
     });
     nodes.forEach(n => {
         const [cx, cy] = PLACE[n.cat.id];
-        svg('path', { class: 'graph-spoke', d: `M${cx} ${cy}L${n.x} ${n.y}`, style: `--cat-accent:${n.cat.accent}` }, lineLayer);
+        svg('path', { class: 'graph-spoke', 'data-id': n.id, d: `M${cx} ${cy}L${n.x} ${n.y}`, style: `--cat-accent:${n.cat.accent}` }, lineLayer);
     });
 
     const button = (attrs, label) => svg('g', { role: 'button', tabindex: '0', 'aria-label': label, ...attrs }, nodeLayer);
@@ -121,6 +121,8 @@ export function initCardGraph({ root, cats, cards, links, shortNames, detailHTML
         panel.hidden = false;
         panel.scrollTop = 0;
         highlight(target);
+        // 좁은 화면에서는 상세 창이 그래프 아래에 붙으므로 따라가서 보여 준다
+        if (!window.matchMedia('(min-width: 900px)').matches) panel.scrollIntoView({ block: 'start' });
     }
     function close() { selected = null; panel.hidden = true; highlight(null); }
 
@@ -142,6 +144,7 @@ export function initCardGraph({ root, cats, cards, links, shortNames, detailHTML
         else if (area) open({ hub: area.dataset.area });
     });
     canvas.addEventListener('pointerover', e => {
+        if (e.pointerType !== 'mouse') return;
         const t = targetOf(e.target);
         if (!t) return;
         highlight(t);
@@ -159,8 +162,9 @@ export function initCardGraph({ root, cats, cards, links, shortNames, detailHTML
     });
 
     return {
-        filter(ids) {               // 역할을 고르면 해당 없는 카드를 흐리게
-            nodeLayer.querySelectorAll('.graph-node').forEach(g => g.classList.toggle('off', !ids.has(g.dataset.id)));
+        filter(ids) {               // 역할을 고르면 해당 없는 카드와 선을 흐리게
+            canvas.querySelectorAll('.graph-node, .graph-spoke').forEach(g => g.classList.toggle('off', !ids.has(g.dataset.id)));
+            lines.forEach(l => l.el.classList.toggle('off', !(ids.has(l.a) && ids.has(l.b))));
         },
     };
 }

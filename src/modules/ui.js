@@ -5,6 +5,29 @@
 import { initCardGraph } from './card-graph.js';
 import { archToSvg } from './arch-svg.js';
 
+/** 이동하는 동안 카드 목록이 늦게 끼어들어 도착점이 밀리면 한 번 더 맞춘다. 사용자가 직접 움직이면 그만둔다 */
+function settleOn(target) {
+    const stop = new AbortController();
+    const { signal } = stop;
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(type => window.addEventListener(type, () => stop.abort(), { signal, passive: true }));
+    const fix = () => {
+        const offset = target.getBoundingClientRect().top - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+        if (Math.abs(offset) > 4) target.scrollIntoView({ behavior: 'instant' });
+    };
+    window.addEventListener('scrollend', () => {
+        fix();
+        setTimeout(() => { if (!signal.aborted) fix(); stop.abort(); }, 600);
+    }, { signal, once: true });
+}
+
+/** 여러 버튼 중 하나만 선택 상태로 */
+function pick(buttons, chosen) {
+    buttons.forEach(b => {
+        b.classList.toggle('active', b === chosen);
+        b.setAttribute('aria-pressed', String(b === chosen));
+    });
+}
+
 /** Render a blog card's "Architecture": SVG for trees, <pre> for flow/box. */
 function renderArch(arch) {
     const svg = archToSvg(arch);
@@ -31,21 +54,31 @@ function lazyLoadOnView(target, loader) {
  * blog cards, deep-dive toggles.
  */
 export function initUI() {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     // --- Navigation ---
     const nav = document.getElementById('nav');
     const navToggle = document.getElementById('nav-toggle');
     const navLinks = document.querySelector('.nav-links');
 
     if (navToggle) {
+        const first = navLinks.querySelector('a');
+        const setMenu = (open) => {
+            navLinks.classList.toggle('open', open);
+            navToggle.classList.toggle('active', open);
+            navToggle.setAttribute('aria-expanded', String(open));
+        };
         navToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('open');
-            navToggle.classList.toggle('active');
+            const open = !navLinks.classList.contains('open');
+            setMenu(open);
+            if (open) first.focus({ preventScroll: true });
         });
-        navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('open');
-                navToggle.classList.remove('active');
-            });
+        navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+        nav.addEventListener('keydown', (e) => {
+            if (!navLinks.classList.contains('open')) return;
+            if (e.key === 'Escape') { setMenu(false); navToggle.focus(); }
+            if (e.key === 'Tab' && !e.shiftKey && document.activeElement === navToggle) { e.preventDefault(); first.focus(); }
+            if (e.key === 'Tab' && e.shiftKey && document.activeElement === first) { e.preventDefault(); navToggle.focus(); }
         });
     }
 
@@ -60,12 +93,14 @@ export function initUI() {
                 setTimeout(typeChar, 150);
             }
         }
-        setTimeout(typeChar, 800);
+        if (reduce) typedName.textContent = name;
+        else setTimeout(typeChar, 800);
     }
 
     // --- Counter Animation (eased) ---
     function animateCounter(element) {
         const target = parseInt(element.getAttribute('data-target'));
+        if (reduce) { element.textContent = target; return; }
         const duration = 2000;
         const start = performance.now();
 
@@ -113,32 +148,30 @@ export function initUI() {
         const currentScroll = window.scrollY;
         nav.classList.toggle('scrolled', currentScroll > 50);
 
-        const scrollY = currentScroll + 100;
-        sections.forEach(section => {
-            const top = section.offsetTop;
-            const height = section.offsetHeight;
-            const id = section.getAttribute('id');
-            const navLink = document.querySelector(`.nav-links a[href="#${id}"]`);
-            if (navLink) {
-                navLink.style.color = (scrollY >= top && scrollY < top + height)
-                    ? 'var(--text-primary)' : '';
-            }
+        const atEnd = window.innerHeight + currentScroll >= document.documentElement.scrollHeight - 2;
+        const line = currentScroll + 100;
+        const current = atEnd
+            ? sections[sections.length - 1]
+            : [...sections].find(s => line >= s.offsetTop && line < s.offsetTop + s.offsetHeight);
+        document.querySelectorAll('.nav-links a[href^="#"]').forEach(a => {
+            const on = a.getAttribute('href') === `#${current?.id}`;
+            a.classList.toggle('active', on);
+            if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
         });
     });
 
-    // --- Smooth Scroll (with View Transitions) ---
+    // --- 섹션 이동 (부드러운 정도는 CSS scroll-behavior 가 정한다) ---
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
+        anchor.addEventListener('click', (e) => {
             e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
+            const hash = anchor.getAttribute('href');
+            const target = document.querySelector(hash);
             if (!target) return;
-            if (document.startViewTransition) {
-                document.startViewTransition(() => {
-                    target.scrollIntoView({ behavior: 'smooth' });
-                });
-            } else {
-                target.scrollIntoView({ behavior: 'smooth' });
-            }
+            target.scrollIntoView();
+            settleOn(target);
+            target.setAttribute('tabindex', '-1');
+            target.focus({ preventScroll: true });
+            if (location.hash !== hash) history.pushState(null, '', hash);
         });
     });
 
@@ -146,7 +179,7 @@ export function initUI() {
     // Defer until each consuming section approaches the viewport, then init.
     // Vite splits each dynamic import() into its own chunk, so the data is
     // fetched on demand rather than bundled into the initial payload.
-    lazyLoadOnView(document.getElementById('blog-grid'), () =>
+    lazyLoadOnView(document.getElementById('card-graph'), () =>
         import('../data/blogData.js').then(m => initBlogCards(observer, m.blogData, m.blogCategories, m)).catch(() => {}));
 
     lazyLoadOnView(document.getElementById('skills'), () =>
@@ -158,7 +191,7 @@ export function initUI() {
             const content = document.getElementById(btn.dataset.target);
             if (!content) return;
             btn.classList.toggle('active');
-            content.classList.toggle('open');
+            btn.setAttribute('aria-expanded', String(content.classList.toggle('open')));
         });
     });
 
@@ -167,15 +200,14 @@ export function initUI() {
     if (masterFilter) {
         const section = masterFilter.closest('section');
         const allCards = section.querySelectorAll('[data-domain]');
-        const killingHeader = section.querySelector('.section-header[style]');
+        const groups = section.querySelectorAll('.insights-grid, .qna-grid');
         const buttons = masterFilter.querySelectorAll('.domain-filter-btn');
 
         buttons.forEach(btn => {
             btn.addEventListener('click', () => {
                 const filter = btn.dataset.filter;
 
-                buttons.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
+                pick(buttons, btn);
 
                 allCards.forEach(card => {
                     if (filter === 'all' || card.dataset.domain === filter) {
@@ -187,9 +219,15 @@ export function initUI() {
                     }
                 });
 
-                if (killingHeader) {
-                    killingHeader.style.display = (filter === 'all' || filter === 'engine') ? '' : 'none';
-                }
+                // 남은 카드가 없는 묶음은 바로 앞 제목까지 숨긴다
+                groups.forEach(g => {
+                    const display = g.querySelector('[data-domain]:not(.domain-hidden)') ? '' : 'none';
+                    g.style.display = display;
+                    g.previousElementSibling.style.display = display;
+                });
+                // 아래 그래프 · 목록도 같은 역할로 (아직 안 불러왔으면 active 표시만 남아 initBlogCards 가 읽는다)
+                const lens = document.querySelector(`#blog-lens-filter [data-lens="${filter}"]`);
+                if (lens) { pick(lens.parentElement.querySelectorAll('button'), lens); lens.click(); }
             });
         });
     }
@@ -207,6 +245,7 @@ function initCodePopup(observer, codeData) {
     const popupClose = document.getElementById('code-popup-close');
     let activeSkill = null;
     let hideTimeout = null;
+    let pinned = false;             // 눌러서 연 팝업은 마우스가 벗어나도 남는다
 
     function showPopup(el, key) {
         const data = codeData[key];
@@ -226,29 +265,51 @@ function initCodePopup(observer, codeData) {
             if (left + popupRect.width > window.innerWidth - 20) left = window.innerWidth - popupRect.width - 20;
             if (left < 10) left = 10;
             if (top + popupRect.height > window.innerHeight - 20) top = rect.top - popupRect.height - 10;
+            top = Math.max(70, Math.min(top, window.innerHeight - popupRect.height - 20));
             popup.style.top = top + 'px';
             popup.style.left = left + 'px';
         }
         activeSkill = el;
     }
 
-    function hidePopup() {
+    function hidePopup(returnFocus = false) {
+        clearTimeout(hideTimeout);
         popup.classList.remove('active');
+        if (returnFocus) activeSkill?.focus({ preventScroll: true });
         activeSkill = null;
+        pinned = false;
     }
+    const leave = (e) => {
+        if (e.pointerType === 'mouse' && !pinned) hideTimeout = setTimeout(hidePopup, 200);
+    };
 
     document.querySelectorAll('.skill-item[data-code]').forEach(item => {
-        item.addEventListener('mouseenter', () => { clearTimeout(hideTimeout); showPopup(item, item.dataset.code); });
-        item.addEventListener('mouseleave', () => { hideTimeout = setTimeout(hidePopup, 200); });
+        // 터치도 pointerenter 를 보내므로 마우스일 때만 — 아니면 탭 한 번에 열렸다가 click 에서 닫힌다
+        item.addEventListener('pointerenter', (e) => {
+            if (e.pointerType !== 'mouse') return;
+            clearTimeout(hideTimeout);
+            if (activeSkill === item) return;
+            pinned = false;
+            showPopup(item, item.dataset.code);
+        });
+        item.addEventListener('pointerleave', leave);
         item.addEventListener('click', (e) => {
             e.stopPropagation();
-            activeSkill === item ? hidePopup() : showPopup(item, item.dataset.code);
+            clearTimeout(hideTimeout);
+            if (activeSkill === item && pinned) { hidePopup(); return; }
+            showPopup(item, item.dataset.code);
+            pinned = true;
+            if (e.detail === 0) popup.querySelector('.code-block').focus({ preventScroll: true });   // 키보드로 연 경우
         });
     });
 
-    popup.addEventListener('mouseenter', () => clearTimeout(hideTimeout));
-    popup.addEventListener('mouseleave', () => { hideTimeout = setTimeout(hidePopup, 200); });
-    popupClose.addEventListener('click', hidePopup);
+    popup.addEventListener('pointerenter', () => clearTimeout(hideTimeout));
+    popup.addEventListener('pointerleave', leave);
+    popup.addEventListener('keydown', (e) => { if (e.key === 'Tab') hidePopup(true); });   // 칩으로 돌아간 뒤 다음 칩으로
+    popupClose.addEventListener('click', () => hidePopup(true));
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && activeSkill) hidePopup(popup.contains(document.activeElement));
+    });
     document.addEventListener('click', (e) => {
         if (!popup.contains(e.target) && !e.target.closest('.skill-item[data-code]')) hidePopup();
     });
@@ -329,10 +390,10 @@ function initBlogCards(observer, blogData, blogCategories, { blogLinks, blogShor
                 <h4 class="blog-card-title">${card.title}</h4>
             </div>
             <p class="blog-card-problem">${card.problem}</p>
-            <div class="blog-card-expand">
+            <button type="button" class="blog-card-expand" aria-expanded="false" aria-label="${card.title} 상세">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 <span>Detail</span>
-            </div>
+            </button>
             <div class="blog-card-detail">
                 ${detailHTML(card)}
             </div>
@@ -351,7 +412,7 @@ function initBlogCards(observer, blogData, blogCategories, { blogLinks, blogShor
         const accentStyle = group.accent ? ` style="--cat-accent:${group.accent}"` : '';
         return `
             <section class="blog-category" data-cat="${group.id}"${accentStyle}>
-                <header class="blog-category-head">
+                <header class="blog-category-head" role="button" tabindex="0" aria-expanded="true">
                     <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                     ${icon ? `<span class="blog-category-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></span>` : ''}
                     <span class="blog-category-name">${group.name}</span>
@@ -422,38 +483,46 @@ function initBlogCards(observer, blogData, blogCategories, { blogLinks, blogShor
         show(window.matchMedia('(min-width: 900px)').matches ? 'graph' : 'list');
     }
 
+    const applyLens = (lens, immediate) => {
+        render(lens, immediate);
+        graph?.filter(new Set(cardsForLens(lens).map(c => c.id)));
+    };
     if (lensFilter) {
         const buttons = lensFilter.querySelectorAll('.domain-filter-btn');
-        buttons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                buttons.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                render(btn.dataset.lens, true);
-                graph?.filter(new Set(cardsForLens(btn.dataset.lens).map(c => c.id)));
-            });
-        });
+        buttons.forEach(btn => btn.addEventListener('click', () => { pick(buttons, btn); applyLens(btn.dataset.lens, true); }));
     }
 
     // Delegated clicks (attached once — blogGrid persists across re-renders):
     // category collapse, "+N more" expand, and per-card detail toggle.
     blogGrid.addEventListener('click', (e) => {
         const head = e.target.closest('.blog-category-head');
-        if (head) { head.parentElement.classList.toggle('collapsed'); return; }
+        if (head) {
+            const collapsed = head.parentElement.classList.toggle('collapsed');
+            head.setAttribute('aria-expanded', String(!collapsed));
+            return;
+        }
 
         const more = e.target.closest('.blog-category-more');
         if (more) {
             const cat = more.closest('.blog-category');
+            const y = more.getBoundingClientRect().top;
             const expanded = cat.classList.toggle('expanded-all');
             const hiddenCount = cat.querySelectorAll('.blog-cat-hidden').length;
             more.querySelector('.more-label').textContent = expanded ? '접기' : `+${hiddenCount} more`;
+            if (!expanded) window.scrollBy({ top: more.getBoundingClientRect().top - y, behavior: 'instant' });   // 접어도 보던 자리에 남는다
             return;
         }
 
         const card = e.target.closest('.blog-card');
-        if (!card) return;
+        if (!card || e.target.closest('.blog-card-detail')) return;     // 본문의 그림 링크 · 글 선택은 접지 않는다
+        const expanded = card.classList.toggle('expanded');
+        card.querySelector('.blog-card-expand').setAttribute('aria-expanded', String(expanded));
         // 그림 카드는 펼치면 한 줄 전체로 옮겨 가므로 따라가서 보여 준다
-        if (card.classList.toggle('expanded') && card.querySelector('.blog-detail-image')) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        if (expanded && card.querySelector('.blog-detail-image')) card.scrollIntoView({ block: 'nearest' });
+    });
+    blogGrid.addEventListener('keydown', (e) => {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.blog-category-head')) { e.preventDefault(); e.target.click(); }
     });
 
-    render('all', false);
+    applyLens(lensFilter?.querySelector('.active')?.dataset.lens || 'all', false);
 }
